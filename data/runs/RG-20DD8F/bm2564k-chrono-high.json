@@ -1,0 +1,39 @@
+{
+ "case": "RG-20DD8F",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"asus-wmi's charge_control_end_threshold sysfs attribute returns -ENODATA at boot on an ASUS V16, so udev/UPower no longer import CHARGE_LIMIT and GNOME hides battery charging controls.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C4171\",\n      \"quote\": \"--- a/drivers/platform/x86/asus-wmi.c\\n+++ b/drivers/platform/x86/asus-wmi.c\\n@@ -1557,7 +1557,10 @@ static ssize_t charge_control_end_threshold_show(struct device *device,\\n-\\treturn sysfs_emit(buf, \\\"%d\\\\n\\\", charge_end_threshold);\\n+\\tif ((charge_end_threshold >= 0) && (charge_end_threshold <= 100))\\n+\\t\\treturn sysfs_emit(buf, \\\"%d\\\\n\\\", charge_end_threshold);\\n+\\n+\\treturn -ENODATA;\\n@@ -1580,11 +1583,11 @@ static int asus_wmi_battery_add(struct power_supply *battery, struct acpi_batter\\n-\\tasus_wmi_set_devstate(ASUS_WMI_DEVID_RSOC, 100, NULL);\\n-\\tcharge_end_threshold = 100;\\n+\\tcharge_end_threshold = -1;\",\n      \"reason\": \"This commit makes asus_wmi_battery_add() leave charge_end_threshold at -1 and makes the show() callback return -ENODATA for any value outside 0..100, so reading /sys/class/power_supply/BAT0/charge_control_end_threshold fails with 'No data available' during udev/UPower discovery. That matches the report exactly: the machine has only the end-threshold node, udev does not import CHARGE_LIMIT, and UPower/GNOME treat charge limiting as unsupported. The reporter's demonstration diff that only changes this initializer back to 100 restores readability and the GNOME UI, confirming this is the introducing change (it is also absent from 6.18 LTS, where it worked).\"\n   \n \n  , \"confidence\": 0.97\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:05:41.059906+00:00",
+  "seconds": 13.2,
+  "prompt_tokens": 77599,
+  "completion_tokens": 906,
+  "reasoning_tokens": 401,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "2bb63c7d4fb84a041ab54ec3eed72f39f5014e60ec08fcf3136116d5bb261ae4"
+ },
+ "shown": [
+  "C7144",
+  "C8298",
+  "C4059",
+  "C5326",
+  "C4881",
+  "C9209",
+  "C6685",
+  "C3022",
+  "C5191",
+  "C8146",
+  "C4710",
+  "C4171",
+  "C8196",
+  "C4914",
+  "C7431",
+  "C5990"
+ ],
+ "est_tokens": 68440,
+ "n_commits": 16
+}

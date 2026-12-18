@@ -58,7 +58,7 @@
    "title": "Report \u2192 culprit in the release",
    "sub": "67 regressions \u00b7 159 to 16,418 commits",
    "summary_file": "summary_release.json",
-   "stratum": "all",
+   "stratum": "merge",
    "topk": 5,
    "intro": "The user's report and one line for every commit between the last good and first bad tag. Truth: the culprit the kernel's regression tracker recorded after bisecting. Merge-window ranges hold 11,404 to 16,418 commits; the 15 narrower ranges (one -rc to the next) hold 159 to 647.",
    "arms": [
@@ -75,7 +75,21 @@
      "BM25 search alone, no model"
     ]
    ],
-   "note": ""
+   "note": "",
+   "strata": [
+    [
+     "merge",
+     "Merge window: 11,404\u201316,418 commits"
+    ],
+    [
+     "rc",
+     "One -rc to the next: 159\u2013647 commits"
+    ],
+    [
+     "all",
+     "All"
+    ]
+   ]
   },
   {
    "title": "Report \u2192 culprit in the subsystem",
@@ -106,7 +120,8 @@
      "Savant, report only (memory check)"
     ]
    ],
-   "note": ""
+   "note": "",
+   "strata": []
   },
   {
    "title": "Fix \u2192 commit that introduced the bug",
@@ -141,7 +156,25 @@
      "Savant, fix only (memory check)"
     ]
    ],
-   "note": ""
+   "note": "",
+   "strata": [
+    [
+     "all",
+     "All fixes"
+    ],
+    [
+     "add-only",
+     "Fixes that only add code"
+    ],
+    [
+     "modify",
+     "Fixes that change existing lines"
+    ],
+    [
+     "decoy",
+     "Decoys (right answer: abstain)"
+    ]
+   ]
   }
  ]
 }

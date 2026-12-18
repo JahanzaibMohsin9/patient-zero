@@ -10,7 +10,7 @@ Ground truth is what kernel developers recorded themselves: the culprit the [ker
 
 | Task | Savant, whole history in one request | Best search baseline | Tools in use today |
 |---|---|---|---|
-| **Report → culprit**, all 11,404–16,418 commits of a merge window (52 real regressions) | **31/52 first, 42/52 in top 5**; 1.08M tokens, 129 s per request | BM25 alone: 17/52 first | `git bisect`: ~14 build-boot-test rounds |
+| **Report → culprit**, all 11,404–16,418 commits of a merge window (52 real regressions) | **31/52 first, 42/52 in top 5**; 1.08M tokens, 139 s per request | BM25 alone: 17/52 first | `git bisect`: ~14 build-boot-test rounds |
 | Report → culprit, every range incl. `-rc` (67) | 46/67 first, 57/67 in top 5 | Savant on 64k tokens of BM25: 48/66 | |
 | **Fix → commit that introduced the bug** (84 fixes, `Fixes:` tag hidden) | **74/84 first**, 78/84 in top 3; 816k tokens | Savant on 64k tokens of BM25: 74/84 | `git blame`: 49/84 (B-SZZ 42/84) |
 | Memory check: fix or report only, no history | 0/84 and 0/<!-- E2-FIXONLY-N --> | | |

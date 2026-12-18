@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--soft:light-dark(#4a4a4a,#a9c4b6);--em:#00a86b;--emd:light-dark(#00875a,#2fd197);--pink:light-dark(#ffd6e0,#5a2232);--pinkink:light-dark(#b0173f,#ff9ab4);--line:light-dark(#e4e4e4,#16352a);--panel:light-dark(#f6f6f4,#0a2219);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -122,6 +123,7 @@ footer{background:#04140d;color:#cfe9dc}
   <h2>Results</h2>
   <div class="seg" id="exps" role="group" aria-label="Which experiment"></div>
   <p id="exp-intro"></p>
+  <div class="seg" id="strata" role="group" aria-label="Which cases"></div>
   <div class="bars" id="bars"></div>
   <p class="note" id="bars-note"></p>
   <div class="scroll" style="margin-top:22px"><table class="stack" id="table"></table></div>
@@ -153,7 +155,7 @@ footer{background:#04140d;color:#cfe9dc}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,n)=>n?100*a/n:0;
-let D=null,cur=0,exp=0,revealed=false;
+let D=null,cur=0,exp=0,revealed=false,stratum=null;
 const COL={truth:'var(--pinkink)',savant:'var(--ink)',search:'var(--em)'};
 
 function figs(){
@@ -213,9 +215,13 @@ function reveal(){
 function results(){
  const e=D.experiments[exp];
  $('exps').innerHTML=D.experiments.map((x,i)=>`<button class="chip" aria-pressed="${i===exp}">${esc(x.title)}<small>${esc(x.sub)}</small></button>`).join('');
- $('exps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{exp=i;results()});
+ $('exps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{exp=i;stratum=null;results()});
  $('exp-intro').textContent=e.intro;
- const sel=e.arms.map(([a,label])=>{const r=e.summary.find(r=>r.arm===a&&r.stratum===e.stratum&&(r.order===undefined||r.order==='chrono'||r.order==='-'));return r&&{...r,label,lc:a==='whole'}}).filter(Boolean);
+ const st=stratum||e.stratum,strata=e.strata||[];
+ $('strata').hidden=!strata.length;
+ $('strata').innerHTML=strata.map(([k,l])=>`<button class="chip" aria-pressed="${k===st}">${esc(l)}</button>`).join('');
+ $('strata').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{stratum=strata[i][0];results()});
+ const sel=e.arms.map(([a,label])=>{const r=e.summary.find(r=>r.arm===a&&r.stratum===st&&(r.order===undefined||r.order==='chrono'||r.order==='-'));return r&&{...r,label,lc:a==='whole'}}).filter(Boolean);
  const k=e.topk||3,hk='hit'+k;
  $('bars').innerHTML=sel.map(r=>{const v=pct(r.hit1,r.n),v5=pct(r[hk]??r.hit1,r.n),out=v<22;return`<div class="bar-row"><div><b>${esc(r.label)}</b><br><span class="note">${r.mean_tokens?esc(r.mean_tokens.toLocaleString())+' input tokens':'no model'}</span></div><div class="bar-track" role="img" aria-label="${esc(r.label)}: ${r.hit1} of ${r.n} right first, ${r[hk]??r.hit1} in top ${k}"><div class="bar-fill t5 ${r.lc?'lc':''}" style="width:${v5}%"></div><div class="bar-fill ${r.lc?'lc':''}" style="width:${v}%"></div><span class="bar-val ${out?'out':''}" style="${out?`left:calc(${v}% + 10px)`:''}">${r.hit1}/${r.n}</span></div></div>`}).join('');
  $('bars-note').textContent=`Solid bar: right on the first pick. Faint bar: right within the top ${k}. ${e.note||''}`;

@@ -1,0 +1,22 @@
+{
+ "case": "RG-DA409B",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\"  , \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:18:52.375610+00:00",
+  "seconds": 3.9,
+  "prompt_tokens": 464,
+  "completion_tokens": 126,
+  "reasoning_tokens": 103,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "3347453a64172d62b3d884fe4edbdc1bdc483e450ce4447e6cda1134ca66bed9"
+ },
+ "shown": [],
+ "est_tokens": 358,
+ "n_commits": 0
+}

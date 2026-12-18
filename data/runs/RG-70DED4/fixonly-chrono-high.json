@@ -1,0 +1,22 @@
+{
+ "case": "RG-70DED4",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T13:58:56.378712+00:00",
+  "seconds": 4.7,
+  "prompt_tokens": 403,
+  "completion_tokens": 171,
+  "reasoning_tokens": 149,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "1088141a644b3567d87928cab560d640535763d6f0e51d35b18d24353b1871f4"
+ },
+ "shown": [],
+ "est_tokens": 332,
+ "n_commits": 0
+}

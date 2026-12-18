@@ -22,14 +22,14 @@ Patient Zero sends the report and one line for every commit in the range (random
 
 | Method | All (67) | Merge window (52) | -rc to -rc (15) | Mean input tokens, merge window |
 |---|---|---|---|---|
-| Savant, every commit in the range | **46** / 57 | **31** / 42 | 15 / 15 | 1,075,513 |
+| Savant, every commit in the range | **46** / 57 | **31** / 42 | 15 / 15 | 1,076,033 |
 | Savant, 64k tokens of BM25 search on the report | 48 / 56 (n=66) | 33 / 41 (n=51) | 15 / 15 | 71,645 |
 | BM25 search alone, no model | 23 / 43 | 17 / 30 | 6 / 13 | 0 |
 
-- **Savant does the work that search cannot.** Ranking the 11,404 to 16,418 commits of a merge window by word overlap with the report puts the culprit first 17 times in 52. Savant, reading the same list, puts it first 31 times and in its top five 42 times. That is roughly 14 bisect rounds replaced by one 2-minute request (mean 129 s) in 60% of merge-window cases, and a five-commit shortlist in 81%.
+- **Savant does the work that search cannot.** Ranking the 11,404 to 16,418 commits of a merge window by word overlap with the report puts the culprit first 17 times in 52. Savant, reading the same list, puts it first 31 times and in its top five 42 times. That is roughly 14 bisect rounds replaced by one 2-minute request (mean 139 s) in 60% of merge-window cases, and a five-commit shortlist in 81%.
 - **The whole range and a 64k search window score the same.** Savant with only the 64k tokens BM25 selects (about 900 of the ~13,000 lines) got 33/51 first in merge windows against 31/52 for the whole range. The two answers agree on the first pick in 57 of 66 cases. Search missed the culprit entirely in 4 merge-window cases where the culprit ranked between 1,165 and 5,013 by BM25; reading everything recovered one of them (a suspend hang caused by an stmmac interrupt change, found at rank 4). The value of the whole range here is that nothing has to be indexed, tuned or trusted to keep the culprit in view; it is not higher accuracy.
 - **Reports that already went through bisect** (the reporter wrote "since <commit>", which we removed) are no easier: 16/23 against 30/44 for reports without bisect.
-- One request abstained; no answer contained an invented id.
+- No whole-range request abstained, and no answer from either Savant arm contained an id that was not in its list.
 
 ## Experiment 2: from a report to the culprit, reading full diffs
 
