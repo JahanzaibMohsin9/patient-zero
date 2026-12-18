@@ -51,7 +51,14 @@
     "Ids must exist in the list and each quoted subject must match its commit. The culprit that the kernel regression tracker (regzbot) recorded after bisecting is used only for scoring."
    ]
   ],
-  "limits": []
+  "limits": [
+   "Reading the whole range is not more accurate than a good search step. Savant given only the 64k tokens that BM25 picks for the report scored 33/52 first in merge windows, against 31/52 for the whole range. Reading everything needs no index and cannot lose the culprit below a cutoff (search did in 4 of 52 cases), but on these cases it did not score higher.",
+   "The release range is set from the culprit's own first tag. Merge-window ranges match what users usually know (\"7.3 worked, 7.4-rc1 broke\"). The 15 narrower -rc ranges, all solved, are easier than most users could set up.",
+   "Reports were screened only for the culprit's subject line. Some reports written after bisecting quote its code or describe its change; they scored about the same as the rest (16/23 against 30/44).",
+   "67 regressions: the most recent resolved entries in the kernel regression tracker with a usable first report, July 2025 to November 2026. They are not a random sample. Each case and arm was run once, and the API fixes temperature at 1.",
+   "Given only the report or the fix, with no history, Savant never named the right commit, so the history it reads is doing the work.",
+   "An answer is a lead to confirm by reverting or testing the named commit. It does not replace that check."
+  ]
  },
  "experiments": [
   {
