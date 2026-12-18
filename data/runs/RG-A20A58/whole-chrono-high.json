@@ -3,10 +3,18 @@
  "arm": "whole",
  "budget": 64000,
  "order": "chrono",
- "content": null,
+ "content": "{\n  \"abstain\": false,\n  \"bug_summary\": \"Motorcomm YT6801 (dwmac-motorcomm, DWMAC4) hangs the whole system during suspend when the netdevice is up; bringing eno1 down avoids the hang.\",\n  \"candidates\": [\n    {\n      \"confidence\": 0.55,\n      \"id\": \"C3910\",\n      \"quote\": \" #define DMA_CHAN_INTR_ABNORMAL\\t\\t(DMA_CHAN_INTR_ENA_AIE | \\\\\\n+\\t\\t\\t\\t\\t DMA_CHAN_INTR_ENA_RPS | \\\\\\n+\\t\\t\\t\\t\\t DMA_CHAN_INTR_ENA_RBU | \\\\\\n \\t\\t\\t\\t\\t DMA_CHAN_INTR_ENA_FBE)\",\n      \"reason\": \"This enables Receive Process Stopped and Receive Buffer Unavailable as dwmac4 abnormal interrupt sources. If the RX ring runs dry while eno1 is up, RBU can stay asserted and storm; that storm can wedge the system around suspend, whereas bringing the interface down stops RX DMA and removes the trigger.\"\n    },\n    {\n      \"confidence\": 0.4,\n      \"id\": \"C4982\",\n      \"quote\": \"+\\tplat->suspend\\t\\t= stmmac_pci_plat_suspend;\\n+\\tplat->resume\\t\\t= motorcomm_resume;\\n+\\tplat->flags\\t\\t= STMMAC_FLAG_TSO_EN |\\n+\\t\\t\\t\\t  STMMAC_FLAG_EN_TX_LPI_CLK_PHY_CAP;\",\n      \"reason\": \"This is the Motorcomm glue commit that installs the PCI suspend/resume callbacks and enables PHY TX clock stop for LPI. With eno1 administratively up, stmmac_suspend reaches this platform PM path; with eno1 down the active RX/TX and LPI path is kept out of suspend, matching the reported workaround.\"\n    }\n  ]\n}",
  "meta": {
-  "error": "network: Server disconnected without sending a response.",
-  "started": "2026-12-18T13:35:48.771676+00:00"
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T15:01:46.567489+00:00",
+  "seconds": 702.6,
+  "prompt_tokens": 966958,
+  "completion_tokens": 16242,
+  "reasoning_tokens": 15806,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "b808055b63948d5d63e2e424f8817833051f2f66c2de8fa7d67e2f8bda3a501b"
  },
  "shown": [
   "C1903",

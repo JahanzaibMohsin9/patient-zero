@@ -1,89 +1,124 @@
 # Patient Zero
 
-**Which commit broke it?** A user reports that something stopped working after a Linux kernel upgrade. Patient Zero reads every commit in that release range (up to 16,418 commits, 1.1 to 1.4 million tokens) together with the report in **one SubQ Savant request**, and names the commit that caused it. Today that answer comes from `git bisect`: about 14 rounds of build, install, boot and test.
+**Which commit broke it?** A user reports that something stopped working after a Linux kernel upgrade. Patient Zero gives SubQ Savant the report plus the whole history of the affected code, every commit with its full diff, often more than a million tokens, in **one request**. Savant names the commit that caused the regression and quotes the lines it blames.
 
-[Replay real regressions](https://jahanzaibmohsin9.github.io/patient-zero/) · [Full results](RESULTS.md) · [Raw runs](data/runs) · `#BuiltWithSavant`
+We tested this on **69 real kernel regressions** whose answers were recorded by someone else: the kernel's regression tracker, [regzbot](https://linux-regtracking.leemhuis.info/regzbot/resolved/), logged the culprit after developers bisected it. Every response, request hash and scoring rule is in this repository, and every published number can be recomputed offline with no API key.
+
+**[Open the case browser](https://jahanzaibmohsin9.github.io/patient-zero/)** · [Full results](RESULTS.md) · [Manifest (CSV)](docs/eval/manifest.csv) · [Raw responses](data/runs) · `#BuiltWithSavant`
 
 ## Results
 
-Ground truth is what kernel developers recorded themselves: the culprit the [kernel regression tracker](https://linux-regtracking.leemhuis.info/regzbot/resolved/) logged after bisecting, or the developer's own `Fixes:` tag.
-
-| Task | Savant, whole history in one request | Best search baseline | Tools in use today |
+<!-- BEGIN:headline -->
+| Benchmark (cases) | Savant, whole history in one request | Savant on BM25 top 64k | Paired, whole vs 64k |
 |---|---|---|---|
-| **Report → culprit**, all 11,404–16,418 commits of a merge window (52 real regressions) | **31/52 first, 42/52 in top 5**; 1.08M tokens, 139 s per request | BM25 alone: 17/52 first | `git bisect`: ~14 build-boot-test rounds |
-| Report → culprit, every range incl. `-rc` (67) | 46/67 first, 57/67 in top 5 | Savant on 64k tokens of BM25: 48/66 | |
-| **Fix → commit that introduced the bug** (84 fixes, `Fixes:` tag hidden) | **74/84 first**, 78/84 in top 3; 816k tokens | Savant on 64k tokens of BM25: 74/84 | `git blame`: 49/84 (B-SZZ 42/84) |
-| Memory check: fix or report only, no history | 0/84 and 0/<!-- E2-FIXONLY-N --> | | |
+| **Report → culprit, subsystem history with full diffs** (69) | **51/69 first** (74%), 56 in top 3; median 595k tokens, up to 2.7M | 43/69 first (62%); culprit in its input 49/69 | 12 wins, 3 losses, 52 ties; p = 0.0352 |
+| Report → culprit, release range, one line per commit (67) | 46/67 first | 48/67 first | 2 wins, 4 losses; p = 0.6875 |
+| Fix → introducing commit, `Fixes:` tag hidden (84) | 74/84 first | 74/84 first | 1 win, 1 loss; p = 1.0 |
 
-Search alone puts the culprit first about one time in three. Savant's first pick is right 60% of the time, and its five-commit shortlist holds the culprit 81% of the time, with no index to build. Reading the whole range does not beat a well-tuned search step that feeds Savant 64k tokens: the two tie in every experiment. [RESULTS.md](RESULTS.md) has every table, how the cases were chosen, and what the numbers do not show.
+Where the 64k selection left the culprit out (20 of 69 regressions), the whole history still named it first in 12 of 19. Given the report alone, with no history, Savant named 0 of 69. `git blame` heuristics get 49/84 on the fix task, and BM25 alone gets 19/69 on the primary benchmark.
+<!-- END:headline -->
+
+<!-- BEGIN:headline-prose -->
+Search alone (BM25 with the report as the query) puts the culprit first 19 times in 69. Savant reading the whole history does it 51 times, and every pick names a real commit with a quote from its diff (55 of 65 first-pick quotes found verbatim). The primary benchmark is the one where the evidence is in the code. The two comparison benchmarks, where search has strong signals, show the long context tying a 64k search step rather than beating it. [RESULTS.md](RESULTS.md) has every table and the leakage audit.
+<!-- END:headline-prose -->
+
+### Where the long context pays off
+
+<!-- BEGIN:dir-context -->
+| Input (63 cases where every method answered) | Culprit in input | Top 1 | Top 3 | Mean input tokens | Mean latency, s | Calls per case |
+|---|---|---|---|---|---|---|
+| Savant on the most recent 64k tokens | 26/63 | 24/63 | 25/63 | 74,294 | 136 | 1 |
+| Savant on BM25 top 64k tokens | 47/63 | 41/63 | 43/63 | 74,118 | 146 | 1 |
+| Savant on BM25 top 256k tokens | 58/63 | 46/63 | 50/63 | 272,197 | 157 | 1 |
+| Savant, whole history (1 request) | 63/63 | 49/63 | 54/63 | 930,995 | 194 | 1 |
+<!-- END:dir-context -->
+
+<!-- BEGIN:context-prose -->
+On the 63 cases where all four answered, first-pick accuracy rises with the evidence the model can see: 24 with the latest 64k, 41 with BM25's 64k, 46 with BM25's 256k and 49 with the whole history. The culprit was in the input 26, 47, 58 and 63 times. Retrieval comes close to the whole-history result only at four times a 64k budget. In the 5 cases where even the 256k selection lacked the culprit, the whole history named it first in 2. The cost of reading everything is input size and latency: a mean of 931k tokens and 194 s, against 272k and 157 s.
+<!-- END:context-prose -->
+
+## What makes this a benchmark you can check
+
+- **External answer keys.** The kernel community recorded these culprits for its own purposes, months before this project. We labelled nothing.
+- **Real inputs.** Each report is the first message of a real lore.kernel.org thread, blinded: quoted text, bisect logs, commit ids and the culprit's subject are removed. Each history is the real git history up to the moment the report was sent.
+- **Same prompt, different evidence.** Every method gets the same instructions and the same report. Only the history differs, so a difference in results comes from the evidence.
+- **Everything is published.** The manifest has one row per case and method: input tokens, latency, the SHA-256 of the request, the answer, the score and any error. Failures are listed and count as misses. The leakage audit and every exclusion rule are in [RESULTS.md](RESULTS.md).
+- **Checkable answers.** Each pick carries a quote from the commit's diff, which `evaluate.py` matches against the commit as it was shown.
+
+```sh
+python evaluate.py --check     # recompute every metric from data/runs: standard library only, no key, no network
+python sync_docs.py --check    # every table in this README and RESULTS.md matches data/eval/metrics.json
+```
+
+**Two caveats.** First, the directory that bounds each candidate pool is derived from the files the culprit touched. Every method shares that boundary, so the comparisons are fair, but the absolute rates are those of a user who already knows which subsystem broke. Second, a prediction is a historical lead, not a confirmed cause. We did not rebuild kernels or rerun any regression test, and we do not claim that bisection steps were saved. More limits are listed in [RESULTS.md](RESULTS.md#limitations).
 
 ## How it uses Savant
 
-**Report mode** (experiment 3), one request per regression:
+One request per regression (`pz/pack.py`, `pz/savant.py`):
 
-1. **Take the report as written.** The first message of the report thread on lore.kernel.org, fetched raw. Quoted replies, bisect logs, trailers, commit hashes and quoted commit subjects are removed. Reports that contain the culprit's subject line are skipped.
-2. **List the whole range.** `git log good..bad`: every non-merge commit, one line each: a random id (`C48213`, so ids carry no order), date, subject, files touched, and the first sentence of the message. A merge window is 11,404 to 16,418 lines and 1.1 to 1.4 million Savant tokens.
-3. **Ask once.** The report goes before and after the list. Savant returns up to five ranked ids, each commit's subject as a quote, and how that change produces the symptom, or abstains (`response_format: json_schema`, `reasoning_effort: high`).
-4. **Check mechanically.** Every id must exist in the list and every quote must match its commit. The tracker's culprit is used only for scoring.
+1. **Report:** the user's message, as written, blinded.
+2. **History:** every non-merge commit to the affected directory since August 2024, up to the report date, oldest first, each with its full diff. That is 150 to 2,200 commits. Each commit has a random id (`C4821`), so neither position nor SHA leaks anything.
+3. **One call** to `subq-savant-1.4` with `reasoning_effort: high` and a JSON schema. The report comes before and after the history. Savant returns up to five ranked commit ids, each with a verbatim quote from that diff and the mechanism that links the change to the symptom, or it abstains.
+4. **Mechanical checks:** every id must exist in the input, and every quote must appear in its commit. The tracker's culprit is used only for scoring.
 
-**Fix mode** (experiment 1) sends a blinded fix and every commit to the subsystem since August 2024 with full diffs (320 to 1,220 commits, 816k tokens on average). Savant returns up to three ids with a 1–6 line verbatim quote from each diff, which is checked line by line against the real commit.
-
-No retrieval step, embedding index or chunking stands between the input and the history. The search arms exist only as baselines.
+There is no retrieval step, embedding index or chunking between the report and the history. The retrieval methods exist only as baselines, and they use the same prompt.
 
 ## Try it
 
 ```sh
 pip install -r requirements.txt
 cp .env.example .env            # add SUBQ_API_KEY
-# A kernel clone with history since mid-2024. Blobless is enough for report mode.
+# A kernel clone with history since mid-2024
 git clone --filter=blob:none --no-checkout --shallow-since=2024-07-01 https://github.com/torvalds/linux.git D:/kernel/linux
 
-# Report in, culprit out. The file's first line is the subject; the rest is the report.
+# A report in, ranked suspects out. The first line of the file is the subject, the rest is the report.
 python patientzero.py report my-regression.txt --good v7.3 --bad v7.4-rc1
 
-# Fix in, introducing commit out (needs the subsystem's blobs: sparse-checkout set <path>; git backfill --sparse)
+# A fix in, the commit it fixes out (needs the subsystem's blobs: sparse-checkout set <path>; git backfill --sparse)
 python patientzero.py fix <fix-sha> --path net/mptcp
 ```
 
 Add `--repo <path>` if the clone is elsewhere, and `--json` for machine-readable output.
 
-## Reproduce
+## Reproduce from scratch
 
 ```sh
-# Experiments 3 and 2: regressions from the kernel regression tracker
-python regz/parse_regzbot.py resolved.html data/regz_rows.json   # the saved regzbot "resolved" page
-python regz/build_regz.py --limit 70        # fetch first reports, blind them, directory pools
-python regz/build_release.py                # release ranges (good..bad) for the same cases
-python run.py --cases data/release_cases.json --arms whole,bm25
+# Primary and release-range benchmarks: regressions from the kernel regression tracker
+python regz/parse_regzbot.py resolved.html data/regz_rows.json     # the saved regzbot "resolved" page
+python regz/build_regz.py --limit 70                              # fetch and blind reports, build directory pools
+python regz/build_release.py                                      # release ranges for the same cases
 python run.py --cases data/regz_cases.json --arms whole,bm25,recent,fixonly
-python score_reports.py data/release_cases.json release
-python score_reports.py data/regz_cases.json dir
+python run.py --cases data/regz_cases.json --arms bm25 --budget 256000
+python run.py --cases data/release_cases.json --arms whole,bm25
 
-# Experiment 1: fixes with Fixes: tags
+# Fix benchmark: fixes with Fixes: tags
 python build_cases.py --since 2026-07-01 --until 2026-12-18 --window-start 2024-08-01 --per-path 12 \
     fs/smb/server fs/smb/client io_uring net/mptcp net/sched fs/ext4 net/netfilter
 python build_decoys.py && python blame_all.py
 python run.py --arms whole,bm25,filehist,fixonly
-python score.py
 
-python export_replay.py                     # docs/replay.json for the page
+# Score, then publish
+python prepare_evidence.py     # freeze commit text, BM25 rankings and the leakage audit into data/evidence/
+python evaluate.py             # data/eval/ and docs/eval/: metrics, manifest
+python sync_docs.py            # write the tables in README.md and RESULTS.md
+python export_browser.py       # docs/data/: the case browser
 ```
-
-Every request summary and raw answer is in [`data/runs`](data/runs), one JSON file per case and arm, with the SHA-256 of the exact request body.
 
 ## Repository
 
-| File | What it does |
+| Path | What it does |
 |---|---|
-| `patientzero.py` | CLI: `report` (regression report in, culprit out) and `fix` (fix in, introducing commit out) |
-| `regz/` | Parse the regression tracker, fetch and blind reports, build directory and release-range cases |
-| `build_cases.py`, `build_decoys.py` | Draw real fixes and decoys from kernel history with seeded sampling |
-| `pz/pack.py` | Blinding, random ids, prompt assembly, BM25 / recent / file-history arms |
-| `pz/blame.py`, `blame_all.py` | B-SZZ and context-blame baselines |
-| `pz/savant.py` | Savant client: rate limits, retries, request hashes |
-| `run.py`, `score.py`, `score_reports.py` | Run the arms and score them by exact match |
-| `search_hard.py` | Find fixes whose origin BM25 cannot reach within budget |
-| `export_replay.py`, `docs/` | The replay page |
-| `cve_scan.py` | Count how kernel CVE records derive their affected ranges |
+| `evaluate.py` | Offline evaluator: every metric, the paired tests, the manifest. Standard library only |
+| `sync_docs.py` | Writes the tables in README.md and RESULTS.md from `metrics.json`, or checks them |
+| `prepare_evidence.py` | Freezes the commit text, BM25 rankings and leakage audit the evaluator needs |
+| `data/runs/` | Every Savant response: content, token usage, latency, request SHA-256, what was shown |
+| `data/eval/`, `docs/eval/` | `metrics.json`, `manifest.json`, `manifest.csv` |
+| `regz/` | Parse regzbot, fetch and blind reports, build the directory and release-range cases |
+| `build_cases.py`, `build_decoys.py`, `pz/blame.py` | Fix benchmark: cases, decoys, `git blame` baselines |
+| `pz/pack.py`, `pz/savant.py` | Prompt assembly, random ids, the BM25 and recent arms; Savant client with retries and request hashes |
+| `run.py` | Runs the methods over a case file |
+| `patientzero.py` | CLI: `report` and `fix` |
+| `export_browser.py`, `docs/` | The case browser on GitHub Pages |
+| `score.py`, `score_reports.py` | Earlier per-benchmark scorers, kept for history. `evaluate.py` is the source of every published number |
 
-Kernel commits are © their authors under GPL-2.0, and reports are public mailing-list posts; this repository quotes them for analysis, with email addresses removed on the page. The code is MIT-licensed.
+Kernel commits are © their authors under GPL-2.0, and reports are public mailing-list posts. This repository quotes them for analysis, with email addresses removed on the page. The code is MIT-licensed.

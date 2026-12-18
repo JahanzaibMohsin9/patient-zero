@@ -1,0 +1,22 @@
+{
+ "case": "RG-2F6CB9",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"0\", \"subject\": \"ABSTAIN: the report only references the commit as a redacted placeholder (<a commit>) with a link to stable v6.12.74; I have no repository access and do not reliably know the upstream SHA or exact subject, so I cannot identify it without guessing.\"  ,\n\n\"abstain\": true\n\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:27:29.136638+00:00",
+  "seconds": 17.6,
+  "prompt_tokens": 490,
+  "completion_tokens": 668,
+  "reasoning_tokens": 588,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "2260efbe484d21cf8aca6b998e5d056acb67631c8e228c8cc6bdb0c6fb10dd7b"
+ },
+ "shown": [],
+ "est_tokens": 412,
+ "n_commits": 0
+}

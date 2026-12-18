@@ -1,0 +1,22 @@
+{
+ "case": "RG-9033A3",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:28:11.508923+00:00",
+  "seconds": 4.0,
+  "prompt_tokens": 958,
+  "completion_tokens": 130,
+  "reasoning_tokens": 109,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "eafbcf5c5b22a75525bb6e1b2c8a33a90f34df43e9fa06a8a274c908d94b5fe8"
+ },
+ "shown": [],
+ "est_tokens": 809,
+ "n_commits": 0
+}

@@ -1,0 +1,41 @@
+{
+ "case": "RG-9E5C0C",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"abstain\": false, \"bug_summary\": \"hantro_probe dereferences variant->shared_devices, which points at an __initconst of_device_id array; when probe is deferred past init memory being freed, of_find_matching_node_and_match walks freed memory and faults.\", \"candidates\": [{\"confidence\": 0.9, \"id\": \"C7905\", \"quote\": \"+static const struct of_device_id imx8mq_vpu_shared_resources[] __initconst = {\\n+ for_each_matching_node(node, vpu->variant->shared_devices) {\\n+   .shared_devices = imx8mq_vpu_shared_resources,\", \"reason\": \"The crash is in of_find_matching_node_and_match called from hantro_probe at hantro_drv.c:1047 and :1225, which are exactly the for_each_matching_node loop and the hantro_get_v4l2_m2m_dev(vpu) call added by this commit. The match table is declared __initconst, so once the driver probes via deferred_probe_work_func after init memory has been freed, of_match_node() walks the stale array and takes a level-3 translation fault (ldrb from the matches pointer). This explains why g1 registers fine and the fault happens while probing the second (g2) VPU, and why it is intermittent/deferred-probe dependent.\"}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:31:17.461851+00:00",
+  "seconds": 55.3,
+  "prompt_tokens": 73105,
+  "completion_tokens": 2575,
+  "reasoning_tokens": 2263,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "9be5ad743b2996d464e337d13463544bfcd52bec65eb0fec715a0d1c5d48b0a0"
+ },
+ "shown": [
+  "C2026",
+  "C8506",
+  "C1076",
+  "C7272",
+  "C9598",
+  "C5911",
+  "C9083",
+  "C9252",
+  "C2213",
+  "C9315",
+  "C9223",
+  "C8165",
+  "C9263",
+  "C2478",
+  "C7218",
+  "C6400",
+  "C9526",
+  "C7905"
+ ],
+ "est_tokens": 68668,
+ "n_commits": 18
+}

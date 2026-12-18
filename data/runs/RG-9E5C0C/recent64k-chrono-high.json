@@ -1,0 +1,39 @@
+{
+ "case": "RG-9E5C0C",
+ "arm": "recent",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"Boot-time Oops in hantro_probe on i.MX8MP while probing the second VPU instance, with a level-3 translation fault in of_find_matching_node_and_match.\",\n  \"abstain\": true,\n  \"candidates\": []\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:31:22.424253+00:00",
+  "seconds": 630.7,
+  "prompt_tokens": 76978,
+  "completion_tokens": 18105,
+  "reasoning_tokens": 18039,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "270f933caa1e2ebcf64cf50fd7255808dc92ac77be36c13b88c7645ff8797f40"
+ },
+ "shown": [
+  "C8887",
+  "C2221",
+  "C5925",
+  "C8554",
+  "C6055",
+  "C4967",
+  "C8279",
+  "C5122",
+  "C2799",
+  "C8648",
+  "C9303",
+  "C3184",
+  "C1738",
+  "C5753",
+  "C2992",
+  "C8030"
+ ],
+ "est_tokens": 68469,
+ "n_commits": 16
+}

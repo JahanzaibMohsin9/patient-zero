@@ -9,3 +9,5 @@ data/regz_reports/
 data/regz_rows_partial.json
 interim.py
 .claude/
+data/eval_print.txt
+data/prepare_evidence.log

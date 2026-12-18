@@ -1,0 +1,22 @@
+{
+ "case": "RG-415C5D",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"abstain\", \"subject\": \"abstain\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T14:44:38.284653+00:00",
+  "seconds": 7.7,
+  "prompt_tokens": 4247,
+  "completion_tokens": 477,
+  "reasoning_tokens": 452,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "827c34022765bb5462362d28ac1358758095fa53268681427a76327d973c7967"
+ },
+ "shown": [],
+ "est_tokens": 4164,
+ "n_commits": 0
+}

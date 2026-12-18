@@ -3,10 +3,18 @@
  "arm": "bm25",
  "budget": 64000,
  "order": "chrono",
- "content": null,
+ "content": "{\n  \"abstain\": false,\n  \"bug_summary\": \"Fn hotkeys stop working on a ThinkPad SL400 (an IdeaPad-derived Lenovo, driven through the VPC2004 EC path in ideapad-laptop). The report body contains no bisection hash, so the ranking is inferred from the symptom and the hardware.\",\n\n  \"candidates\": [\n    {\n      \"confidence\": 0.5,\n      \"id\": \"C4771\",\n      \"quote\": \"-               schedule();\\n+               usleep_range(IDEAPAD_EC_POLL_MIN_US, IDEAPAD_EC_POLL_MAX_US);\",\n      \"reason\": \"ideapad-laptop's ACPI notify handler and special-button scanner obtain the VPC event/status words through read_ec_data()/write_ec_cmd(), and this commit changed every EC poll from an immediate reschedule to a 150-300us sleep (with the sleep also happening before the first poll). On an old EC like the SL400's, that changed timing can make the event read come back empty or time out, so the Fn hotkey notifications are never decoded and forwarded.\"\n    },\n    {\n      \"confidence\": 0.2,\n      \"id\": \"C6225\",\n      \"quote\": \"+       case IDEAPAD_LAPTOP_YMC_EVENT:\\n+               ideapad_laptop_trigger_ec();\\n+               break;\",\n      \"reason\": \"This reworked the ideapad-laptop notification/notifier path and made lenovo-ymc depend on IDEAPAD_LAPTOP, so it touches the same shared VPC event handling used for Lenovo hotkeys. A defect in that reworked notify flow could swallow hotkey events, but the diff shown is mostly additive and no SL400-specific path is visible.\"\n    },\n    {\n      \"confidence\": 0.15,\n      \"id\": \"C6183\",\n      \"quote\": \"+obj-y                          += lenovo/\",\n      \"reason\": \"Moving ideapad-laptop/thinkpad_acpi into drivers/platform/x86/lenovo changed the Kconfig/Makefile layout and the module composition for Lenovo drivers. If ideapad-laptop ends up not being built or loaded on a given configuration, all VPC2004 hotkeys (including Fn keys) disappear, which matches the symptom but not a runtime bisection very well.\"\n    }\n  ]    }",
  "meta": {
-  "error": "network: Server disconnected without sending a response.",
-  "started": "2026-12-18T13:43:49.362012+00:00"
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T16:01:16.878051+00:00",
+  "seconds": 511.4,
+  "prompt_tokens": 71681,
+  "completion_tokens": 7508,
+  "reasoning_tokens": 6986,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "14564eb3562a82e341d68417ef0a34f8f8cf0198933dd5fdb380f030db27cabd"
  },
  "shown": [
   "C6225",
@@ -21,16 +29,20 @@
   "C6260",
   "C6962",
   "C7794",
+  "C7082",
   "C2421",
   "C9183",
+  "C5714",
   "C6000",
   "C4771",
   "C6183",
   "C2700",
+  "C6167",
   "C2672",
   "C1360",
   "C5297",
   "C7269",
+  "C5956",
   "C7963",
   "C5877",
   "C8571",
@@ -48,9 +60,8 @@
   "C6026",
   "C5097",
   "C1567",
-  "C8299",
-  "C7615"
+  "C8299"
  ],
- "est_tokens": 64546,
- "n_commits": 41
+ "est_tokens": 64570,
+ "n_commits": 44
 }

@@ -4,239 +4,511 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient Zero</title>
-<meta name="description" content="Patient Zero reads every commit in a Linux kernel release, about a million tokens, in one SubQ Savant request, and names the commit that caused a user's regression report: the job git bisect does with a dozen build-and-boot cycles.">
+<meta name="description" content="69 real Linux kernel regressions with answer keys from the kernel's regression tracker. SubQ Savant reads a subsystem's whole history, every diff, in one request and names the commit behind the report. Browse every case and compare with retrieval.">
+<meta property="og:title" content="Patient Zero: which commit broke it?">
+<meta property="og:description" content="Savant reads a kernel subsystem's whole history in one request and names the commit behind a real regression report. 69 cases, external answer keys, every response published.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--soft:light-dark(#4a4a4a,#a9c4b6);--em:#00a86b;--emd:light-dark(#00875a,#2fd197);--pink:light-dark(#ffd6e0,#5a2232);--pinkink:light-dark(#b0173f,#ff9ab4);--line:light-dark(#e4e4e4,#16352a);--panel:light-dark(#f6f6f4,#0a2219);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#06140e);--ink:light-dark(#0b0b0b,#eef7f2);--soft:light-dark(#555,#a9c4b6);--em:#00a86b;--emd:light-dark(#00774f,#2fd197);--emlt:light-dark(#c9f0de,#0f3a29);--pink:light-dark(#ffd6e0,#5a2232);--pinkink:light-dark(#b0173f,#ff9ab4);--amber:light-dark(#8a5a00,#ffc861);--amberlt:light-dark(#ffefc7,#3d2c08);--line:light-dark(#e2e2dc,#17382b);--panel:light-dark(#f1f1ec,#0b231a);--card:light-dark(#fff,#08190f);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
 a{color:inherit;text-underline-offset:3px}
-h1{font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
-h2{font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(34px,5.6vw,64px);line-height:1.02;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:18px;margin:0 0 6px}
-p{max-width:70ch}
+p{max-width:72ch}
+code,.mono{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
 .top{background:var(--em);color:#04140d}
-.top .lede{font-size:clamp(18px,2.2vw,23px);max-width:52ch;margin:0 0 22px;font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#04140d;color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:30px;border-top:2px solid #04140d}
+.top .kicker{font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+.top .lede{font-size:clamp(17px,2vw,21px);max-width:64ch;margin:0;font-weight:600}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:22px 0 10px;border-top:2px solid #04140d}
+.story div{padding:12px 16px 4px 0;font-size:15px;font-weight:600}
+.story b{display:block;font:800 12px/1 var(--mono);margin-bottom:6px;opacity:.7}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid #04140d;margin-top:8px}
 .fig{padding:14px 18px 4px 0}
-.fig b{display:block;font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.fig span{font-size:14px;font-weight:600;display:block;max-width:26ch}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
-.chip{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1.25 "Schibsted Grotesk",sans-serif;cursor:pointer;text-align:left}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.chip small{display:block;font-weight:400;opacity:.8}
-.timeline{background:var(--panel);border-radius:14px;padding:16px 16px 12px}
-.tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);margin-bottom:6px}
-.tl-head b{color:var(--ink)}
-svg.tl{width:100%;height:132px;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:6px}
+.fig b{display:block;font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;font-weight:600;display:block;max-width:32ch;margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#04140d;color:#fff;text-decoration:none;border:0;font:600 16px/1 "Schibsted Grotesk",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.btn.rev{background:var(--pinkink);color:light-dark(#fff,#2a0010)}
+:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button,.seg button,.chip{min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 "Schibsted Grotesk",sans-serif;cursor:pointer}
+.chip small{font-weight:400;opacity:.75}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.case-title{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:6px 0 10px}
+.facts b{color:var(--ink)}
+.hist{background:var(--panel);border-radius:16px;padding:14px 14px 10px}
+.hist-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.hist-top .lbl{font-size:14px;color:var(--soft);max-width:60ch}
+.hist-top .lbl b{color:var(--ink)}
+canvas.grid{display:block;width:100%;cursor:crosshair}
+.ticks{display:flex;justify-content:space-between;font:12px/1.2 var(--mono);color:var(--soft);margin-top:6px;gap:6px;flex-wrap:wrap}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.35 "Schibsted Grotesk",sans-serif;padding:7px 10px;border-radius:8px;max-width:min(420px,80vw);z-index:5;box-shadow:0 4px 18px #0004}
+.tip small{display:block;opacity:.75;font-family:var(--mono);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
-@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-.card{border:2px solid var(--line);border-radius:14px;padding:16px}
-.card.pick{border-color:var(--ink)}
-.mail{font:13px/1.5 var(--mono);background:var(--panel);border-radius:10px;padding:10px 12px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
-.tag{display:inline-block;font:600 13px/1 "Schibsted Grotesk",sans-serif;padding:6px 9px;border-radius:999px;background:var(--panel);margin:0 6px 6px 0}
-.tag.ok{background:var(--em);color:#04140d}.tag.no{background:var(--pink);color:var(--pinkink)}
-.files{font:12px/1.4 var(--mono);color:var(--soft);overflow-wrap:anywhere}
-.alts{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.alts li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.alts .n{display:inline-block;width:1.6em;font-weight:800}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:18px}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px}
+.mail{font:13px/1.5 var(--mono);background:var(--panel);border-radius:10px;padding:10px 12px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.duel{grid-template-columns:minmax(0,1fr)}}
+.ans h3{font-size:16px}
+.ans select{width:100%;font-weight:600}
+.ans .given{font-size:13px;color:var(--soft);margin:6px 0 10px}
+.ans .given b{color:var(--ink)}
+.pick{border-top:1px solid var(--line);padding:10px 0 4px}
+.pick .row{display:flex;gap:10px;align-items:flex-start}
+.pick .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--mono);background:var(--panel)}
+.pick.first .n{background:var(--ink);color:var(--bg)}
+.pick .s{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.pick .m{font:12px/1.5 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.pick.istruth .n{background:var(--pinkink);color:#fff}
+.pick.istruth .s{color:var(--pinkink)}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--soft);min-height:28px}
+pre.q{font:12px/1.45 var(--mono);background:var(--panel);border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;max-height:260px;overflow:auto}
+.why{font-size:14px;margin:6px 0 0}
+.tag{display:inline-block;font:600 12px/1 "Schibsted Grotesk",sans-serif;padding:4px 7px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.tag.ok{background:var(--emlt);color:var(--emd)}.tag.warn{background:var(--amberlt);color:var(--amber)}
+.revealbar{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:2px dashed var(--pinkink)}
+.revealbar p{margin:0;font-size:15px;flex:1 1 260px}
 .reveal{margin-top:16px;padding:16px;border-radius:14px;background:var(--pink);color:light-dark(#3a0614,#ffe3ea)}
-.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
-.verdict{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink)}
-.verdict b{display:block;font-size:15px}
+.reveal h3{font-size:20px;overflow-wrap:anywhere}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.verdict{background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px}
+.verdict b{display:block;font-size:14px;margin-bottom:3px}
+.verdict .mk{font:800 14px/1 var(--mono);margin-right:6px}
+.verdict.y .mk{color:var(--emd)}.verdict.x .mk{color:var(--pinkink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 12px}
+.filters label{font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:center}
+select,input[type=search]{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;max-height:560px;overflow:auto;padding:3px}
+.item{all:unset;box-sizing:border-box;display:grid;gap:5px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.item[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.item:focus-visible{outline:3px solid var(--pinkink)}
+.item .t{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.item .m{font:12px/1.3 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dot{font:600 11px/1 var(--mono);padding:4px 6px;border-radius:6px;background:var(--panel)}
+.dot.h1{background:var(--em);color:#04140d}.dot.h3{background:var(--emlt);color:var(--emd)}.dot.h0{background:var(--pink);color:var(--pinkink)}.dot.na{opacity:.55}
+.count{font-size:14px;color:var(--soft)}
 .results{background:var(--panel)}
-.bars{display:grid;gap:12px;margin-top:10px}
-.bar-row{display:grid;grid-template-columns:minmax(140px,260px) minmax(0,1fr);gap:12px;align-items:center}
-@media(max-width:600px){.bar-row{grid-template-columns:minmax(0,1fr)}}
-.bar-track{background:var(--bg);border-radius:8px;height:34px;position:relative;overflow:hidden}
-.bar-fill{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:8px}
-.bar-fill.lc{background:var(--em)}
-.bar-fill.t5{opacity:.28}
-.bar-val{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--bg);white-space:nowrap}
-.bar-val.out{color:var(--ink)}
-.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start}
+@media(max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.tbl{overflow-x:auto;background:var(--card);border-radius:14px;border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:10px;font-size:13px;color:var(--soft)}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.hl td{background:var(--emlt)}
+.ci{display:block;font:11px/1.3 var(--mono);color:var(--soft)}
+.callout{background:var(--card);border-left:6px solid var(--em);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.callout.warn{border-left-color:var(--pinkink)}
+svg.chart{width:100%;height:auto;display:block;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .step{border-top:4px solid var(--em);padding-top:12px}
+.step p{font-size:15px}
 .note{font-size:14px;color:var(--soft)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+pre.cmd{font:13px/1.5 var(--mono);background:#04140d;color:#cfe9dc;border-radius:10px;padding:12px 14px;overflow-x:auto}
 footer{background:#04140d;color:#cfe9dc}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.bar-fill{transition:width .5s ease}}
+@media(max-width:600px){.band{padding-block:24px}.list{max-height:420px}th,td{padding:6px 6px}.fig b{font-size:34px}}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:pop .35s ease}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
 </style>
 </head>
 <body>
 <header class="band top">
  <div class="wrap">
-  <h1>Patient Zero</h1>
-  <p class="lede" id="lede"></p>
-  <div class="links">
-   <a class="btn" href="#case">Replay a real regression</a>
-   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero">Code and raw runs</a>
-   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero/blob/main/RESULTS.md">Full results</a>
+  <p class="kicker">Patient Zero · built with SubQ Savant</p>
+  <h1>A kernel user reports a regression. Which commit broke it?</h1>
+  <p class="lede">Each case is a real Linux regression, and the kernel's regression tracker recorded which commit caused it. Savant receives the user's report and the whole history of the affected code in one request: every commit with its full diff, <span id="tokline">often over a million tokens</span>. It names the commit. The recorded answer stays hidden until you reveal it.</p>
+  <div class="story" aria-label="How a case works">
+   <div><b>01 · REPORT</b>A real bug report from the kernel mailing lists</div>
+   <div><b>02 · HISTORY</b>150 to 2,200 commits that could be the cause, each with its diff</div>
+   <div><b>03 · ONE REQUEST</b>Savant reads all of them and names the culprit</div>
+   <div><b>04 · REVEAL</b>Compare with the commit the tracker recorded</div>
   </div>
-  <div class="figs" id="figs"></div>
+  <div class="figs" id="heroFigs" aria-live="polite"></div>
+  <p id="heroNote" style="margin:14px 0 0;font-size:15px;font-weight:600;max-width:80ch"></p>
+  <div class="links">
+   <a class="btn" href="#investigate">Open a case</a>
+   <a class="btn ghost" href="#results">Results</a>
+   <a class="btn ghost" href="#trust">Check the numbers</a>
+   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero">GitHub</a>
+  </div>
  </div>
 </header>
 
-<section class="band" id="case">
+<main>
+<section class="band" id="investigate" aria-labelledby="invh">
  <div class="wrap">
-  <h2>A user reports a regression. Which of the release's commits broke it?</h2>
-  <p id="case-intro"></p>
-  <div class="chips" id="chips" role="group" aria-label="Choose a regression"></div>
-  <div class="timeline">
-   <div class="tl-head"><span id="tl-left"></span><span id="tl-right"></span></div>
-   <svg class="tl" id="tl" role="img" aria-label="Commits in the release range by day, with the model's pick marked"></svg>
-   <div class="legend" id="legend"></div>
-  </div>
-  <div class="cols">
-   <div class="card">
-    <h3>The report</h3>
-    <div id="rep-meta" class="note"></div>
-    <div class="mail" id="rep"></div>
+  <div class="inv-head">
+   <div>
+    <h2 id="invh">Investigate a case</h2>
+    <div class="seg" role="group" aria-label="Benchmark">
+     <button data-exp="dir" aria-pressed="true">Primary: subsystem history with diffs</button>
+     <button data-exp="range" aria-pressed="false">Release range, one line per commit</button>
+    </div>
    </div>
-   <div class="card pick">
-    <h3>Savant's answer</h3>
-    <div id="pick"></div>
+   <div class="nav">
+    <button id="prev">← Previous</button>
+    <button id="rand">Random case</button>
+    <button id="next">Next →</button>
    </div>
   </div>
-  <button class="btn" id="reveal-btn" style="margin-top:18px">Reveal the bisected culprit</button>
-  <div class="reveal" id="reveal" hidden></div>
+  <div class="seg" role="group" aria-label="Example cases" id="featured" style="margin:-4px 0 16px">
+   <button data-go="RG-9D30BF">Only full history right · 2,000 commits</button>
+   <button data-go="RG-FD8249">Only retrieval right</button>
+   <button data-go="RG-0ADEF9">Both right</button>
+   <button data-go="RG-EE851C">Both wrong</button>
+  </div>
+  <div id="case" aria-live="polite"><p class="note">Loading the case…</p></div>
+
+  <h3 style="margin-top:34px">Browse the complete evaluation</h3>
+  <p class="note" style="margin:0">Every scheduled case is here, failures included. Each tag is one method's result: <span class="dot h1">1</span> first pick right, <span class="dot h3">≤5</span> culprit in its top 5, <span class="dot h0">✗</span> missed, <span class="dot na">–</span> request failed. An opened case still hides its answer until you reveal it.</p>
+  <div class="filters">
+   <label>Outcome <select id="fOut">
+    <option value="">All cases</option>
+    <option value="full">Only full history right</option>
+    <option value="retrieval">Only BM25 64k right</option>
+    <option value="both">Both right</option>
+    <option value="neither">Both wrong</option>
+    <option value="incomplete">A request failed</option>
+   </select></label>
+   <label>Report <select id="fBis">
+    <option value="">Any</option><option value="1">Mentions an earlier bisection</option><option value="0">No bisection mentioned</option>
+   </select></label>
+   <input type="search" id="fQ" placeholder="Search titles or paths" aria-label="Search case titles or paths">
+   <span class="count" id="count"></span>
+  </div>
+  <div class="list" id="list" role="list"></div>
  </div>
 </section>
 
-<section class="band results" id="results">
+<section class="band results" id="results" aria-labelledby="resh">
  <div class="wrap">
-  <h2>Results</h2>
-  <div class="seg" id="exps" role="group" aria-label="Which experiment"></div>
-  <p id="exp-intro"></p>
-  <div class="seg" id="strata" role="group" aria-label="Which cases"></div>
-  <div class="bars" id="bars"></div>
-  <p class="note" id="bars-note"></p>
-  <div class="scroll" style="margin-top:22px"><table class="stack" id="table"></table></div>
+  <h2 id="resh">Results</h2>
+  <p>Every number here is read from <a href="eval/metrics.json">metrics.json</a>, which <code>evaluate.py</code> computes from the saved responses. It needs no key and makes no model calls. In the totals, a failed request counts as a miss. The paired tests use only the cases where both methods answered.</p>
+  <div class="seg" role="group" aria-label="Benchmark" id="rexp">
+   <button data-r="dir" aria-pressed="true">Primary: subsystem history</button>
+   <button data-r="range" aria-pressed="false">Release range</button>
+   <button data-r="fix" aria-pressed="false">Fix → introducing commit</button>
+  </div>
+  <div class="seg" role="group" aria-label="Subset of cases" id="rstrata" style="margin-top:8px"></div>
+  <div class="rgrid" style="margin-top:14px">
+   <div><div class="tbl"><table id="rtable"></table></div><div id="rpaired"></div></div>
+   <div id="rside"></div>
+  </div>
  </div>
 </section>
 
-<section class="band" id="how">
+<section class="band" id="method" aria-labelledby="mh">
  <div class="wrap">
-  <h2>How it works</h2>
-  <div class="steps" id="steps"></div>
+  <h2 id="mh">How the benchmark is built</h2>
+  <div class="steps">
+   <div class="step"><h3>1 · Answer keys from outside</h3><p>regzbot, the kernel's regression tracker, lists 2,301 regressions. 650 of them have a recorded culprit, a linked report and a fix. Kernel developers identified those culprits, usually by bisection. We labelled nothing.</p></div>
+   <div class="step"><h3>2 · Blinded reports</h3><p>We fetch the first report from lore.kernel.org and strip quoted text, bisect logs, commit ids and trailers. Reports that still name the culprit's subject (55) or are patches rather than reports (126) are dropped before any model sees them.</p></div>
+   <div class="step"><h3>3 · History up to the report</h3><p>The candidates are every commit to the affected directory from August 2024 until the report was sent, with diffs, oldest first. Nothing after the report can appear, so the fix is never a candidate. Commits get random ids, so no SHA is shown.</p></div>
+   <div class="step"><h3>4 · Same prompt, different evidence</h3><p>Every method gets the same instructions and report. Only the history differs: all of it, the BM25 top 256k or 64k tokens (the report is the query), or the latest 64k. A no-history run checks memorisation, and BM25 alone ranks without a model.</p></div>
+  </div>
+  <div class="callout warn" style="margin-top:22px"><p style="margin:0"><b>Read this before the numbers.</b> Each directory boundary is derived from the files the recorded culprit touched: their common directory, widened until it holds 150 commits. A real user would not know that boundary exactly. Every method shares it, so comparisons between methods are fair, but the absolute hit rates are higher than they would be without a hint of where to look. The release-range benchmark uses less, only the tags the culprit sits between, and those come from the culprit too. Every prediction is a lead for a developer to test. No build or regression test was run, so we claim no bisection steps saved.</p></div>
+  <div id="audit"></div>
  </div>
 </section>
 
-<section class="band" id="limits" style="padding-top:0">
+<section class="band results" id="trust" aria-labelledby="th">
  <div class="wrap">
-  <h2>What this does not show</h2>
-  <ul id="limits-list"></ul>
+  <h2 id="th">Check it yourself</h2>
+  <p>The manifest has one row for every scheduled case and method. Each row gives the request's SHA-256, input tokens, latency, the parsed answer, how it was scored and any error. The raw responses are in <code>data/runs/</code>. To recompute every published number offline:</p>
+  <pre class="cmd">git clone https://github.com/JahanzaibMohsin9/patient-zero &amp;&amp; cd patient-zero
+python evaluate.py --check     # Python standard library only: no key, no network, no model calls</pre>
+  <div class="dl">
+   <a class="btn alt" href="eval/manifest.csv" download>manifest.csv</a>
+   <a class="btn ghost" href="eval/manifest.json" download>manifest.json</a>
+   <a class="btn ghost" href="eval/metrics.json" download>metrics.json</a>
+   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero/blob/main/RESULTS.md">RESULTS.md</a>
+  </div>
+  <p class="note" id="modelinfo"></p>
  </div>
 </section>
+</main>
 
 <footer class="band">
  <div class="wrap">
-  <p>Built for Subquadratic's Contextmaxxing competition with SubQ Savant 1.4. #BuiltWithSavant. Ground truth from the Linux kernel regression tracker (regzbot) and developers' Fixes: tags. Kernel commits are © their authors under GPL-2.0; reports are public mailing-list posts on lore.kernel.org, quoted for analysis. Code: <a href="https://github.com/JahanzaibMohsin9/patient-zero">github.com/JahanzaibMohsin9/patient-zero</a>.</p>
+  <p style="margin:0">Patient Zero · an entry in SubQ's Contextmaxxing challenge · model <code>subq-savant-1.4</code> · reports belong to their authors (lore.kernel.org), commits to the Linux kernel · <a href="https://github.com/JahanzaibMohsin9/patient-zero">source</a></p>
  </div>
 </footer>
+<div class="tip" id="tip" hidden></div>
 
 <script>
-{
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=(a,n)=>n?100*a/n:0;
-let D=null,cur=0,exp=0,revealed=false,stratum=null;
-const COL={truth:'var(--pinkink)',savant:'var(--ink)',search:'var(--em)'};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
+const pct = (k, n) => n ? Math.round(100 * k / n) + "%" : "–";
+const pts = d => `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))}`;
+const LABEL = {whole:"Full history", bm25256k:"BM25 256k", bm2564k:"BM25 64k", recent64k:"Latest 64k", fixonly:"No history", "bm25-alone":"BM25 alone", filehist64k:"git log of fixed files", "blame-context":"git blame + context", "blame-bszz":"git blame (B-SZZ)"};
+const LONG = {whole:"Savant · whole history, one request", bm25256k:"Savant · BM25 top 256k tokens", bm2564k:"Savant · BM25 top 64k tokens", recent64k:"Savant · most recent 64k tokens", fixonly:"Savant · report only (memory check)", "bm25-alone":"BM25 ranking alone, no model"};
+let INDEX = [], METRICS = null, EXP = "dir", CUR = null, CASE = null, REVEALED = false, RIGHT = "bm2564k", VIEW = "whole", GEOM = null;
+const getJSON = async u => { const r = await fetch(u); if(!r.ok) throw new Error(u + " " + r.status); return r.json(); };
+const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
-function figs(){
- $('lede').textContent=D.lede;
- $('case-intro').textContent=D.case_intro;
- $('figs').innerHTML=D.figures.map(([b,s])=>`<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+function hero(){
+  const S = METRICS.experiments.dir.strata.all, A = Object.fromEntries(S.arms.map(x => [x.arm, x]));
+  const P = S.paired.find(x => x.b === "bm2564k"), p = P.hit1;
+  const M = METRICS.experiments.dir.strata["BM25-64k input missed the culprit"], mw = M.arms.find(x => x.arm === "whole");
+  $("#tokline").textContent = `a median of ${fmt(Math.round(A.whole.median_input_tokens / 1000))}k tokens and up to ${(A.whole.max_input_tokens / 1e6).toFixed(1)}M`;
+  $("#heroFigs").innerHTML = `
+   <div class="fig"><b>${A.whole.hit1}/${A.whole.scheduled}</b><span>regressions where the first pick from the full history is the recorded culprit (${pct(A.whole.hit1, A.whole.scheduled)}). BM25 top 64k + Savant: ${A.bm2564k.hit1}/${A.bm2564k.scheduled}</span></div>
+   <div class="fig"><b>${p.wins} to ${p.losses}</b><span>cases where only the full history was right, against cases where only retrieval was, over ${P.n} paired cases (exact McNemar p = ${p.mcnemar_p})</span></div>
+   <div class="fig"><b>${mw.hit1} of ${mw.completed}</b><span>cases solved by the full history after the 64k selection had dropped the culprit</span></div>
+   <div class="fig"><b>0/${S.cases}</b><span>named by Savant from the report alone, with no history: the answers come from reading, not memory</span></div>`;
+  const B = A.bm25256k, PB = S.paired.find(x => x.b === "bm25256k");
+  if(B) $("#heroNote").innerHTML = `Honest limit: with four times the retrieval budget, BM25 top 256k plus Savant gets ${B.hit1}/${B.scheduled}, a statistical tie with the full history (paired ${PB.hit1.wins} to ${PB.hit1.losses}, p = ${PB.hit1.mcnemar_p}). Even then, the culprit was missing from its input in ${B.truth_missing_answered} of the ${B.completed} cases it answered. The full history needs no retriever or budget. Within the directory, which this benchmark takes from the culprit, it contains the answer by construction. <a href="#results">See the context-size results.</a>`;
 }
 
-function chips(){
- $('chips').innerHTML=D.cases.map((c,i)=>`<button class="chip" aria-pressed="${i===cur}">${esc(c.short)}<small>${esc(c.area)} · ${c.n.toLocaleString()} commits</small></button>`).join('');
- $('chips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;chips();show()});
+function filtered(){
+  const o = $("#fOut").value, b = $("#fBis").value, q = $("#fQ").value.toLowerCase().trim();
+  return INDEX.filter(c => c.exp === EXP && (!o || c.outcome === o) && (!b || String(+c.bisect) === b) && (!q || (c.title + " " + c.scope + " " + c.id).toLowerCase().includes(q)));
+}
+function dot(a, v){
+  const cls = v == null ? "na" : v === 1 ? "h1" : v === 0 ? "h0" : "h3", t = v == null ? "–" : v === 1 ? "1" : v === 0 ? "✗" : "≤" + v;
+  const what = v == null ? "request failed" : v === 1 ? "first pick right" : v === 0 ? "missed" : "culprit in its top " + v;
+  return `<span class="dot ${cls}" title="${esc(LABEL[a])}: ${what}">${esc(LABEL[a])} ${t}</span>`;
+}
+function renderList(){
+  const L = filtered(), arms = EXP === "dir" ? ["whole","bm2564k","bm25256k","recent64k"] : ["whole","bm2564k"];
+  $("#count").textContent = `${L.length} of ${INDEX.filter(c => c.exp === EXP).length} cases`;
+  $("#list").innerHTML = L.map(c => `<button class="item" role="listitem" data-id="${c.id}" ${CUR === c.id ? 'aria-current="true"' : ""}>
+     <span class="t">${esc(c.title)}</span>
+     <span class="m">${c.id} · ${esc(c.scope)} · ${fmt(c.n)} commits · ${c.date}${c.bisect ? " · bisected" : ""}</span>
+     <span class="dots">${arms.filter(a => a in c.v).map(a => dot(a, c.v[a])).join("")}</span></button>`).join("") || `<p class="note">No case matches these filters.</p>`;
+  $$("#list .item").forEach(b => b.onclick = async () => { await openCase(b.dataset.id); $("#investigate").scrollIntoView({behavior:"smooth"}); });
 }
 
-function drawTl(){
- const c=D.cases[cur],svg=$('tl'),W=svg.clientWidth||800,H=132,top=22,base=104;
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const max=Math.max(...c.hist),bw=(W-16)/c.hist.length,x=p=>8+(W-16)*p;
- let s='';
- c.hist.forEach((v,i)=>{const h=(base-top-8)*Math.sqrt(v/max);if(v)s+=`<rect x="${(8+i*bw).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--soft)" fill-opacity=".35"/>`});
- s+=`<line x1="8" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--soft)" stroke-opacity=".5"/>`;
- const mark=(p,col,label,y,ty)=>{if(p==null)return'';const X=x(p),tx=Math.min(Math.max(X,48),W-48);return`<line x1="${X}" x2="${X}" y1="${y}" y2="${base+2}" stroke="${col}" stroke-width="3"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${esc(label)}</text>`};
- const w=c.whole?.candidates?.[0];
- if(w&&w.pos!=null)s+=mark(w.pos,COL.savant,'Savant',top,top-8);
- if(revealed)s+=mark(c.truth.pos,COL.truth,'culprit',top+10,H-4);
- svg.innerHTML=s;
- $('tl-left').innerHTML=`<b>${esc(c.good)} → ${esc(c.bad)}</b>: ${c.n.toLocaleString()} commits, ${esc(c.first_date)} to ${esc(c.last_date)}`;
- $('tl-right').textContent=`git bisect: about ${Math.ceil(Math.log2(c.n))} build-boot-test rounds`;
- $('legend').innerHTML=[['soft','commits per day'],['savant',"Savant's first pick"],...(revealed?[['truth','bisected culprit']]:[])].map(([k,l])=>`<span><i style="background:${k==='soft'?'var(--soft)':COL[k]};${k==='soft'?'opacity:.45':''}"></i>${esc(l)}</span>`).join('');
+async function openCase(id, push = true){
+  CUR = id; REVEALED = false;
+  $("#case").innerHTML = `<p class="note">Loading ${esc(id)}…</p>`;
+  CASE = await getJSON(`data/case/${id}.json`);
+  if(CASE.exp !== EXP){ EXP = CASE.exp; $$("[data-exp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.exp === EXP)); }
+  RIGHT = CASE.methods.bm2564k ? "bm2564k" : Object.keys(CASE.methods).find(a => a !== "whole");
+  VIEW = "whole";
+  if(push) history.replaceState(null, "", "#case=" + id);
+  renderCase(); renderList();
+}
+function seenSet(m){
+  if(!m || m.seen === "all") return null;
+  const s = new Set(); if(m.seen === "none") return s;
+  for(const [a, l] of m.seen) for(let i = 0; i < l; i++) s.add(a + i);
+  return s;
+}
+function givenLine(a, m){
+  const parts = [];
+  if(a === "bm25-alone") parts.push(`ranks all <b>${fmt(CASE.n)}</b> commits by word overlap with the report`);
+  else if(a === "fixonly") parts.push(`<b>the report only</b>, no history`);
+  else parts.push(`<b>${fmt(a === "whole" ? CASE.n : m.seen_n)}</b> of ${fmt(CASE.n)} commits${CASE.exp === "dir" ? ", with diffs" : ", one line each"}`);
+  if(m.tokens) parts.push(`<b>${fmt(m.tokens)}</b> input tokens`);
+  if(a !== "bm25-alone") parts.push("1 request");
+  if(m.seconds) parts.push(`${Math.round(m.seconds)} s`);
+  if(a !== "whole" && a !== "fixonly" && a !== "bm25-alone" && REVEALED) parts.push(m.truth_in_input ? "culprit was in its input" : "<b>culprit was not in its input</b>");
+  return parts.join(" · ");
+}
+function pickHTML(p){
+  if(p.invented) return `<div class="pick"><div class="row"><span class="n">${p.rank}</span><div class="s">${esc(p.id)}: an id that was not in its input</div></div></div>`;
+  const isT = REVEALED && p.sha === CASE.truth.sha, first = p.rank === 1;
+  const qv = first && p.quote_ok != null ? ` · <span class="tag ${p.quote_ok ? "ok" : "warn"}">${p.quote_ok ? "quote found in this commit" : "quote not verbatim"}</span>` : "";
+  return `<div class="pick ${first ? "first" : ""} ${isT ? "istruth" : ""}"><div class="row"><span class="n">${p.rank}</span><div>
+     <div class="s">${esc(p.subject)}${isT ? " · recorded culprit" : ""}</div>
+     <div class="m">${esc(p.id)} · ${p.date} · commit #${fmt(p.i + 1)}${p.confidence != null ? " · confidence " + p.confidence : ""}${qv}</div>
+     ${first && p.reason ? `<p class="why">${esc(p.reason)}</p>` : p.reason ? `<details><summary>Its reasoning</summary><p class="why">${esc(p.reason)}</p></details>` : ""}
+     ${p.quote ? `<details><summary>Quoted evidence</summary><pre class="q">${esc(p.quote)}</pre></details>` : ""}</div></div></div>`;
+}
+function answerCard(a){
+  const m = CASE.methods[a];
+  let head;
+  if(a === "whole") head = `<h3>${LONG.whole}</h3>`;
+  else head = `<select aria-label="Method to compare" id="rightSel">${Object.keys(CASE.methods).filter(x => x !== "whole").map(x => `<option value="${x}" ${x === a ? "selected" : ""}>${esc(LONG[x])}</option>`).join("")}</select>`;
+  if(!m) return `<div class="card ans">${head}<p class="note">Not run on this case.</p></div>`;
+  let body;
+  if(["error","missing","unparsed"].includes(m.status)) body = `<p><span class="tag warn">request failed</span> ${esc(m.error || m.status)}. It counts as a miss in the totals.</p>`;
+  else if(a === "fixonly") body = `<p class="why">${m.abstain ? "It abstained: without the history it cannot name the commit." : "It named: " + esc(m.said)}</p>`;
+  else if(!m.picks.length) body = `<p class="note">It returned no candidate (abstained).</p>`;
+  else body = m.picks.slice(0, a === "bm25-alone" ? 5 : 3).map(pickHTML).join("");
+  return `<div class="card ans" ${a === "whole" ? 'style="border-color:var(--em)"' : ""}>${head}<p class="given">Given ${givenLine(a, m)}${m.summary ? `<br>Its reading of the report: <i>${esc(m.summary)}</i>` : ""}</p>${body}</div>`;
+}
+function verdict(a){
+  const m = CASE.methods[a], t = CASE.truth;
+  let y = false, txt;
+  if(["error","missing","unparsed"].includes(m.status)) txt = "The request failed, so it counts as a miss.";
+  else if(a === "fixonly") txt = m.hit1 ? "It named the culprit from memory." : "With no history it could not name the commit, so the answer is not memorised.";
+  else {
+    const r = m.picks.findIndex(p => p.sha === t.sha), br = CASE.methods["bm25-alone"]?.truth_rank;
+    if(m.hit1){ y = true; txt = "Accepted: its first pick is the recorded culprit." + (m.picks[0].quote_ok === true ? " The quote is found in that commit." : m.picks[0].quote_ok === false ? " The quote is not verbatim, so the citation is not verified." : ""); }
+    else if(a === "bm25-alone") txt = `Rejected: BM25 ranked the culprit #${fmt(m.truth_rank)} of ${fmt(CASE.n)}.`;
+    else if(m.truth_in_input === false) txt = `Rejected: the culprit was not among the ${fmt(m.seen_n)} commits it was given${br ? ` (BM25 ranked it #${fmt(br)})` : ""}, so it could not be found.`;
+    else if(!m.picks.length) txt = "Rejected: it abstained, although the culprit was in its input.";
+    else txt = r > 0 ? `Rejected: the culprit is its pick #${r + 1}, not its first.` : "Rejected: the culprit was in its input, but it named other commits.";
+  }
+  return `<div class="verdict ${y ? "y" : "x"}"><b><span class="mk">${y ? "✓" : "✗"}</span>${esc(LONG[a])}</b>${txt}</div>`;
+}
+function revealHTML(){
+  const t = CASE.truth, order = ["whole","bm25256k","bm2564k","recent64k","bm25-alone","fixonly"].filter(a => CASE.methods[a]);
+  return `<div class="reveal" id="revealbox" tabindex="-1"><h3>Recorded culprit: ${esc(t.subject)}</h3>
+    <div class="mono" style="font-size:13px">${esc(t.id)} · ${t.date} · commit #${fmt(t.i + 1)} of ${fmt(CASE.n)} · <a href="${esc(t.url)}" rel="noopener">${t.sha} on git.kernel.org</a>${CASE.report_url ? ` · <a href="${esc(CASE.report_url)}" rel="noopener">original report</a>` : ""}</div>
+    <p style="margin:8px 0 0;font-size:14px">regzbot, the kernel's regression tracker, recorded this commit as the cause, typically after a developer bisected it. Only an exact match counts. This identifies a historical culprit; it does not re-run the regression test.</p>
+    <div class="verdicts">${order.map(verdict).join("")}</div></div>`;
+}
+function renderCase(){
+  const c = CASE;
+  $("#case").innerHTML = `
+   <p class="case-title">${esc(c.title)}</p>
+   <div class="facts"><span>Case <b>${c.id}</b></span><span>Reported <b>${c.report_date}</b></span><span>${c.exp === "dir" ? "Directory" : "Range"} <b class="mono">${esc(c.scope)}</b></span><span><b>${fmt(c.n)}</b> candidate commits</span>${c.bisect ? "<span><b>Report mentions an earlier bisection</b></span>" : ""}${c.quotes_code ? `<span><b>Report quotes ${c.quotes_code} line${c.quotes_code > 1 ? "s" : ""} of the culprit's diff</b></span>` : ""}</div>
+   <div class="hist">
+    <div class="hist-top"><span class="lbl">Each square is a commit, oldest first, from <b>${c.first}</b> to <b>${c.last}</b>. Green squares are what <b id="viewname">${esc(LABEL[VIEW])}</b> was given. Hover over a square to read it.</span>
+     <div class="seg" role="group" aria-label="Show the input of">${Object.keys(c.methods).filter(a => a !== "fixonly" && a !== "bm25-alone").map(a => `<button data-view="${a}" aria-pressed="${a === VIEW}">${esc(LABEL[a])}</button>`).join("")}</div></div>
+    <canvas class="grid" id="grid" role="img" aria-label="Grid of ${fmt(c.n)} candidate commits"></canvas>
+    <div class="ticks"><span>↖ oldest: ${c.first}</span><span>rows read left to right</span><span>newest: ${c.last} ↘</span></div>
+    <div class="legend"><span><i style="background:#00a86b"></i>given to the method</span><span><i style="background:${dark() ? "#17382b" : "#d6d6cc"}"></i>not given</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink)"></i>full history's top 3</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px #e0a000"></i>compared method's top 3</span>${REVEALED ? `<span><i style="background:#d81b52"></i>recorded culprit</span>` : ""}</div>
+   </div>
+   <div class="cols">
+    <div class="card"><h3>The report</h3><div class="note">${esc(c.report_subject)}${c.report_url ? ` · <a href="${esc(c.report_url)}" rel="noopener">on lore.kernel.org</a>` : ""}</div><pre class="mail">${esc(c.report)}</pre></div>
+    <div>
+     <div class="duel">${answerCard("whole")}${answerCard(RIGHT)}</div>
+     ${REVEALED ? revealHTML() : `<div class="revealbar"><button class="btn rev" id="reveal">Reveal the recorded culprit</button><p>Read the report and both answers first. The tracker's answer and each method's verdict stay hidden until you click.</p></div>`}
+    </div>
+   </div>`;
+  $$("[data-view]").forEach(b => b.onclick = () => { VIEW = b.dataset.view; $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#viewname").textContent = LABEL[VIEW]; draw(); });
+  const rs = $("#rightSel"); if(rs) rs.onchange = () => { RIGHT = rs.value; renderCase(); };
+  const rv = $("#reveal"); if(rv) rv.onclick = () => { REVEALED = true; renderCase(); $("#revealbox").focus({preventScroll:true}); $("#revealbox").scrollIntoView({behavior:"smooth", block:"nearest"}); };
+  draw();
+}
+function draw(){
+  const cv = $("#grid"); if(!cv || !CASE) return;
+  const W = cv.clientWidth || cv.parentElement.clientWidth, n = CASE.n;
+  let cell = n > 6000 ? 5 : n > 2500 ? 7 : n > 900 ? 10 : 14;
+  if(W < 520) cell = Math.max(3, Math.round(cell * 0.6));
+  const cols = Math.max(10, Math.floor(W / cell)), rows = Math.ceil(n / cols), H = rows * cell, dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const seen = seenSet(CASE.methods[VIEW]), on = "#00a86b", off = dark() ? "#17382b" : "#d6d6cc", gap = cell >= 6 ? 1 : 0.5;
+  for(let i = 0; i < n; i++){ g.fillStyle = (!seen || seen.has(i)) ? on : off; g.fillRect((i % cols) * cell, Math.floor(i / cols) * cell, cell - gap, cell - gap); }
+  const ring = (i, color) => { const r = Math.max(cell + 4, 11), x = (i % cols) * cell + cell / 2, y = Math.floor(i / cols) * cell + cell / 2;
+    g.strokeStyle = color; g.lineWidth = 2.5; g.strokeRect(x - r / 2, y - r / 2, r, r); };
+  (CASE.methods[RIGHT]?.picks || []).slice(0, 3).forEach(p => p.i != null && ring(p.i, "#e0a000"));
+  (CASE.methods.whole?.picks || []).slice(0, 3).forEach(p => p.i != null && ring(p.i, dark() ? "#eef7f2" : "#0b0b0b"));
+  if(REVEALED){ const i = CASE.truth.i, x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
+    g.fillStyle = "#d81b52"; g.fillRect(x - 1, y - 1, cell + 1, cell + 1); g.strokeStyle = "#d81b52"; g.lineWidth = 3; g.beginPath(); g.arc(x + cell / 2, y + cell / 2, Math.max(cell * 1.4, 12), 0, 7); g.stroke(); }
+  GEOM = {cols, cell, n};
+}
+function hover(e){
+  const cv = $("#grid"), tip = $("#tip"); if(!GEOM || !cv) return;
+  const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, cx = Math.floor(x / GEOM.cell);
+  const i = Math.floor(y / GEOM.cell) * GEOM.cols + cx;
+  if(x < 0 || y < 0 || cx >= GEOM.cols || i >= GEOM.n){ tip.hidden = true; return; }
+  const labels = ["whole", RIGHT].flatMap(a => (CASE.methods[a]?.picks || []).filter(p => p.i === i).map(p => `${LABEL[a]} pick #${p.rank}`));
+  let info = CASE.pool ? `${CASE.pool[i][0]} · ${esc(CASE.pool[i][1])}` : "";
+  if(!info){ const p = ["whole", RIGHT].flatMap(a => CASE.methods[a]?.picks || []).find(p => p.i === i); info = p ? `${p.date} · ${esc(p.subject)}` : "<i>one-line record (subjects are shown for picks only in this view)</i>"; }
+  const s = seenSet(CASE.methods[VIEW]);
+  tip.innerHTML = `<small>commit #${fmt(i + 1)} of ${fmt(GEOM.n)}${s ? (s.has(i) ? " · given to " : " · not given to ") + LABEL[VIEW] : ""}</small>${info}${labels.length ? `<small>${labels.join(" · ")}</small>` : ""}${REVEALED && CASE.truth.i === i ? "<small>recorded culprit</small>" : ""}`;
+  tip.hidden = false;
+  tip.style.left = Math.max(8, Math.min(e.pageX + 14, scrollX + innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = (e.pageY + 16) + "px";
 }
 
-function cand(p,big){
- return `<p style="margin:0 0 6px"><b>${esc(p.subject)}</b><br><span class="note">${esc(p.date)} · ${esc(p.sha.slice(0,12))}</span></p><div class="files">${p.files.map(esc).join('<br>')}${p.more?`<br>+${p.more} more files`:''}</div>${big?`<p style="margin:10px 0 0">${esc(p.reason)}</p>`:''}`;
+let REXP = "dir", RSTR = "all";
+const ci = a => a ? `CI ${Math.round(a[0] * 100)}–${Math.round(a[1] * 100)}%` : "";
+function renderResults(){
+  const E = METRICS.experiments[REXP], strata = Object.keys(E.strata).sort((a, b) => (a !== "all") - (b !== "all") || (a === "every method answered") - (b === "every method answered"));
+  if(!strata.includes(RSTR)) RSTR = strata[0];
+  $("#rstrata").innerHTML = strata.map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s === RSTR}">${esc(s)} <small>${E.strata[s].cases}</small></button>`).join("");
+  $$("#rstrata [data-s]").forEach(b => b.onclick = () => { RSTR = b.dataset.s; renderResults(); });
+  const S = E.strata[RSTR], ks = "hit5" in S.arms[0] ? [1,3,5] : [1,3];
+  $("#rtable").innerHTML = `<caption>${esc(E.title)} · ${esc(RSTR)}: ${S.cases} cases${E.excluded.length ? ` · excluded by rule: ${E.excluded.join(", ")}, the tracker's housekeeping thread` : ""}</caption>
+   <thead><tr><th>Method</th><th class="num">Top 1</th>${ks.slice(1).map(k => `<th class="num">Top ${k}</th>`).join("")}<th class="num">Answered</th><th class="num">Abstained</th><th class="num">Culprit in input</th><th class="num">Quote verified</th><th class="num">Mean input tokens</th><th class="num">Mean s</th></tr></thead>
+   <tbody>${S.arms.map(a => `<tr class="${a.arm === "whole" ? "hl" : ""}"><td style="min-width:150px"><b>${esc(LABEL[a.arm])}</b><span class="ci">${esc(a.label)}</span></td>
+     <td class="num"><b>${a.hit1}</b>/${a.scheduled}<span class="ci">${pct(a.hit1, a.scheduled)} · ${ci(a.hit1_ci95)}</span></td>
+     ${ks.slice(1).map(k => `<td class="num">${a["hit" + k]}/${a.scheduled}</td>`).join("")}
+     <td class="num">${a.completed}/${a.scheduled}${a.failed ? `<span class="ci">${a.failed} failed or pending</span>` : ""}</td>
+     <td class="num">${a.calls_per_case ? a.abstain : "–"}</td>
+     <td class="num">${a.arm.startsWith("blame") || a.arm === "fixonly" ? "–" : a.truth_in_input + "/" + a.scheduled}</td>
+     <td class="num">${a.quote_checked ? a.quote_verified + "/" + a.quote_checked : "–"}</td>
+     <td class="num">${a.mean_input_tokens ? fmt(Math.round(a.mean_input_tokens)) : "0"}</td>
+     <td class="num">${a.mean_seconds != null ? Math.round(a.mean_seconds) : "–"}</td></tr>`).join("")}</tbody>`;
+  $("#rpaired").innerHTML = `<h3 style="margin-top:18px">Paired with the full history: top-1, cases where both answered</h3><div class="tbl"><table><thead><tr><th>Full history vs</th><th class="num">Pairs</th><th class="num">Full</th><th class="num">Other</th><th class="num">Only full / only other / same</th><th class="num">Difference (95% CI)</th><th class="num">Exact McNemar p</th></tr></thead><tbody>
+   ${S.paired.map(p => `<tr><td>${esc(LABEL[p.b])}</td><td class="num">${p.n}</td><td class="num">${p.hit1.a}</td><td class="num">${p.hit1.b}</td><td class="num">${p.hit1.wins} / ${p.hit1.losses} / ${p.hit1.ties}</td><td class="num">${pts(p.hit1.diff)} pts<span class="ci">${pts(p.hit1.diff_ci95[0])} to ${pts(p.hit1.diff_ci95[1])}</span></td><td class="num">${p.hit1.mcnemar_p}</td></tr>`).join("")}</tbody></table></div>
+   <p class="note">Difference = full-history top-1 rate minus the other method's, on the same cases. Interval: 10,000 seeded paired bootstrap resamples.</p>`;
+  $("#rside").innerHTML = sideFor(REXP, S);
+}
+function sideFor(x, S){
+  const A = Object.fromEntries(S.arms.map(a => [a.arm, a]));
+  if(x === "dir"){
+    const C = METRICS.experiments.dir.strata["every method answered"] || S, CA = Object.fromEntries(C.arms.map(a => [a.arm, a]));
+    const order = ["recent64k","bm2564k","bm25256k","whole"].filter(a => CA[a]);
+    const W = 460, H = 270, L = 40, B = 58, T = 14, bw = 30, gw = (W - L - 10) / order.length;
+    const Y = r => T + (1 - r) * (H - B - T);
+    const bars = order.map((a, j) => { const m = CA[a], x = L + j * gw + gw / 2, r1 = m.hit1 / m.scheduled, r2 = m.truth_in_input / m.scheduled;
+      return `<rect x="${x - bw - 2}" y="${Y(r2)}" width="${bw}" height="${Y(0) - Y(r2)}" rx="3" fill="#00a86b" opacity=".35"/>
+       <rect x="${x + 2}" y="${Y(r1)}" width="${bw}" height="${Y(0) - Y(r1)}" rx="3" fill="${a === "whole" ? "#00a86b" : "currentColor"}"/>
+       <text x="${x - bw / 2 - 2}" y="${Y(r2) - 5}" font-size="11" text-anchor="middle" fill="currentColor">${Math.round(r2 * 100)}%</text>
+       <text x="${x + bw / 2 + 2}" y="${Y(r1) - 5}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${Math.round(r1 * 100)}%</text>
+       <text x="${x}" y="${H - B + 18}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${LABEL[a]}</text>
+       <text x="${x}" y="${H - B + 34}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${fmt(Math.round(m.mean_input_tokens / 1000))}k tokens</text>
+       <text x="${x}" y="${H - B + 48}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${Math.round(m.mean_seconds)} s</text>`; }).join("");
+    return `<div class="card"><h3>More context, more found</h3><p class="note" style="margin-top:0">On the ${C.cases} cases where every method returned an answer: <span style="color:#00a86b;font-weight:600">light bar</span>, the culprit was in the method's input; <b>dark bar</b>, the first pick was right. Below each pair: mean input tokens and mean latency, one request per case.</p>
+     <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence coverage and top-1 accuracy by input size">
+      ${[0,.5,1].map(r => `<line x1="${L}" x2="${W-6}" y1="${Y(r)}" y2="${Y(r)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-6}" y="${Y(r)+4}" font-size="11" text-anchor="end" fill="currentColor" opacity=".7">${r*100}%</text>`).join("")}${bars}</svg>
+     <p class="note">The gap between the two bars is what the model missed when the evidence was in front of it. The gap between a light bar and 100% is what retrieval never showed it. BM25 uses the report as its query. "Latest 64k" is the most recent history.</p></div>`;
+  }
+  if(x === "range") return `<div class="card"><h3>What this benchmark shows</h3><p>Every commit in the release range, up to 16,418 of them, is reduced to one line: date, subject, files and the first sentence of the message. With the evidence that compressed, a 64k BM25 selection does as well as reading every line: ${A.whole.hit1} vs ${A.bm2564k.hit1} first picks, a statistical tie. Both are well ahead of BM25 alone (${A["bm25-alone"].hit1}).</p><p>Taken with the primary benchmark, this shows where the long context pays off. It helps when the evidence is in the code, which a one-line summary removes and a small budget cannot hold.</p></div>`;
+  return `<div class="card"><h3>What this benchmark shows</h3><p>Given a fix with its <code>Fixes:</code> tag removed, the task is to name the commit that introduced the bug, from the history of the fixed files. Full history and BM25 64k tie at ${A.whole?.hit1} each. Both beat git-blame heuristics (${A["blame-context"]?.hit1}) and the git log of the fixed files (${A.filehist64k?.hit1}). A fix shares vocabulary with its culprit, so search does well here. In the decoys the culprit is older than the history shown, so the right answer is to abstain.</p></div>`;
+}
+function renderAudit(){
+  const E = METRICS.experiments.dir, n = E.strata.all.cases, g = (s, a) => E.strata[s]?.arms.find(x => x.arm === a);
+  const q = "report quotes culprit code", nq = "report does not quote culprit code";
+  $("#audit").innerHTML = `<h3 style="margin-top:22px">Leakage audit and exclusions (primary benchmark)</h3>
+   <div class="tbl"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Report names the culprit's subject</td><td>0 of ${n}. Reports that did were dropped while building the benchmark.</td></tr>
+    <tr><td>Report contains the culprit's SHA</td><td>0 of ${n}. Commit ids are stripped from reports, and candidates have random ids.</td></tr>
+    <tr><td>Culprit committed before the report</td><td>${n} of ${n}, as required. The history ends at the report, so the fix is never a candidate.</td></tr>
+    <tr><td>Report quotes a line of the culprit's diff (usually an error string or config option)</td><td>${E.strata[q]?.cases ?? 0} of ${n}. Full history ${g(q,"whole")?.hit1}/${E.strata[q]?.cases} on those and ${g(nq,"whole")?.hit1}/${E.strata[nq]?.cases} on the rest. BM25 64k ${g(q,"bm2564k")?.hit1} and ${g(nq,"bm2564k")?.hit1}. Both subsets are selectable in the results.</td></tr>
+    <tr><td>Report mentions an earlier bisection (bisect logs are removed)</td><td>${E.strata["bisect mentioned"]?.cases} of ${n}. Reported as its own subset.</td></tr>
+    <tr><td>Memorisation: same prompt with no history</td><td>${g("all","fixonly").hit1} of ${n} named.</td></tr>
+    <tr><td>Excluded after building, by rule</td><td>${E.excluded.join(", ")}. Its "report" is regzbot's own housekeeping thread, so it is excluded from every benchmark and every method.</td></tr>
+    <tr><td>Dropped while building, by rule, before any model run</td><td>126 patches rather than reports, 55 that named the culprit, 41 directories with over 2,200 commits, 10 culprits committed after the report, 5 reports too short, 2 not fetchable or empty.</td></tr>
+    <tr><td>Overlap between benchmarks</td><td>The subsystem and release-range benchmarks ask about the same regressions: ids RG- and RB- share a suffix. They are separate questions about one case set and are never pooled.</td></tr>
+   </tbody></table></div>`;
 }
 
-function show(){
- const c=D.cases[cur];revealed=false;
- $('reveal').hidden=true;$('reveal-btn').hidden=false;
- $('rep-meta').innerHTML=`<b>${esc(c.report_subject)}</b><br>${esc(c.report_date)} · <a href="${esc(c.report_url)}">original post on lore.kernel.org</a> · commit references replaced by &lt;a commit&gt;`;
- $('rep').textContent=c.report;
- const w=c.whole;
- if(!w||w.abstain){$('pick').innerHTML='<p>Savant gave no answer.</p>';drawTl();return}
- const [first,...rest]=w.candidates;
- $('pick').innerHTML=`<p class="note" style="margin:0 0 8px">${(w.tokens||0).toLocaleString()} input tokens · ${esc(w.seconds)} s · all ${c.n.toLocaleString()} commits in one request</p>`+
-  (first.sha?cand(first,true):'<p>First pick was not a listed commit.</p>')+
-  (rest.length?`<ol class="alts" start="2">${rest.map((p,i)=>`<li><span class="n">${i+2}</span>${p.sha?`${esc(p.subject)} <span class="note">${esc(p.date)}</span>`:'(not a listed commit)'}</li>`).join('')}</ol>`:'');
- drawTl();
-}
-
-function reveal(){
- const c=D.cases[cur],t=c.truth;revealed=true;
- const v=x=>`<div class="verdict"><b>${x.ok?'✓':'✗'} ${esc(x.name)}</b>${esc(x.text)}</div>`;
- const rank=c.whole?.candidates?.findIndex(p=>p.right);
- $('reveal').innerHTML=`<b>Culprit: ${esc(t.sha.slice(0,12))} ("${esc(t.subject)}")</b><br>${esc(t.date)} · bisected by the reporter or a developer and recorded by the kernel's regression tracker${rank>0?` · Savant ranked it #${rank+1}`:''}<div class="verdicts">${c.verdicts.map(v).join('')}</div>`;
- $('reveal').hidden=false;$('reveal-btn').hidden=true;drawTl();
-}
-
-function results(){
- const e=D.experiments[exp];
- $('exps').innerHTML=D.experiments.map((x,i)=>`<button class="chip" aria-pressed="${i===exp}">${esc(x.title)}<small>${esc(x.sub)}</small></button>`).join('');
- $('exps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{exp=i;stratum=null;results()});
- $('exp-intro').textContent=e.intro;
- const st=stratum||e.stratum,strata=e.strata||[];
- $('strata').hidden=!strata.length;
- $('strata').innerHTML=strata.map(([k,l])=>`<button class="chip" aria-pressed="${k===st}">${esc(l)}</button>`).join('');
- $('strata').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{stratum=strata[i][0];results()});
- const sel=e.arms.map(([a,label])=>{const r=e.summary.find(r=>r.arm===a&&r.stratum===st&&(r.order===undefined||r.order==='chrono'||r.order==='-'));return r&&{...r,label,lc:a==='whole'}}).filter(Boolean);
- const k=e.topk||3,hk='hit'+k;
- $('bars').innerHTML=sel.map(r=>{const v=pct(r.hit1,r.n),v5=pct(r[hk]??r.hit1,r.n),out=v<22;return`<div class="bar-row"><div><b>${esc(r.label)}</b><br><span class="note">${r.mean_tokens?esc(r.mean_tokens.toLocaleString())+' input tokens':'no model'}</span></div><div class="bar-track" role="img" aria-label="${esc(r.label)}: ${r.hit1} of ${r.n} right first, ${r[hk]??r.hit1} in top ${k}"><div class="bar-fill t5 ${r.lc?'lc':''}" style="width:${v5}%"></div><div class="bar-fill ${r.lc?'lc':''}" style="width:${v}%"></div><span class="bar-val ${out?'out':''}" style="${out?`left:calc(${v}% + 10px)`:''}">${r.hit1}/${r.n}</span></div></div>`}).join('');
- $('bars-note').textContent=`Solid bar: right on the first pick. Faint bar: right within the top ${k}. ${e.note||''}`;
- $('table').innerHTML=`<thead><tr><th>Method</th><th>Right first</th><th>Top ${k}</th><th>No answer</th><th>Mean input tokens</th></tr></thead><tbody>${sel.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.hit1}/${r.n}</td><td>${r[hk]??'–'}/${r.n}</td><td>${r.abstain}</td><td>${r.mean_tokens?r.mean_tokens.toLocaleString():'0'}</td></tr>`).join('')}</tbody>`;
-}
-
-function prose(){
- $('steps').innerHTML=D.steps.map(s=>`<div class="step"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
- $('limits-list').innerHTML=D.limits.map(l=>`<li>${esc(l)}</li>`).join('');
-}
-
-$('reveal-btn').onclick=reveal;
-new ResizeObserver(()=>D&&drawTl()).observe($('tl'));
-fetch('replay.json').then(r=>r.json()).then(d=>{D=d;figs();chips();show();results();prose()}).catch(e=>{$('case-intro').textContent='Could not load replay.json: '+e.message});
-}
+$$("[data-exp]").forEach(b => b.onclick = () => { EXP = b.dataset.exp; $$("[data-exp]").forEach(x => x.setAttribute("aria-pressed", x === b)); const L = filtered(); renderList(); if(L.length) openCase(L[0].id); });
+$$("#rexp [data-r]").forEach(b => b.onclick = () => { REXP = b.dataset.r; RSTR = "all"; $$("#rexp [data-r]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderResults(); });
+["#fOut","#fBis","#fQ"].forEach(s => $(s).addEventListener("input", renderList));
+const step = d => { const L = INDEX.filter(c => c.exp === EXP), i = L.findIndex(c => c.id === CUR); openCase(L[(i + d + L.length) % L.length].id); };
+$$("[data-go]").forEach(b => b.onclick = () => openCase(b.dataset.go));
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+$("#rand").onclick = () => { const L = filtered().length ? filtered() : INDEX.filter(c => c.exp === EXP); openCase(L[Math.floor(Math.random() * L.length)].id); };
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 80); });
+document.addEventListener("mousemove", e => { if(e.target.id === "grid") hover(e); else $("#tip").hidden = true; });
+document.addEventListener("click", e => { if(e.target.id === "grid") hover(e); });
+(async () => {
+  try {
+    [INDEX, METRICS] = await Promise.all([getJSON("data/index.json"), getJSON("eval/metrics.json")]);
+    hero(); renderResults(); renderAudit(); renderList();
+    $("#modelinfo").textContent = `Model ${METRICS.model}, reasoning effort ${METRICS.request.reasoning_effort}, temperature ${METRICS.request.temperature}, ${METRICS.request.response_format} output, at most ${fmt(METRICS.request.max_tokens)} output tokens. One request per case and method. A retry after a rate limit or network error resends the identical request, and the request hash is in the manifest.`;
+    const h = location.hash.match(/case=([\w-]+)/);
+    await openCase(h && INDEX.some(c => c.id === h[1]) ? h[1] : "RG-9D30BF", !!h);
+  } catch(err) { $("#case").innerHTML = `<p>Could not load the data (${esc(err.message)}). Serve the docs folder over HTTP, for example <code>python -m http.server -d docs</code>.</p>`; }
+})();
 </script>
 </body>
 </html>

@@ -206,3 +206,76 @@ RG-DA409B bm25 chrono 73737 tok, 30.5s
 RG-DA409B fixonly chrono 464 tok, 3.9s
 RG-DA409B recent chrono 72396 tok, 30.5s
 RG-24CDC7 whole chrono 1541991 tok, 69.1s
+RG-7F036E bm25 chrono 74722 tok, 183.9s
+RG-7F036E fixonly chrono 421 tok, 3.2s
+RG-E67CC1 bm25 chrono 72320 tok, 512.9s
+RG-E67CC1 recent chrono 74565 tok, 308.1s
+RG-E0ECF7 whole chrono 337630 tok, 239.3s
+RG-E0ECF7 fixonly chrono 1912 tok, 6.4s
+RG-2F6CB9 whole chrono 162700 tok, 13.1s
+RG-2F6CB9 bm25 chrono 72410 tok, 21.6s
+RG-169F1C recent chrono network: Server disconnected without sending a response. tok, Nones
+RG-2F6CB9 recent chrono 72659 tok, 25.1s
+RG-2F6CB9 fixonly chrono 490 tok, 17.6s
+RG-E0ECF7 recent chrono 74720 tok, 264.2s
+RG-7F036E recent chrono 75378 tok, 524.0s
+RG-9033A3 fixonly chrono 958 tok, 4.0s
+RG-9033A3 recent chrono 72631 tok, 91.8s
+RG-9033A3 bm25 chrono 72483 tok, 116.5s
+RG-9CFEC1 recent chrono 71038 tok, 54.6s
+RG-9CFEC1 fixonly chrono 286 tok, 2.5s
+RG-9033A3 whole chrono 237305 tok, 222.7s
+RG-9CFEC1 bm25 chrono 70189 tok, 119.8s
+RG-9E5C0C bm25 chrono 73105 tok, 55.3s
+RG-9E5C0C fixonly chrono 2319 tok, 5.4s
+RG-9CFEC1 whole chrono 912905 tok, 90.2s
+RG-7BA039 bm25 chrono 74375 tok, 13.5s
+RG-7BA039 recent chrono 72180 tok, 18.8s
+RG-7BA039 whole chrono 494905 tok, 33.4s
+RG-7BA039 fixonly chrono 976 tok, 6.7s
+RG-E67CC1 whole chrono network: Server disconnected without sending a response. tok, Nones
+RG-20DD8F whole chrono 1512843 tok, 48.0s
+RG-1AD2BC fixonly chrono 926 tok, 4.7s
+RG-E0ECF7 bm25 chrono 76263 tok, 814.3s
+RG-1AD2BC recent chrono 73309 tok, 100.0s
+RG-7F036E whole chrono network: Server disconnected without sending a response. tok, Nones
+RG-1AD2BC whole chrono 463853 tok, 250.1s
+RG-2C4676 fixonly chrono 1012 tok, 4.0s
+RG-2C4676 bm25 chrono 72895 tok, 132.1s
+RG-F9E4B8 bm25 chrono 72859 tok, 137.8s
+RG-F9E4B8 recent chrono 73181 tok, 91.8s
+RG-F9E4B8 fixonly chrono 636 tok, 3.7s
+RG-9E5C0C recent chrono 76978 tok, 630.7s
+RG-2C4676 recent chrono 72218 tok, 329.8s
+RG-842F67 recent chrono 73466 tok, 13.2s
+RG-842F67 fixonly chrono 2175 tok, 8.1s
+RG-6779B2 bm25 chrono 76373 tok, 13.1s
+RG-6779B2 recent chrono 75722 tok, 27.3s
+RG-6779B2 fixonly chrono 513 tok, 4.4s
+RG-415C5D whole chrono 295068 tok, 92.2s
+RG-9E5C0C whole chrono 1716587 tok, 423.3s
+RG-842F67 bm25 chrono 73942 tok, 276.1s
+RG-415C5D fixonly chrono 4247 tok, 7.7s
+RG-415C5D recent chrono 80128 tok, 11.8s
+RG-415C5D bm25 chrono 79965 tok, 36.4s
+RG-842F67 whole chrono 990017 tok, 50.1s
+RG-85F1DA fixonly chrono 863 tok, 2.9s
+RG-6779B2 whole chrono 1951973 tok, 81.0s
+RG-85F1DA recent chrono 72274 tok, 98.3s
+RG-9298BC bm25 chrono 71694 tok, 19.2s
+RG-9298BC fixonly chrono 655 tok, 5.3s
+RG-9298BC whole chrono 1089625 tok, 41.6s
+RG-5D20AA whole chrono 212206 tok, 30.5s
+RG-5D20AA bm25 chrono 73530 tok, 70.1s
+RG-5D20AA fixonly chrono 864 tok, 6.2s
+RG-9298BC recent chrono 73221 tok, 138.3s
+RG-186DB0 whole chrono 596273 tok, 54.6s
+RG-85F1DA bm25 chrono 72363 tok, 314.8s
+RG-186DB0 fixonly chrono 6863 tok, 6.2s
+RG-1AD2BC bm25 chrono network: Server disconnected without sending a response. tok, Nones
+RG-F9E4B8 whole chrono 954082 tok, 888.9s
+RG-186DB0 recent chrono 85808 tok, 214.4s
+RG-2C4676 whole chrono network: Server disconnected without sending a response. tok, Nones
+RG-186DB0 bm25 chrono 84911 tok, 324.8s
+RG-5D20AA recent chrono network: Server disconnected without sending a response. tok, Nones
+RG-85F1DA whole chrono 2373368 tok, 1218.4s

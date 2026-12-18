@@ -1,0 +1,1367 @@
+{
+"PZ-1B3659": [
+{
+"sha": "a47634cd729b42dfe372048b056d98ba4e128eaa",
+"subject": "ksmbd: expire SMB sessions when Kerberos tickets expire"
+}
+],
+"PZ-30A34B": [
+{
+"sha": "a08de24c2b8568a26b560cda411284295decb3ba",
+"subject": "ksmbd: negotiate and decode SMB2 compression"
+}
+],
+"PZ-851FE0": [
+{
+"sha": "faf8578c77f3d846aca9cd882c293e03eafcc6df",
+"subject": "ksmbd: find bound sessions during reauthentication"
+}
+],
+"PZ-4F7B16": [
+{
+"sha": "a77e0e02af1c2db5fc040511aa78a58a52e116ab",
+"subject": "ksmbd: add support for supplementary groups"
+}
+],
+"PZ-09540D": [
+{
+"sha": "eaff8e924f6094bb53291982dc4131e9ccca2232",
+"subject": "ksmbd: synthesize empty AFP_AfpInfo xattr on first probe"
+}
+],
+"PZ-6621C7": [
+{
+"sha": "b2d99376c5d61eb60ffdb6c503e4b6c8f9712ddd",
+"subject": "ksmbd: browse interfaces list on FSCTL_QUERY_INTERFACE_INFO IOCTL"
+}
+],
+"PZ-FB7183": [
+{
+"sha": "3aa660c059240e0c795217182cf7df32909dd917",
+"subject": "ksmbd: prevent connection release during oplock break notification"
+}
+],
+"PZ-C9A921": [
+{
+"sha": "1c5daa2ea924be89d78b5525510bcf3a3eb9735c",
+"subject": "ksmbd: handle channel binding with a different user"
+}
+],
+"PZ-4776B8": [
+{
+"sha": "4ea0bb8aaedfad8e695429cda6bd1c8b0dad0844",
+"subject": "ksmbd: handle set/get info file for streamed file"
+}
+],
+"PZ-E6298B": [
+{
+"sha": "16c30649709d949b439273e61769028b1e706327",
+"subject": "ksmbd: handle durable v2 app instance id"
+}
+],
+"PZ-70CCA5": [
+{
+"sha": "25e414db703334954747cb1b3eedf914b093ff8c",
+"subject": "ksmbd: report holes in allocated range queries"
+}
+],
+"PZ-D991BF": [
+{
+"sha": "6b9a2e09d4cc5cea824ce4b457bf91dffa4a41cb",
+"subject": "ksmbd: avoid zeroing the read buffer in smb2_read()"
+}
+],
+"PZ-747917": [
+{
+"sha": "110fee6b9bb58a5c50047fc2594d415f741b591e",
+"subject": "smb: client: fix missing timestamp updates with O_TRUNC"
+},
+{
+"sha": "7a06d3b816d73448b4e38b83d65049f090b7b201",
+"subject": "smb/client: emulate small EOF-extending mode 0 fallocate ranges"
+}
+],
+"PZ-8157FB": [
+{
+"sha": "c510edb9734af1c274d18f4f31a471a166bbc7e8",
+"subject": "cifs: call pagecache_isize_extended() in cifs_setsize() when extending"
+}
+],
+"PZ-675535": [
+{
+"sha": "e8a8d54c2d508891c142a928fc7d298c4c8bd0dd",
+"subject": "cifs: prevent readdir from changing file size due to stale directory metadata"
+}
+],
+"PZ-B5E7FB": [
+{
+"sha": "3fa640d035e5ae526769615c35cb9ed4be6e3662",
+"subject": "smb: During unmount, ensure all cached dir instances drop their dentry"
+}
+],
+"PZ-68EBFF": [
+{
+"sha": "91d1dfae464987aaf6c79ff51d8674880fb3be77",
+"subject": "cifs: Fix FALLOC_FL_ZERO_RANGE to preflush buffered part of target region"
+}
+],
+"PZ-76BE5E": [
+{
+"sha": "110fee6b9bb58a5c50047fc2594d415f741b591e",
+"subject": "smb: client: fix missing timestamp updates with O_TRUNC"
+}
+],
+"PZ-4A44F5": [
+{
+"sha": "23b26f4408ac3f35a482d2e5cf6fc865d4201b71",
+"subject": "smb: client: avoid leaking refcount when cifs_sb_tlink() fails"
+}
+],
+"PZ-34FFDA": [
+{
+"sha": "5be5bdda5863eacc964b609ba927764f253431b3",
+"subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()"
+}
+],
+"PZ-D0E1FB": [
+{
+"sha": "b8aef8c8808cc78992bec2ab2195c5e0903c0879",
+"subject": "smb: client: make use of smbdirect_socket_create_kern()/smbdirect_socket_release()"
+}
+],
+"PZ-1A6E83": [
+{
+"sha": "83bfbd0bb9025f98fa62b44f93bd67466773d1db",
+"subject": "cifs: Remove the RFC1002 header from smb_hdr"
+}
+],
+"PZ-6E945B": [
+{
+"sha": "723f4ef90452aa629f3d923e92e0449d69362b1d",
+"subject": "cifs: Fix parsing native symlinks relative to the export"
+}
+],
+"PZ-EFFA04": [
+{
+"sha": "2c1238a7477a2e76a49161937fc20a04c74dbd76",
+"subject": "cifs: make retry logic in read/write path consistent with other paths"
+}
+],
+"PZ-9D9030": [
+{
+"sha": "13d3783a55b758a9fa05b67835afa7e216476c61",
+"subject": "io_uring: wait for in-flight requests on ring release"
+}
+],
+"PZ-3C5498": [
+{
+"sha": "890819248a8616558fe12e6c06c918ee1c3a2bc6",
+"subject": "io_uring/bpf-ops: add kfunc helpers"
+}
+],
+"PZ-F80F27": [
+{
+"sha": "ae98dbf43d755b4e111fcd086e53939bef3e9a1a",
+"subject": "io_uring/kbuf: add support for incremental buffer consumption"
+}
+],
+"PZ-A12465": [
+{
+"sha": "ab673c1bcaf20ac70352eeb6bf5b828462676693",
+"subject": "io_uring/waitid: use io_waitid_remove_wq() consistently"
+}
+],
+"PZ-DE5B35": [
+{
+"sha": "899bea8248cee35d54760a5e7d61a76af8e64411",
+"subject": "io_uring/net: allow filtering on IORING_OP_CONNECT"
+}
+],
+"PZ-83B6C6": [
+{
+"sha": "0ebc9a7ecf6acecf8bdf3a3cb02b6073df4a2288",
+"subject": "io_uring/net: Support multishot receive len cap"
+}
+],
+"PZ-0E148C": [
+{
+"sha": "98f37634b12b17ad5c56db8fb63cf9d7dc55d74c",
+"subject": "io_uring/bpf-ops: implement bpf ops registration"
+}
+],
+"PZ-694D1F": [
+{
+"sha": "ecb6817b769fd7d71af2c9f446188649020b2e53",
+"subject": "io_uring: end the drain when the drain request completes"
+}
+],
+"PZ-7CBBA1": [
+{
+"sha": "e26dca67fde194340582cfbb0c0bf661825e9e46",
+"subject": "io_uring: add support for IORING_SETUP_CQE_MIXED"
+}
+],
+"PZ-86E38A": [
+{
+"sha": "cebf123c634ab78d39af94caf0fc9cd2c60d82c3",
+"subject": "io_uring: implement our own schedule timeout handling"
+}
+],
+"PZ-F04F7D": [
+{
+"sha": "d5cce407e4f59b2e08d03e29d2b3c55deacc1d48",
+"subject": "io_uring/napi: postpone napi timeout adjustment"
+}
+],
+"PZ-152B12": [
+{
+"sha": "82ceb7fcc5fff5377b24c45c9b3c06bc98f91b55",
+"subject": "io_uring/fdinfo: handle mixed sized CQEs"
+}
+],
+"PZ-D5F975": [
+{
+"sha": "e468d371180d3c5b3333660bd742103b88703adf",
+"subject": "mptcp: implemented OoO queue pruning"
+}
+],
+"PZ-8CD149": [
+{
+"sha": "ee458a3f314e9c669ddd227bf5ab08354d9e75cc",
+"subject": "mptcp: introduce mptcp-level backlog"
+}
+],
+"PZ-E4AF94": [
+{
+"sha": "2ea6190f42d0416a4310e60a7fcb0b49fcbbd4fb",
+"subject": "mptcp: schedule rtx timer only after pushing data"
+}
+],
+"PZ-47D6CE": [
+{
+"sha": "bc68b0efa1bf923cef1294a631d8e7416c7e06e4",
+"subject": "mptcp: move the whole rx path under msk socket lock protection"
+}
+],
+"PZ-E7918F": [
+{
+"sha": "9db5b3cec4ec1c0cd3239689f5c8653d691a1754",
+"subject": "mptcp: borrow forward memory from subflow"
+}
+],
+"PZ-D3AE9C": [
+{
+"sha": "e468d371180d3c5b3333660bd742103b88703adf",
+"subject": "mptcp: implemented OoO queue pruning"
+}
+],
+"PZ-0FC6EF": [
+{
+"sha": "9db5b3cec4ec1c0cd3239689f5c8653d691a1754",
+"subject": "mptcp: borrow forward memory from subflow"
+}
+],
+"PZ-0A217E": [
+{
+"sha": "119d51e225febc8152476340a880f5415a01e99e",
+"subject": "mptcp: fallback when MPTCP opts are dropped after 1st data"
+}
+],
+"PZ-9B1DAA": [
+{
+"sha": "2834f8edd74d5dda368087a654c0e52b141e9893",
+"subject": "mptcp: cleanup fallback dummy mapping generation"
+}
+],
+"PZ-FFEBAB": [
+{
+"sha": "ae155060247be8dcae3802a95bd1bdf93ab3215d",
+"subject": "mptcp: fix duplicate reset on fastclose"
+}
+],
+"PZ-FEAA2C": [
+{
+"sha": "e32d262c89e2b22cb0640223f953b548617ed8a6",
+"subject": "mptcp: handle consistently DSS corruption"
+}
+],
+"PZ-A005C8": [
+{
+"sha": "581302298524e9d77c4c44ff5156a6cd112227ae",
+"subject": "mptcp: error out earlier on disconnect"
+}
+],
+"PZ-9582AC": [
+{
+"sha": "f26080d47007df2ee90e65b7d390207ff3a588af",
+"subject": "net_sched: sch_fq: add the ability to offload pacing"
+}
+],
+"PZ-CC260C": [
+{
+"sha": "47e8dbb6e763e5ccfed2ab4aa55cbb163382aec1",
+"subject": "net/sched: do not reset queues in graft operations"
+}
+],
+"PZ-D6328A": [
+{
+"sha": "870c28588afa20d786e2c26e8fcc14e2b9a55616",
+"subject": "bpf: net_sched: Add basic bpf qdisc kfuncs"
+}
+],
+"PZ-7E7B45": [
+{
+"sha": "6439461f1618ae176c048673ad28bdb6c68efbfc",
+"subject": "net/sched: sch_codel: clamp default mtu to avoid disabling CoDel"
+}
+],
+"PZ-209811": [
+{
+"sha": "709f34f7c28dc4dd6c40343d101850f11e172312",
+"subject": "net/sched: fq: add overflow bounds to quantum and initial quantum"
+}
+],
+"PZ-0B7E81": [
+{
+"sha": "15c2715a52645fd8e6e18b7abc3449292d118c7c",
+"subject": "net/sched: sch_cake: fixup cake_mq rate adjustment for diffserv config"
+}
+],
+"PZ-E1D999": [
+{
+"sha": "1bddd758bac21fbbd8a06af746ec7b6d878a9d2c",
+"subject": "net/sched: sch_cake: share shaper state across sub-instances of cake_mq"
+}
+],
+"PZ-17D9BA": [
+{
+"sha": "34d35b4edbbe890a91bec939bfd29ad92517a52b",
+"subject": "net/sched: act_api: deny mismatched skip_sw/skip_hw flags for actions created by classifiers"
+}
+],
+"PZ-09393D": [
+{
+"sha": "73af53d82076bbe184d9ece9e14b0dc8599e6055",
+"subject": "net: sched: cls_u32: Fix u32's systematic failure to free IDR entries for hnodes."
+}
+],
+"PZ-814CF5": [
+{
+"sha": "e5b811fe793166aecc59b085c1b7c31262ef2316",
+"subject": "net/sched: sch_teql: Introduce slaves_lock to avoid race condition and UAF"
+}
+],
+"PZ-9765A7": [
+{
+"sha": "e5b811fe793166aecc59b085c1b7c31262ef2316",
+"subject": "net/sched: sch_teql: Introduce slaves_lock to avoid race condition and UAF"
+}
+],
+"PZ-D6BCA6": [
+{
+"sha": "d9ebd8f9aa8b2773235889cb903fafd61f2d8585",
+"subject": "net/sched: fq_codel: clamp default quantum and mtu"
+}
+],
+"PZ-4AB459": [
+{
+"sha": "709f0f1f1bf5ca62a000084e5446ca6b57c8678c",
+"subject": "ext4: add checks for large folio incompatibilities when BS > PS"
+}
+],
+"PZ-7B5263": [
+{
+"sha": "3f60efd65412dfe4ff33b376a983220ef74056b1",
+"subject": "ext4: zero post-EOF partial block before appending write"
+}
+],
+"PZ-0D8202": [
+{
+"sha": "04a91570ac67760301e5458d65eaf1342ecca314",
+"subject": "ext4: implemet new ioctls to set and get superblock parameters"
+}
+],
+"PZ-F9D9B1": [
+{
+"sha": "f7d1331f16a869c76a5102caebb58e840e1d509c",
+"subject": "ext4: get rid of ppath in ext4_ext_insert_extent()"
+}
+],
+"PZ-769C77": [
+{
+"sha": "7ac67301e82f02b77a5c8e7377a1f414ef108b84",
+"subject": "ext4: enable large folio for regular file"
+}
+],
+"PZ-C0271D": [
+{
+"sha": "ded2d726a3041fce8afd88005cbfe15cd4737702",
+"subject": "ext4: fix stale data if it bail out of the extents mapping loop"
+}
+],
+"PZ-39A94A": [
+{
+"sha": "10660a0ca7ed601df7f2708136ca529cb3492920",
+"subject": "ext4: rework handle credit accounting for unwritten extent conversion"
+},
+{
+"sha": "f7237a775c8f3e99e0e77b7c10fb626815fb2877",
+"subject": "ext4: protect WRITE_ZEROES written extents with orphan list"
+}
+],
+"PZ-C98CAF": [
+{
+"sha": "716b9c23b86240d419a43c1f211c628ac04acb8f",
+"subject": "ext4: refactor split and convert extents"
+}
+],
+"PZ-0E9AD3": [
+{
+"sha": "95ad8ee45cdbc321c135a2db895d48b374ef0f87",
+"subject": "ext4: correct the reserved credits for extent conversion"
+}
+],
+"PZ-6FB0B4": [
+{
+"sha": "b7987a7d69a4a17b7f334f5c100d6729ebcc2ccb",
+"subject": "ext4: Support setting FMODE_CAN_ATOMIC_WRITE"
+}
+],
+"PZ-5B7CEB": [
+{
+"sha": "f77f281b61183a5c0b87e6a4d101c70bd32c1c79",
+"subject": "fsverity: use a hashtable to find the fsverity_info"
+}
+],
+"PZ-E9DA13": [
+{
+"sha": "7c11c56eb32eae96893eebafdbe3decadefe88ad",
+"subject": "ext4: align max orphan file size with e2fsprogs limit"
+}
+],
+"PZ-3A7CA0": [
+{
+"sha": "b8b09dc2bf35a00d4e0556b5d6308c7b917ebda2",
+"subject": "netfilter: nf_conntrack_expect: use conntrack GC to reap expectations"
+}
+],
+"PZ-31FF11": [
+{
+"sha": "d30301ba4b07ac92eb38353a111833b009003170",
+"subject": "netfilter: flowtable: Add IPIP tx sw acceleration"
+},
+{
+"sha": "93cf357fa797c867b05d7ee2e893608b65d982c1",
+"subject": "netfilter: flowtable: Add IP6IP6 tx sw acceleration"
+}
+],
+"PZ-4B3D61": [
+{
+"sha": "b343ededb3f961dd44b16d148b7ada697fe80c95",
+"subject": "netfilter: nf_tables: move set_update_list to nftables per-netns"
+}
+],
+"PZ-9027CA": [
+{
+"sha": "bf80e6802273a900311b44e47c9b1a59c6d2473c",
+"subject": "netfilter: conntrack: tcp: use UNACK timeout for non-closing RST packets"
+}
+],
+"PZ-554289": [
+{
+"sha": "8df772afc9d016b597d22a1431e7011b90ce1fb3",
+"subject": "netfilter: x_physdev: reject empty or not-nul terminated device names"
+}
+],
+"PZ-4A9041": [
+{
+"sha": "e876b75b9020a97bbdc79721e7fc749024891c65",
+"subject": "ipvs: fix the checksum validations"
+}
+],
+"PZ-89D394": [
+{
+"sha": "fa7395c02d95e51bad2952325d2d6503bfbad437",
+"subject": "netfilter: flowtable: support IPIP tunnel with direct xmit"
+}
+],
+"PZ-CED2F3": [
+{
+"sha": "b010e2a4a9ac2bcd0db2c3a41877d59d827a8a80",
+"subject": "netfilter: nfnetlink_hook: Dump nat type chains"
+}
+],
+"PZ-F6F1FD": [
+{
+"sha": "936206e3f6ff411581e615e930263d6f8b78df9d",
+"subject": "netfilter: nfnetlink_queue: make hash table per queue"
+}
+],
+"PZ-83C717": [
+{
+"sha": "68fc6c6470d653fcfa7655f4f2b36ff444cb72b3",
+"subject": "netfilter: xt_tcpmss: add checkentry for parameter validation"
+}
+],
+"PZ-FB0CA8": [
+{
+"sha": "b8b09dc2bf35a00d4e0556b5d6308c7b917ebda2",
+"subject": "netfilter: nf_conntrack_expect: use conntrack GC to reap expectations"
+}
+],
+"PZ-292398": [
+{
+"sha": "112e447d17f78d08485b3076a8baa1dfb9794bd8",
+"subject": "netfilter: validate L4 headers after userspace packet writes"
+}
+],
+"PZ-D11CEE": [],
+"PZ-D1951D": [],
+"PZ-D46CBA": [],
+"PZ-D344A4": [],
+"PZ-DA161A": [],
+"PZ-DF1AEA": [],
+"PZ-D8E6E2": [],
+"PZ-DC8F09": [],
+"PZ-D60831": [],
+"PZ-D9A9FD": [],
+"PZ-D5E854": [],
+"PZ-D55BB5": [],
+"PZ-D02E95": [],
+"PZ-DBAC81": [],
+"PZ-D30E68": [],
+"PZ-D4E177": [],
+"PZ-DDAD2E": [],
+"PZ-D79D85": [],
+"PZ-DD119B": [],
+"PZ-D01F6B": [],
+"PZ-D3F38C": [],
+"RG-D58CED": [
+{
+"sha": "749357bd48c16c4cdc09093450deca609492f012",
+"subject": "ntfs: mount hibernated volumes read-only regardless of errors="
+}
+],
+"RG-DFC6AC": [
+{
+"sha": "cec3598305a6df306fc4eb0c49a72e0f9949c06f",
+"subject": "ASoC: SOF: amd: add ASP carveout firmware loading for ACP7.B/7.F"
+}
+],
+"RG-0ADEF9": [
+{
+"sha": "e8b32e3779513e9ceed73f09c3f53db423140193",
+"subject": "KVM: riscv: Implement KVM_PRE_FAULT_MEMORY"
+}
+],
+"RG-EC26BF": [
+{
+"sha": "408249089c48df1a4d23f60b831be3f3c311e6d1",
+"subject": "ALSA: hda/tas2781: Accept V1 calibration data without CRC"
+}
+],
+"RG-D231CB": [
+{
+"sha": "6c095c657b316c2811d1e901e03300ab73284b8b",
+"subject": "wifi: rtw89: coex: batch PTA init with masked IO offload"
+}
+],
+"RG-3441BC": [
+{
+"sha": "b5c4823cf3e49b3419a3bc8c6715101e1ac6cc59",
+"subject": "ALSA: usb-audio: Apply boot quirk for Behringer models generically"
+}
+],
+"RG-23880E": [
+{
+"sha": "13d3783a55b758a9fa05b67835afa7e216476c61",
+"subject": "io_uring: wait for in-flight requests on ring release"
+}
+],
+"RG-2E199D": [
+{
+"sha": "bf5bdfd1f8d4ad5c6020468d09b68b09c2adc5c2",
+"subject": "iommu/amd: Force identity mode for selected GPUs only"
+}
+],
+"RG-BBF266": [
+{
+"sha": "82cfab6a52621febf36752bd5ed5184f82c96e07",
+"subject": "ALSA: hda/cs420x: Add CS4208 fixup for MacBookAir 7,2"
+}
+],
+"RG-7C8BE5": [
+{
+"sha": "a47634cd729b42dfe372048b056d98ba4e128eaa",
+"subject": "ksmbd: expire SMB sessions when Kerberos tickets expire"
+}
+],
+"RG-04CCB2": [
+{
+"sha": "2652aca460dcfdd0d169bbfa358aa15804dc736b",
+"subject": "drm/nouveau/kms/nv50-: Enable atomic modesetting by default"
+}
+],
+"RG-EE851C": [
+{
+"sha": "333238da9a193ffc58792995f3e951e4cb87bfd2",
+"subject": "sched: Update time before requeueing delayed entities"
+}
+],
+"RG-8F78B0": [
+{
+"sha": "022eb347ff3a48281e7e69c3addcb11bf24afa53",
+"subject": "HID: logitech: add Bolt receiver support for Logitech HID++ devices"
+}
+],
+"RG-0D1ED8": [
+{
+"sha": "042aad8d0db6607ac9789fc43b6221909bd6a3bc",
+"subject": "xhci: prevent endpoint recovery after roothub disconnect"
+}
+],
+"RG-576531": [
+{
+"sha": "246a90a5109bb2857db41f491277882ee2743b26",
+"subject": "nfsd: fix FL_SLEEP being set unconditionally for all LOCK types"
+}
+],
+"RG-A6E27E": [
+{
+"sha": "980084de4d9b25193398d89a1c0430ba3501b683",
+"subject": "Bluetooth: btusb: Add ASUS USB-BT540 for Realtek 8761CU"
+}
+],
+"RG-DB1F74": [
+{
+"sha": "c3930ec119cb916be879c017ea1e389e05dbe1aa",
+"subject": "scsi: qla2xxx: Add FC operational firmware load for 29xx"
+}
+],
+"RG-534D8D": [
+{
+"sha": "a76501e1d148cc7052b1b6c5a00ea3e404dcae26",
+"subject": "wifi: rtw89: coex: Separate _ntfy_role_info into two function"
+}
+],
+"RG-10FA15": [
+{
+"sha": "13b7e6a96a005c656d38f3da51581deaf9866375",
+"subject": "wifi: mt76: Disable napi when removing device"
+}
+],
+"RG-FD8249": [
+{
+"sha": "7185b6d33b170cae54fb562ead44452810b6c231",
+"subject": "mmc: rtsx_usb_sdmmc: suppress false CD after init timeout"
+}
+],
+"RG-9D30BF": [
+{
+"sha": "7a0886826308cb07ce9056bf656f7282b959062d",
+"subject": "ASoC: codecs: rt721-sdca-sdw: Propagate regcache_sync() errors"
+}
+],
+"RG-29D8B6": [
+{
+"sha": "f3b1357673ddb37ae8b9a8fe44df73cbd2a519c5",
+"subject": "remoteproc: qcom_q6v5_mss: Switch to generic PAS TZ APIs"
+}
+],
+"RG-BD8487": [
+{
+"sha": "14adbd5341aae18e7e14bc3786b49007c26b2503",
+"subject": "fs: stop sharing fs_struct between init_task and pid 1"
+}
+],
+"RG-2FB318": [
+{
+"sha": "578294b8b60d2c630991f221838f9ec61ae89df0",
+"subject": "e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake"
+}
+],
+"RG-8D51BC": [
+{
+"sha": "5ead2063611ae56809b1b113ac44cef9547c81d7",
+"subject": "Bluetooth: btrtl: fix RTL8761B/BU broken LE extended scan"
+}
+],
+"RG-C4B652": [
+{
+"sha": "334f3f6d7a1660fd65597bad9960bfa33a716d35",
+"subject": "powerpc/entry: Disable interrupts before irqentry_exit"
+}
+],
+"RG-F6A241": [
+{
+"sha": "b2a9f217ad3fa8012940744059956b20a3971135",
+"subject": "btrfs: remove the COW fixup mechanism"
+}
+],
+"RG-3AE03F": [
+{
+"sha": "6650527444dadc63d84aa939d14ecba4fadb2f69",
+"subject": "proc: protect ptrace_may_access() with exec_update_lock (part 1)"
+}
+],
+"RG-44EFAB": [
+{
+"sha": "b8eeeca5545659c5d67264b151784e74b18c8254",
+"subject": "clocksource/drivers/timer-ti-dm: Add clocksource support"
+}
+],
+"RG-FDBBF9": [
+{
+"sha": "0eaa1f245ac03ed0c6394159360532726f666811",
+"subject": "wifi: iwlwifi: mvm: don't support the reset handshake for old firmwares"
+}
+],
+"RG-503F71": [
+{
+"sha": "c6b1b34b509032c7e7cef9efc63cab55c2ad309e",
+"subject": "media: pci: intel: Add CVS support for IPU bridge driver"
+}
+],
+"RG-A7A1B7": [
+{
+"sha": "e896e5c0734b559b5b58f356ebf100ccf5fcd16e",
+"subject": "rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"
+}
+],
+"RG-713D72": [
+{
+"sha": "610fa91d9863d9bc0ce496c5129328459c75174b",
+"subject": "PCI: imx6: Assert PERST# before enabling regulators"
+}
+],
+"RG-5DD0FD": [
+{
+"sha": "d6323469bcfbda91f0aa89b7b39ad45fe822ca5d",
+"subject": "thermal: hwmon: Register a hwmon device for each thermal zone"
+}
+],
+"RG-B2B0C9": [
+{
+"sha": "4543a4d737944134a1394afe797622546fbcc98a",
+"subject": "netfs: Fix zeropoint update where i_size > remote_i_size"
+}
+],
+"RG-886DBE": [
+{
+"sha": "87a6f2fa6e6c69bb649fa327635a0bd977724603",
+"subject": "ALSA: usb-audio: Propagate write errors in generic mixer put callbacks"
+}
+],
+"RG-A20A58": [
+{
+"sha": "1b9707e6f1a9d5f9e1b91750f24743108b093e2b",
+"subject": "net: stmmac: enable RPS and RBU interrupts"
+}
+],
+"RG-4C5F9E": [
+{
+"sha": "86aa1ea1f15ce6b56ac1b4c0d9b88a07a5b9bf03",
+"subject": "ALSA: usb-audio: Do not expose sticky mixers"
+}
+],
+"RG-CB50C2": [
+{
+"sha": "14a857056466be9d3d907a94e92a704ac1be149b",
+"subject": "sched/deadline: Use revised wakeup rule for dl_server"
+}
+],
+"RG-3FA8FC": [
+{
+"sha": "3eaf5f082c4cc71dea70bee23355bf63b24df303",
+"subject": "btrfs: extract inlined creation into a dedicated delalloc helper"
+}
+],
+"RG-7EC69E": [
+{
+"sha": "378500dc1313e2c06a2f675bb00ab5d7880433ba",
+"subject": "platform/x86: asus-laptop: Register ACPI notify handler directly"
+}
+],
+"RG-DE5412": [
+{
+"sha": "bf3fc94cd72abe6fc6cd88691fa98f817f4cd6db",
+"subject": "drm/amd/display: Use drm_display_info for AMD VSDB data"
+}
+],
+"RG-70DED4": [
+{
+"sha": "8d95d1f4aa5c76202b0833a70998769384612488",
+"subject": "platform/x86: asus-wmi: fix screenpad brightness range"
+}
+],
+"RG-A39C14": [
+{
+"sha": "130d29c5627cd50e786e926ad7ef66322c5a0c09",
+"subject": "platform/x86: asus-wmi: adjust screenpad power/brightness handling"
+}
+],
+"RG-B0498D": [
+{
+"sha": "ff643b81bc38eaff6c0ab783a62e4ba9e10d2476",
+"subject": "wifi: mt76: mt7925: pass mlink and mconf to sta_mld_tlv()"
+}
+],
+"RG-20DD8F": [
+{
+"sha": "186bf9031666602d61b40832181b6b6fdc3ba4dc",
+"subject": "platform/x86: asus-wmi: do not enforce a battery charge threshold"
+}
+],
+"RG-7C519D": [
+{
+"sha": "c9bb03ac2c66bc5aa81b51ea0792477524c2763a",
+"subject": "kbuild: reduce output spam when building out of tree"
+}
+],
+"RG-24CDC7": [
+{
+"sha": "f4c31b07b136839e0fb3026f8a5b6543e3b14d2f",
+"subject": "sched: idle: Consolidate the handling of two special cases"
+}
+],
+"RG-169F1C": [
+{
+"sha": "0a3fe972a7cb1404f693d6f1711f32bc1d244b1c",
+"subject": "HID: core: Mitigate potential OOB by removing bogus memset()"
+}
+],
+"RG-84F40A": [
+{
+"sha": "bda294ed0ed05ada2a832b19a55dd4a6fa72b1a1",
+"subject": "wifi: rtw89: Drop malformed AMPDU frames with abnormal PN"
+}
+],
+"RG-2914AB": [
+{
+"sha": "7299b1b39a255f6092ce4ec0b65f66e9d6a357af",
+"subject": "can: usb: f81604: handle short interrupt urb messages properly"
+}
+],
+"RG-E67CC1": [
+{
+"sha": "4fc3a433c13944ee5766ec5b9bf6f1eb4d29b880",
+"subject": "smb: client: use atomic_t for mnt_cifs_flags"
+}
+],
+"RG-DA409B": [
+{
+"sha": "38c322068a26a01d7ff64da92179e68cdde9860b",
+"subject": "ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"
+}
+],
+"RG-7F036E": [
+{
+"sha": "b82f0759346617b2cb84d8cc2d4a179795d4efd0",
+"subject": "drm/amd/display: Migrate DIO registers access from hwseq to dio component."
+}
+],
+"RG-E0ECF7": [
+{
+"sha": "630fbc6e870eb06c5126cc97a3abecbe012272c8",
+"subject": "ALSA: hda/realtek - fixed speaker no sound"
+}
+],
+"RG-2F6CB9": [
+{
+"sha": "c7159e960f1472a5493ac99aff0086ab1d683594",
+"subject": "usbnet: limit max_mtu based on device's hard_mtu"
+}
+],
+"RG-9033A3": [
+{
+"sha": "436326bc525d467e38db1da576139ec5f28268c5",
+"subject": "objtool: fix build failure due to missing libopcodes check"
+}
+],
+"RG-9CFEC1": [
+{
+"sha": "f61731bd60627b129b688c2d7b2071a5fe7f01d7",
+"subject": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588"
+}
+],
+"RG-9E5C0C": [
+{
+"sha": "e0203ddf9af7c8e170e1e99ce83b4dc07f0cd765",
+"subject": "media: verisilicon: Avoid G2 bus error while decoding H.264 and HEVC"
+}
+],
+"RG-7BA039": [
+{
+"sha": "da3a7efff64ec0d63af4499eea3a46a2e13b5797",
+"subject": "ALSA: usb-audio: Update for native DSD support quirks"
+}
+],
+"RG-1AD2BC": [
+{
+"sha": "69894e5b4c5e28cda5f32af33d4a92b7a4b93b0e",
+"subject": "netfilter: nft_connlimit: update the count if add was skipped"
+}
+],
+"RG-2C4676": [
+{
+"sha": "4b490e0d103cbd353bb136d67a6cdb0e94558a85",
+"subject": "ALSA: ctxfi: Add ADC helper functions for GPIO"
+}
+],
+"RG-F9E4B8": [
+{
+"sha": "c171e679ee66d7c0e2b58db9531af96797a76bca",
+"subject": "net: stmmac: Disable EEE RX clock stop when VLAN is enabled"
+}
+],
+"RG-842F67": [
+{
+"sha": "9362d34acf91a706c543d919ade3e651b9bd2d6f",
+"subject": "scripts/clang-tools: Handle included .c files in gen_compile_commands"
+}
+],
+"RG-6779B2": [
+{
+"sha": "3471b9a31ce352ffb343cf02a991261880aac3a7",
+"subject": "drm/amd/display: Rework HDMI data channel reads"
+}
+],
+"RG-415C5D": [
+{
+"sha": "bc3a9d217755f65c137f145600f23bf1d6c31ea9",
+"subject": "ipmi:si: Gracefully handle if the BMC is non-functional"
+}
+],
+"RG-85F1DA": [
+{
+"sha": "1f02f2044bda1db1fd995bc35961ab075fa7b5a2",
+"subject": "drm/amdgpu: Avoid extra evict-restore process."
+}
+],
+"RG-9298BC": [
+{
+"sha": "37c4e72b0651e7697eb338cd1fb09feef472cc1a",
+"subject": "scsi: Fix sas_user_scan() to handle wildcard and multi-channel scans"
+}
+],
+"RG-5D20AA": [
+{
+"sha": "6456ccbd2ff72814b3c1b2e2a3a2145a2ced858d",
+"subject": "apparmor: fix regression in fs based unix sockets when using old abi"
+}
+],
+"RG-186DB0": [
+{
+"sha": "9b8b84879d4adc506b0d3944e20b28d9f3f6994b",
+"subject": "block: Increase BLK_DEF_MAX_SECTORS_CAP"
+}
+],
+"RB-0ADEF9": [
+{
+"sha": "e8b32e3779513e9ceed73f09c3f53db423140193",
+"subject": "KVM: riscv: Implement KVM_PRE_FAULT_MEMORY"
+}
+],
+"RB-EC26BF": [
+{
+"sha": "408249089c48df1a4d23f60b831be3f3c311e6d1",
+"subject": "ALSA: hda/tas2781: Accept V1 calibration data without CRC"
+}
+],
+"RB-D231CB": [
+{
+"sha": "6c095c657b316c2811d1e901e03300ab73284b8b",
+"subject": "wifi: rtw89: coex: batch PTA init with masked IO offload"
+}
+],
+"RB-3441BC": [
+{
+"sha": "b5c4823cf3e49b3419a3bc8c6715101e1ac6cc59",
+"subject": "ALSA: usb-audio: Apply boot quirk for Behringer models generically"
+}
+],
+"RB-23880E": [
+{
+"sha": "13d3783a55b758a9fa05b67835afa7e216476c61",
+"subject": "io_uring: wait for in-flight requests on ring release"
+}
+],
+"RB-2E199D": [
+{
+"sha": "bf5bdfd1f8d4ad5c6020468d09b68b09c2adc5c2",
+"subject": "iommu/amd: Force identity mode for selected GPUs only"
+}
+],
+"RB-BBF266": [
+{
+"sha": "82cfab6a52621febf36752bd5ed5184f82c96e07",
+"subject": "ALSA: hda/cs420x: Add CS4208 fixup for MacBookAir 7,2"
+}
+],
+"RB-7C8BE5": [
+{
+"sha": "a47634cd729b42dfe372048b056d98ba4e128eaa",
+"subject": "ksmbd: expire SMB sessions when Kerberos tickets expire"
+}
+],
+"RB-04CCB2": [
+{
+"sha": "2652aca460dcfdd0d169bbfa358aa15804dc736b",
+"subject": "drm/nouveau/kms/nv50-: Enable atomic modesetting by default"
+}
+],
+"RB-EE851C": [
+{
+"sha": "333238da9a193ffc58792995f3e951e4cb87bfd2",
+"subject": "sched: Update time before requeueing delayed entities"
+}
+],
+"RB-8F78B0": [
+{
+"sha": "022eb347ff3a48281e7e69c3addcb11bf24afa53",
+"subject": "HID: logitech: add Bolt receiver support for Logitech HID++ devices"
+}
+],
+"RB-0D1ED8": [
+{
+"sha": "042aad8d0db6607ac9789fc43b6221909bd6a3bc",
+"subject": "xhci: prevent endpoint recovery after roothub disconnect"
+}
+],
+"RB-576531": [
+{
+"sha": "246a90a5109bb2857db41f491277882ee2743b26",
+"subject": "nfsd: fix FL_SLEEP being set unconditionally for all LOCK types"
+}
+],
+"RB-A6E27E": [
+{
+"sha": "980084de4d9b25193398d89a1c0430ba3501b683",
+"subject": "Bluetooth: btusb: Add ASUS USB-BT540 for Realtek 8761CU"
+}
+],
+"RB-DB1F74": [
+{
+"sha": "c3930ec119cb916be879c017ea1e389e05dbe1aa",
+"subject": "scsi: qla2xxx: Add FC operational firmware load for 29xx"
+}
+],
+"RB-534D8D": [
+{
+"sha": "a76501e1d148cc7052b1b6c5a00ea3e404dcae26",
+"subject": "wifi: rtw89: coex: Separate _ntfy_role_info into two function"
+}
+],
+"RB-10FA15": [
+{
+"sha": "13b7e6a96a005c656d38f3da51581deaf9866375",
+"subject": "wifi: mt76: Disable napi when removing device"
+}
+],
+"RB-FD8249": [
+{
+"sha": "7185b6d33b170cae54fb562ead44452810b6c231",
+"subject": "mmc: rtsx_usb_sdmmc: suppress false CD after init timeout"
+}
+],
+"RB-9D30BF": [
+{
+"sha": "7a0886826308cb07ce9056bf656f7282b959062d",
+"subject": "ASoC: codecs: rt721-sdca-sdw: Propagate regcache_sync() errors"
+}
+],
+"RB-29D8B6": [
+{
+"sha": "f3b1357673ddb37ae8b9a8fe44df73cbd2a519c5",
+"subject": "remoteproc: qcom_q6v5_mss: Switch to generic PAS TZ APIs"
+}
+],
+"RB-BD8487": [
+{
+"sha": "14adbd5341aae18e7e14bc3786b49007c26b2503",
+"subject": "fs: stop sharing fs_struct between init_task and pid 1"
+}
+],
+"RB-2FB318": [
+{
+"sha": "578294b8b60d2c630991f221838f9ec61ae89df0",
+"subject": "e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake"
+}
+],
+"RB-8D51BC": [
+{
+"sha": "5ead2063611ae56809b1b113ac44cef9547c81d7",
+"subject": "Bluetooth: btrtl: fix RTL8761B/BU broken LE extended scan"
+}
+],
+"RB-C4B652": [
+{
+"sha": "334f3f6d7a1660fd65597bad9960bfa33a716d35",
+"subject": "powerpc/entry: Disable interrupts before irqentry_exit"
+}
+],
+"RB-F6A241": [
+{
+"sha": "b2a9f217ad3fa8012940744059956b20a3971135",
+"subject": "btrfs: remove the COW fixup mechanism"
+}
+],
+"RB-3AE03F": [
+{
+"sha": "6650527444dadc63d84aa939d14ecba4fadb2f69",
+"subject": "proc: protect ptrace_may_access() with exec_update_lock (part 1)"
+}
+],
+"RB-44EFAB": [
+{
+"sha": "b8eeeca5545659c5d67264b151784e74b18c8254",
+"subject": "clocksource/drivers/timer-ti-dm: Add clocksource support"
+}
+],
+"RB-FDBBF9": [
+{
+"sha": "0eaa1f245ac03ed0c6394159360532726f666811",
+"subject": "wifi: iwlwifi: mvm: don't support the reset handshake for old firmwares"
+}
+],
+"RB-503F71": [
+{
+"sha": "c6b1b34b509032c7e7cef9efc63cab55c2ad309e",
+"subject": "media: pci: intel: Add CVS support for IPU bridge driver"
+}
+],
+"RB-A7A1B7": [
+{
+"sha": "e896e5c0734b559b5b58f356ebf100ccf5fcd16e",
+"subject": "rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"
+}
+],
+"RB-713D72": [
+{
+"sha": "610fa91d9863d9bc0ce496c5129328459c75174b",
+"subject": "PCI: imx6: Assert PERST# before enabling regulators"
+}
+],
+"RB-5DD0FD": [
+{
+"sha": "d6323469bcfbda91f0aa89b7b39ad45fe822ca5d",
+"subject": "thermal: hwmon: Register a hwmon device for each thermal zone"
+}
+],
+"RB-B2B0C9": [
+{
+"sha": "4543a4d737944134a1394afe797622546fbcc98a",
+"subject": "netfs: Fix zeropoint update where i_size > remote_i_size"
+}
+],
+"RB-886DBE": [
+{
+"sha": "87a6f2fa6e6c69bb649fa327635a0bd977724603",
+"subject": "ALSA: usb-audio: Propagate write errors in generic mixer put callbacks"
+}
+],
+"RB-A20A58": [
+{
+"sha": "1b9707e6f1a9d5f9e1b91750f24743108b093e2b",
+"subject": "net: stmmac: enable RPS and RBU interrupts"
+}
+],
+"RB-4C5F9E": [
+{
+"sha": "86aa1ea1f15ce6b56ac1b4c0d9b88a07a5b9bf03",
+"subject": "ALSA: usb-audio: Do not expose sticky mixers"
+}
+],
+"RB-CB50C2": [
+{
+"sha": "14a857056466be9d3d907a94e92a704ac1be149b",
+"subject": "sched/deadline: Use revised wakeup rule for dl_server"
+}
+],
+"RB-3FA8FC": [
+{
+"sha": "3eaf5f082c4cc71dea70bee23355bf63b24df303",
+"subject": "btrfs: extract inlined creation into a dedicated delalloc helper"
+}
+],
+"RB-7EC69E": [
+{
+"sha": "378500dc1313e2c06a2f675bb00ab5d7880433ba",
+"subject": "platform/x86: asus-laptop: Register ACPI notify handler directly"
+}
+],
+"RB-DE5412": [
+{
+"sha": "bf3fc94cd72abe6fc6cd88691fa98f817f4cd6db",
+"subject": "drm/amd/display: Use drm_display_info for AMD VSDB data"
+}
+],
+"RB-70DED4": [
+{
+"sha": "8d95d1f4aa5c76202b0833a70998769384612488",
+"subject": "platform/x86: asus-wmi: fix screenpad brightness range"
+}
+],
+"RB-A39C14": [
+{
+"sha": "130d29c5627cd50e786e926ad7ef66322c5a0c09",
+"subject": "platform/x86: asus-wmi: adjust screenpad power/brightness handling"
+}
+],
+"RB-B0498D": [
+{
+"sha": "ff643b81bc38eaff6c0ab783a62e4ba9e10d2476",
+"subject": "wifi: mt76: mt7925: pass mlink and mconf to sta_mld_tlv()"
+}
+],
+"RB-20DD8F": [
+{
+"sha": "186bf9031666602d61b40832181b6b6fdc3ba4dc",
+"subject": "platform/x86: asus-wmi: do not enforce a battery charge threshold"
+}
+],
+"RB-7C519D": [
+{
+"sha": "c9bb03ac2c66bc5aa81b51ea0792477524c2763a",
+"subject": "kbuild: reduce output spam when building out of tree"
+}
+],
+"RB-24CDC7": [
+{
+"sha": "f4c31b07b136839e0fb3026f8a5b6543e3b14d2f",
+"subject": "sched: idle: Consolidate the handling of two special cases"
+}
+],
+"RB-169F1C": [
+{
+"sha": "0a3fe972a7cb1404f693d6f1711f32bc1d244b1c",
+"subject": "HID: core: Mitigate potential OOB by removing bogus memset()"
+}
+],
+"RB-84F40A": [
+{
+"sha": "bda294ed0ed05ada2a832b19a55dd4a6fa72b1a1",
+"subject": "wifi: rtw89: Drop malformed AMPDU frames with abnormal PN"
+}
+],
+"RB-2914AB": [
+{
+"sha": "7299b1b39a255f6092ce4ec0b65f66e9d6a357af",
+"subject": "can: usb: f81604: handle short interrupt urb messages properly"
+}
+],
+"RB-E67CC1": [
+{
+"sha": "4fc3a433c13944ee5766ec5b9bf6f1eb4d29b880",
+"subject": "smb: client: use atomic_t for mnt_cifs_flags"
+}
+],
+"RB-DA409B": [
+{
+"sha": "38c322068a26a01d7ff64da92179e68cdde9860b",
+"subject": "ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"
+}
+],
+"RB-7F036E": [
+{
+"sha": "b82f0759346617b2cb84d8cc2d4a179795d4efd0",
+"subject": "drm/amd/display: Migrate DIO registers access from hwseq to dio component."
+}
+],
+"RB-E0ECF7": [
+{
+"sha": "630fbc6e870eb06c5126cc97a3abecbe012272c8",
+"subject": "ALSA: hda/realtek - fixed speaker no sound"
+}
+],
+"RB-2F6CB9": [
+{
+"sha": "c7159e960f1472a5493ac99aff0086ab1d683594",
+"subject": "usbnet: limit max_mtu based on device's hard_mtu"
+}
+],
+"RB-9033A3": [
+{
+"sha": "436326bc525d467e38db1da576139ec5f28268c5",
+"subject": "objtool: fix build failure due to missing libopcodes check"
+}
+],
+"RB-9CFEC1": [
+{
+"sha": "f61731bd60627b129b688c2d7b2071a5fe7f01d7",
+"subject": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588"
+}
+],
+"RB-9E5C0C": [
+{
+"sha": "e0203ddf9af7c8e170e1e99ce83b4dc07f0cd765",
+"subject": "media: verisilicon: Avoid G2 bus error while decoding H.264 and HEVC"
+}
+],
+"RB-7BA039": [
+{
+"sha": "da3a7efff64ec0d63af4499eea3a46a2e13b5797",
+"subject": "ALSA: usb-audio: Update for native DSD support quirks"
+}
+],
+"RB-1AD2BC": [
+{
+"sha": "69894e5b4c5e28cda5f32af33d4a92b7a4b93b0e",
+"subject": "netfilter: nft_connlimit: update the count if add was skipped"
+}
+],
+"RB-2C4676": [
+{
+"sha": "4b490e0d103cbd353bb136d67a6cdb0e94558a85",
+"subject": "ALSA: ctxfi: Add ADC helper functions for GPIO"
+}
+],
+"RB-F9E4B8": [
+{
+"sha": "c171e679ee66d7c0e2b58db9531af96797a76bca",
+"subject": "net: stmmac: Disable EEE RX clock stop when VLAN is enabled"
+}
+],
+"RB-842F67": [
+{
+"sha": "9362d34acf91a706c543d919ade3e651b9bd2d6f",
+"subject": "scripts/clang-tools: Handle included .c files in gen_compile_commands"
+}
+],
+"RB-6779B2": [
+{
+"sha": "3471b9a31ce352ffb343cf02a991261880aac3a7",
+"subject": "drm/amd/display: Rework HDMI data channel reads"
+}
+],
+"RB-415C5D": [
+{
+"sha": "bc3a9d217755f65c137f145600f23bf1d6c31ea9",
+"subject": "ipmi:si: Gracefully handle if the BMC is non-functional"
+}
+],
+"RB-85F1DA": [
+{
+"sha": "1f02f2044bda1db1fd995bc35961ab075fa7b5a2",
+"subject": "drm/amdgpu: Avoid extra evict-restore process."
+}
+],
+"RB-9298BC": [
+{
+"sha": "37c4e72b0651e7697eb338cd1fb09feef472cc1a",
+"subject": "scsi: Fix sas_user_scan() to handle wildcard and multi-channel scans"
+}
+],
+"RB-5D20AA": [
+{
+"sha": "6456ccbd2ff72814b3c1b2e2a3a2145a2ced858d",
+"subject": "apparmor: fix regression in fs based unix sockets when using old abi"
+}
+],
+"RB-186DB0": [
+{
+"sha": "9b8b84879d4adc506b0d3944e20b28d9f3f6994b",
+"subject": "block: Increase BLK_DEF_MAX_SECTORS_CAP"
+}
+]
+}

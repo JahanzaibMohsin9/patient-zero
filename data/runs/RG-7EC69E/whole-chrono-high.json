@@ -3,10 +3,18 @@
  "arm": "whole",
  "budget": 64000,
  "order": "chrono",
- "content": null,
+ "content": "{\n  \"abstain\": false,\n  \"bug_summary\": \"The report says a bisect for 'asus-laptop: Fn hotkeys no longer work on ThinkPad SL400' landed on a commit (the actual hash is elided in the forwarded mail). The only material given is the driver name, the symptom (Fn hotkeys stop delivering events), and the full drivers/platform/x86 history.\",\n  \"candidates\": [\n    {\n      \"confidence\": 0.5,\n      \"id\": \"C7848\",\n      \"quote\": \"+\\tresult = acpi_dev_install_notify_handler(device, ACPI_DEVICE_NOTIFY,\\n+\\t\\t\\t\\t\\t\\t asus_acpi_notify, asus);\\n+\\tif (result)\\n+\\t\\tgoto fail_pega_rfkill;\\n+\\n \\tasus_device_present = true;\",\n      \"reason\": \"Before this commit asus_acpi_notify() was the .notify callback of a struct acpi_driver carrying ACPI_DRIVER_ALL_NOTIFY_EVENTS (the driver struct still has .flags = ACPI_DRIVER_ALL_NOTIFY_EVENTS), so the ACPI core installed it with ACPI_ALL_NOTIFY. The replacement installs it only with ACPI_DEVICE_NOTIFY, which drops 'system' notifications (event values below 0x80) - Fn-key events on these ATKD hotkey devices are of that kind - so asus_acpi_notify() is never called and no input key events are emitted any more.\"\n    },\n    {\n      \"confidence\": 0.3,\n      \"id\": \"C7261\",\n      \"quote\": \"-static int asus_acpi_add(struct acpi_device *device)\\n+static int asus_acpi_probe(struct platform_device *pdev)\\n {\\n+\\tstruct acpi_device *device = ACPI_COMPANION(&pdev->dev);\",\n      \"reason\": \"This converts the driver from binding directly to the ACPI hotkey object to binding to a platform device created for it. If no platform device is created for that ACPI object on the SL400 (e.g. it is claimed by another scan handler, the case documented elsewhere in this history for _CID=\\\"PNP0C02\\\" devices), the driver never probes and all of its hotkey handling disappears, while an acpi_driver would still have been bound.\"\n    }\n  ]\n}",
  "meta": {
-  "error": "network: Server disconnected without sending a response.",
-  "started": "2026-12-18T13:59:28.661545+00:00"
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T15:01:50.674871+00:00",
+  "seconds": 433.2,
+  "prompt_tokens": 1676555,
+  "completion_tokens": 12062,
+  "reasoning_tokens": 11531,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 6,
+  "request_sha256": "70d6f270d08850b5e243e36ffd3094d3c7fee14b3be0768de56dd4a420a876c4"
  },
  "shown": [
   "C4118",
@@ -1332,6 +1340,6 @@
   "C2556",
   "C6843"
  ],
- "est_tokens": 1498517,
+ "est_tokens": 1498479,
  "n_commits": 1322
 }
