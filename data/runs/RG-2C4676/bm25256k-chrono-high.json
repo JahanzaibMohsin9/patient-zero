@@ -3,10 +3,18 @@
  "arm": "bm25",
  "budget": 256000,
  "order": "chrono",
- "content": null,
+ "content": "{\"abstain\": true, \"bug_summary\": \"The software succeeds but no audio is produced\", \"candidates\": []}",
  "meta": {
-  "error": "network: Server disconnected without sending a response.",
-  "started": "2026-12-18T15:45:07.922069+00:00"
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T16:34:38.666837+00:00",
+  "seconds": 315.5,
+  "prompt_tokens": 287643,
+  "completion_tokens": 16223,
+  "reasoning_tokens": 16192,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "9039a7717f9fc1e9a469e7dbc32a6884e7d15f48a698fd0d5e9c7d0f6ad76663"
  },
  "shown": [
   "C2551",

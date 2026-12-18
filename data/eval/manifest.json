@@ -3886,7 +3886,7 @@
 "reasoning_tokens": null,
 "request_sha256": null,
 "seconds": null,
-"started": "2026-12-18T16:01:14.872698+00:00",
+"started": "2026-12-18T16:20:54.721434+00:00",
 "status": "error",
 "strata": [
 "all",
@@ -4110,7 +4110,7 @@
 "reasoning_tokens": null,
 "request_sha256": null,
 "seconds": null,
-"started": "2026-12-18T15:21:23.581605+00:00",
+"started": "2026-12-18T16:01:10.639298+00:00",
 "status": "error",
 "strata": [
 "all",
@@ -12449,7 +12449,7 @@
 "reasoning_tokens": null,
 "request_sha256": null,
 "seconds": null,
-"started": "2026-12-18T15:27:06.592029+00:00",
+"started": "2026-12-18T16:19:33.629973+00:00",
 "status": "error",
 "strata": [
 "all",
@@ -14368,7 +14368,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -14376,33 +14378,38 @@
 "truth_in_input": true
 },
 {
-"abstain": false,
+"abstain": true,
 "arm": "bm25256k",
 "calls": 1,
 "case": "RG-2C4676",
-"completion_tokens": null,
+"completion_tokens": 16223,
+"confidence": null,
 "effort": "high",
-"error": "network: Server disconnected without sending a response.",
 "est_tokens": 258122,
 "experiment": "dir",
-"finish_reason": null,
+"finish_reason": "stop",
 "hit1": false,
 "hit3": false,
 "hit5": false,
+"invented": 0,
 "model": "subq-savant-1.4",
 "n_commits": 105,
+"picks": [],
 "pool_size": 539,
-"prompt_tokens": null,
-"reasoning_tokens": null,
-"request_sha256": null,
-"seconds": null,
-"started": "2026-12-18T15:45:07.922069+00:00",
-"status": "error",
+"prompt_tokens": 287643,
+"quote_verified": null,
+"reasoning_tokens": 16192,
+"request_sha256": "9039a7717f9fc1e9a469e7dbc32a6884e7d15f48a698fd0d5e9c7d0f6ad76663",
+"seconds": 315.5,
+"started": "2026-12-18T16:34:38.666837+00:00",
+"status": "ok",
 "strata": [
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -14442,7 +14449,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -14479,7 +14488,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -14515,7 +14526,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -14547,7 +14560,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "4b490e0d103cbd353bb136d67a6cdb0e94558a85"
@@ -16127,7 +16142,7 @@
 "reasoning_tokens": null,
 "request_sha256": null,
 "seconds": null,
-"started": "2026-12-18T15:13:44.002478+00:00",
+"started": "2026-12-18T16:01:06.571183+00:00",
 "status": "error",
 "strata": [
 "all",

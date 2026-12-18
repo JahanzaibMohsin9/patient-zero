@@ -25,16 +25,16 @@ Search alone (BM25 with the report as the query) puts the culprit first 19 times
 ### Where the long context pays off
 
 <!-- BEGIN:dir-context -->
-| Input (63 cases where every method answered) | Culprit in input | Top 1 | Top 3 | Mean input tokens | Mean latency, s | Calls per case |
+| Input (64 cases where every method answered) | Culprit in input | Top 1 | Top 3 | Mean input tokens | Mean latency, s | Calls per case |
 |---|---|---|---|---|---|---|
-| Savant on the most recent 64k tokens | 26/63 | 24/63 | 25/63 | 74,294 | 136 | 1 |
-| Savant on BM25 top 64k tokens | 47/63 | 41/63 | 43/63 | 74,118 | 146 | 1 |
-| Savant on BM25 top 256k tokens | 58/63 | 46/63 | 50/63 | 272,197 | 157 | 1 |
-| Savant, whole history (1 request) | 63/63 | 49/63 | 54/63 | 930,995 | 194 | 1 |
+| Savant on the most recent 64k tokens | 26/64 | 24/64 | 25/64 | 74,261 | 140 | 1 |
+| Savant on BM25 top 64k tokens | 47/64 | 41/64 | 43/64 | 74,099 | 146 | 1 |
+| Savant on BM25 top 256k tokens | 58/64 | 46/64 | 50/64 | 272,438 | 159 | 1 |
+| Savant, whole history (1 request) | 64/64 | 49/64 | 54/64 | 928,380 | 195 | 1 |
 <!-- END:dir-context -->
 
 <!-- BEGIN:context-prose -->
-On the 63 cases where all four answered, first-pick accuracy rises with the evidence the model can see: 24 with the latest 64k, 41 with BM25's 64k, 46 with BM25's 256k and 49 with the whole history. The culprit was in the input 26, 47, 58 and 63 times. Retrieval comes close to the whole-history result only at four times a 64k budget. In the 5 cases where even the 256k selection lacked the culprit, the whole history named it first in 2. The cost of reading everything is input size and latency: a mean of 931k tokens and 194 s, against 272k and 157 s.
+On the 64 cases where all four answered, first-pick accuracy rises with the evidence the model can see: 24 with the latest 64k, 41 with BM25's 64k, 46 with BM25's 256k and 49 with the whole history. The culprit was in the input 26, 47, 58 and 64 times. Retrieval comes close to the whole-history result only at four times a 64k budget. In the 6 cases where even the 256k selection lacked the culprit, the whole history named it first in 2. The cost of reading everything is input size and latency: a mean of 928k tokens and 195 s, against 272k and 159 s.
 <!-- END:context-prose -->
 
 ## What makes this a benchmark you can check

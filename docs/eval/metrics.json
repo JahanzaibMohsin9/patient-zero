@@ -489,204 +489,204 @@
        "abstain": 0,
        "arm": "whole",
        "calls_per_case": 1,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 2,
        "hit1_ci95": [
-        0.118,
-        0.769
+        0.097,
+        0.7
        ],
        "hit1_of_completed": 2,
-       "hit1_rate": 0.4,
+       "hit1_rate": 0.333,
        "hit3": 3,
        "hit3_ci95": [
-        0.231,
-        0.882
+        0.188,
+        0.812
        ],
        "hit3_of_completed": 3,
-       "hit3_rate": 0.6,
+       "hit3_rate": 0.5,
        "hit5": 3,
        "hit5_ci95": [
-        0.231,
-        0.882
+        0.188,
+        0.812
        ],
        "hit5_of_completed": 3,
-       "hit5_rate": 0.6,
+       "hit5_rate": 0.5,
        "invented_ids": 0,
        "label": "Savant, full history (one request)",
        "max_input_tokens": 2486315,
-       "mean_input_tokens": 1982670.8,
-       "mean_seconds": 485.5,
-       "median_input_tokens": 2114642,
-       "median_seconds": 236.6,
-       "quote_checked": 5,
-       "quote_verified": 4,
-       "scheduled": 5,
-       "truth_in_input": 5,
+       "mean_input_tokens": 1779492.7,
+       "mean_seconds": 445.6,
+       "median_input_tokens": 2043356.5,
+       "median_seconds": 241.1,
+       "quote_checked": 6,
+       "quote_verified": 5,
+       "scheduled": 6,
+       "truth_in_input": 6,
        "truth_missing_answered": 0
       },
       {
-       "abstain": 1,
+       "abstain": 2,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 0,
        "hit1_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit1_of_completed": 0,
        "hit1_rate": 0.0,
        "hit3": 0,
        "hit3_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit3_of_completed": 0,
        "hit3_rate": 0.0,
        "hit5": 0,
        "hit5_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit5_of_completed": 0,
        "hit5_rate": 0.0,
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 299676,
-       "mean_input_tokens": 292423.2,
-       "mean_seconds": 258.6,
-       "median_input_tokens": 289967,
-       "median_seconds": 180.5,
+       "mean_input_tokens": 291626.5,
+       "mean_seconds": 268.1,
+       "median_input_tokens": 288805.0,
+       "median_seconds": 248.0,
        "quote_checked": 4,
        "quote_verified": 3,
-       "scheduled": 5,
+       "scheduled": 6,
        "truth_in_input": 0,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
        "abstain": 1,
        "arm": "bm2564k",
        "calls_per_case": 1,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 0,
        "hit1_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit1_of_completed": 0,
        "hit1_rate": 0.0,
        "hit3": 0,
        "hit3_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit3_of_completed": 0,
        "hit3_rate": 0.0,
        "hit5": 0,
        "hit5_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit5_of_completed": 0,
        "hit5_rate": 0.0,
        "invented_ids": 0,
        "label": "Savant, BM25 top 64k tokens",
        "max_input_tokens": 82469,
-       "mean_input_tokens": 75381.4,
-       "mean_seconds": 292.5,
-       "median_input_tokens": 73756,
-       "median_seconds": 297.9,
-       "quote_checked": 4,
-       "quote_verified": 4,
-       "scheduled": 5,
+       "mean_input_tokens": 74967.0,
+       "mean_seconds": 265.8,
+       "median_input_tokens": 73325.5,
+       "median_seconds": 229.1,
+       "quote_checked": 5,
+       "quote_verified": 5,
+       "scheduled": 6,
        "truth_in_input": 0,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
-       "abstain": 1,
+       "abstain": 2,
        "arm": "recent64k",
        "calls_per_case": 1,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 1,
        "hit1_ci95": [
-        0.036,
-        0.624
+        0.03,
+        0.564
        ],
        "hit1_of_completed": 1,
-       "hit1_rate": 0.2,
+       "hit1_rate": 0.167,
        "hit3": 1,
        "hit3_ci95": [
-        0.036,
-        0.624
+        0.03,
+        0.564
        ],
        "hit3_of_completed": 1,
-       "hit3_rate": 0.2,
+       "hit3_rate": 0.167,
        "hit5": 1,
        "hit5_ci95": [
-        0.036,
-        0.624
+        0.03,
+        0.564
        ],
        "hit5_of_completed": 1,
-       "hit5_rate": 0.2,
+       "hit5_rate": 0.167,
        "invented_ids": 0,
        "label": "Savant, most recent 64k tokens",
        "max_input_tokens": 79170,
-       "mean_input_tokens": 75711.4,
-       "mean_seconds": 479.5,
-       "median_input_tokens": 75464,
-       "median_seconds": 98.3,
+       "mean_input_tokens": 75129.2,
+       "mean_seconds": 454.6,
+       "median_input_tokens": 74052.0,
+       "median_seconds": 124.1,
        "quote_checked": 5,
        "quote_verified": 4,
-       "scheduled": 5,
+       "scheduled": 6,
        "truth_in_input": 1,
-       "truth_missing_answered": 4
+       "truth_missing_answered": 5
       },
       {
-       "abstain": 5,
+       "abstain": 6,
        "arm": "fixonly",
        "calls_per_case": 1,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 0,
        "hit1_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit1_of_completed": 0,
        "hit1_rate": 0.0,
        "hit3": 0,
        "hit3_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit3_of_completed": 0,
        "hit3_rate": 0.0,
        "hit5": 0,
        "hit5_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit5_of_completed": 0,
        "hit5_rate": 0.0,
        "invented_ids": 0,
        "label": "Savant, no history (memory check)",
        "max_input_tokens": 4220,
-       "mean_input_tokens": 1718.4,
+       "mean_input_tokens": 1600.7,
        "mean_seconds": 3.9,
-       "median_input_tokens": 938,
-       "median_seconds": 3.6,
+       "median_input_tokens": 975.0,
+       "median_seconds": 3.8,
        "quote_checked": 0,
        "quote_verified": 0,
-       "scheduled": 5,
+       "scheduled": 6,
        "truth_in_input": 0,
        "truth_missing_answered": 0
       },
@@ -694,27 +694,27 @@
        "abstain": 0,
        "arm": "bm25-alone",
        "calls_per_case": 0,
-       "completed": 5,
+       "completed": 6,
        "failed": 0,
        "failures": [],
        "hit1": 0,
        "hit1_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit1_of_completed": 0,
        "hit1_rate": 0.0,
        "hit3": 0,
        "hit3_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit3_of_completed": 0,
        "hit3_rate": 0.0,
        "hit5": 0,
        "hit5_ci95": [
         0,
-        0.434
+        0.39
        ],
        "hit5_of_completed": 0,
        "hit5_rate": 0.0,
@@ -727,12 +727,12 @@
        "median_seconds": null,
        "quote_checked": 0,
        "quote_verified": 0,
-       "scheduled": 5,
-       "truth_in_input": 5,
+       "scheduled": 6,
+       "truth_in_input": 6,
        "truth_missing_answered": 0
       }
      ],
-     "cases": 5,
+     "cases": 6,
      "paired": [
       {
        "a": "whole",
@@ -740,43 +740,43 @@
        "hit1": {
         "a": 2,
         "b": 0,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
        "hit3": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
        "hit5": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
-       "n": 5
+       "n": 6
       },
       {
        "a": "whole",
@@ -784,43 +784,43 @@
        "hit1": {
         "a": 2,
         "b": 0,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
        "hit3": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
        "hit5": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
-       "n": 5
+       "n": 6
       },
       {
        "a": "whole",
@@ -828,43 +828,43 @@
        "hit1": {
         "a": 2,
         "b": 1,
-        "diff": 0.2,
+        "diff": 0.167,
         "diff_ci95": [
          0.0,
-         0.6
+         0.5
         ],
         "losses": 0,
         "mcnemar_p": 1.0,
-        "ties": 4,
+        "ties": 5,
         "wins": 1
        },
        "hit3": {
         "a": 3,
         "b": 1,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
        "hit5": {
         "a": 3,
         "b": 1,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
-       "n": 5
+       "n": 6
       },
       {
        "a": "whole",
@@ -872,43 +872,43 @@
        "hit1": {
         "a": 2,
         "b": 0,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
        "hit3": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
        "hit5": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
-       "n": 5
+       "n": 6
       },
       {
        "a": "whole",
@@ -916,43 +916,43 @@
        "hit1": {
         "a": 2,
         "b": 0,
-        "diff": 0.4,
+        "diff": 0.333,
         "diff_ci95": [
          0.0,
-         0.8
+         0.667
         ],
         "losses": 0,
         "mcnemar_p": 0.5,
-        "ties": 3,
+        "ties": 4,
         "wins": 2
        },
        "hit3": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
        "hit5": {
         "a": 3,
         "b": 0,
-        "diff": 0.6,
+        "diff": 0.5,
         "diff_ci95": [
-         0.2,
-         1.0
+         0.167,
+         0.833
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 2,
+        "ties": 3,
         "wins": 3
        },
-       "n": 5
+       "n": 6
       }
      ]
     },
@@ -1479,11 +1479,11 @@
        "truth_missing_answered": 0
       },
       {
-       "abstain": 2,
+       "abstain": 3,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 17,
-       "failed": 3,
+       "completed": 18,
+       "failed": 2,
        "failures": [
         "error: network: Server disconnected without sending a response."
        ],
@@ -1511,15 +1511,15 @@
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 299676,
-       "mean_input_tokens": 283598.7,
-       "mean_seconds": 318.8,
-       "median_input_tokens": 288278,
-       "median_seconds": 158.4,
+       "mean_input_tokens": 283823.4,
+       "mean_seconds": 318.7,
+       "median_input_tokens": 287960.5,
+       "median_seconds": 165.7,
        "quote_checked": 15,
        "quote_verified": 14,
        "scheduled": 20,
        "truth_in_input": 12,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
        "abstain": 4,
@@ -1694,43 +1694,43 @@
        "hit1": {
         "a": 11,
         "b": 6,
-        "diff": 0.312,
+        "diff": 0.294,
         "diff_ci95": [
-         0.125,
-         0.562
+         0.118,
+         0.529
         ],
         "losses": 0,
         "mcnemar_p": 0.0625,
-        "ties": 11,
+        "ties": 12,
         "wins": 5
        },
        "hit3": {
         "a": 13,
         "b": 6,
-        "diff": 0.438,
+        "diff": 0.412,
         "diff_ci95": [
-         0.188,
-         0.688
+         0.176,
+         0.647
         ],
         "losses": 0,
         "mcnemar_p": 0.0156,
-        "ties": 9,
+        "ties": 10,
         "wins": 7
        },
        "hit5": {
         "a": 13,
         "b": 6,
-        "diff": 0.438,
+        "diff": 0.412,
         "diff_ci95": [
-         0.188,
-         0.688
+         0.176,
+         0.647
         ],
         "losses": 0,
         "mcnemar_p": 0.0156,
-        "ties": 9,
+        "ties": 10,
         "wins": 7
        },
-       "n": 16
+       "n": 17
       },
       {
        "a": "whole",
@@ -1956,11 +1956,11 @@
        "truth_missing_answered": 0
       },
       {
-       "abstain": 2,
+       "abstain": 3,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 66,
-       "failed": 3,
+       "completed": 67,
+       "failed": 2,
        "failures": [
         "error: network: Server disconnected without sending a response."
        ],
@@ -1988,15 +1988,15 @@
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 300020,
-       "mean_input_tokens": 271832.0,
-       "mean_seconds": 157.4,
-       "median_input_tokens": 287823.5,
-       "median_seconds": 47.0,
+       "mean_input_tokens": 272068.0,
+       "mean_seconds": 159.8,
+       "median_input_tokens": 287671,
+       "median_seconds": 47.1,
        "quote_checked": 64,
        "quote_verified": 57,
        "scheduled": 69,
        "truth_in_input": 61,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
        "abstain": 5,
@@ -2173,14 +2173,14 @@
        "hit1": {
         "a": 50,
         "b": 47,
-        "diff": 0.047,
+        "diff": 0.046,
         "diff_ci95": [
          -0.031,
-         0.125
+         0.123
         ],
         "losses": 2,
         "mcnemar_p": 0.4531,
-        "ties": 57,
+        "ties": 58,
         "wins": 5
        },
        "hit3": {
@@ -2188,12 +2188,12 @@
         "b": 51,
         "diff": 0.062,
         "diff_ci95": [
-         -0.047,
-         0.172
+         -0.046,
+         0.169
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 52,
+        "ties": 53,
         "wins": 8
        },
        "hit5": {
@@ -2201,15 +2201,15 @@
         "b": 51,
         "diff": 0.062,
         "diff_ci95": [
-         -0.047,
-         0.172
+         -0.046,
+         0.169
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 52,
+        "ties": 53,
         "wins": 8
        },
-       "n": 64
+       "n": 65
       },
       {
        "a": "whole",
@@ -2435,11 +2435,11 @@
        "truth_missing_answered": 0
       },
       {
-       "abstain": 1,
+       "abstain": 2,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 20,
-       "failed": 3,
+       "completed": 21,
+       "failed": 2,
        "failures": [
         "error: network: Server disconnected without sending a response."
        ],
@@ -2467,15 +2467,15 @@
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 300020,
-       "mean_input_tokens": 271624.8,
-       "mean_seconds": 228.5,
-       "median_input_tokens": 287648.5,
-       "median_seconds": 48.3,
+       "mean_input_tokens": 272387.6,
+       "mean_seconds": 232.7,
+       "median_input_tokens": 287643,
+       "median_seconds": 61.3,
        "quote_checked": 19,
        "quote_verified": 16,
        "scheduled": 23,
        "truth_in_input": 17,
-       "truth_missing_answered": 3
+       "truth_missing_answered": 4
       },
       {
        "abstain": 3,
@@ -2650,43 +2650,43 @@
        "hit1": {
         "a": 16,
         "b": 13,
-        "diff": 0.158,
+        "diff": 0.15,
         "diff_ci95": [
          0.0,
-         0.316
+         0.3
         ],
         "losses": 0,
         "mcnemar_p": 0.25,
-        "ties": 16,
+        "ties": 17,
         "wins": 3
        },
        "hit3": {
         "a": 17,
         "b": 13,
-        "diff": 0.211,
+        "diff": 0.2,
         "diff_ci95": [
-         0.053,
-         0.421
+         0.05,
+         0.4
         ],
         "losses": 0,
         "mcnemar_p": 0.125,
-        "ties": 15,
+        "ties": 16,
         "wins": 4
        },
        "hit5": {
         "a": 17,
         "b": 13,
-        "diff": 0.211,
+        "diff": 0.2,
         "diff_ci95": [
-         0.053,
-         0.421
+         0.05,
+         0.4
         ],
         "losses": 0,
         "mcnemar_p": 0.125,
-        "ties": 15,
+        "ties": 16,
         "wins": 4
        },
-       "n": 19
+       "n": 20
       },
       {
        "a": "whole",
@@ -2872,171 +2872,171 @@
        "abstain": 2,
        "arm": "whole",
        "calls_per_case": 1,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 49,
        "hit1_ci95": [
-        0.661,
-        0.863
+        0.649,
+        0.853
        ],
        "hit1_of_completed": 49,
-       "hit1_rate": 0.778,
+       "hit1_rate": 0.766,
        "hit3": 54,
        "hit3_ci95": [
-        0.75,
-        0.923
+        0.736,
+        0.913
        ],
        "hit3_of_completed": 54,
-       "hit3_rate": 0.857,
+       "hit3_rate": 0.844,
        "hit5": 54,
        "hit5_ci95": [
-        0.75,
-        0.923
+        0.736,
+        0.913
        ],
        "hit5_of_completed": 54,
-       "hit5_rate": 0.857,
+       "hit5_rate": 0.844,
        "invented_ids": 0,
        "label": "Savant, full history (one request)",
        "max_input_tokens": 2662048,
-       "mean_input_tokens": 930995.1,
-       "mean_seconds": 194.4,
-       "median_input_tokens": 593936,
-       "median_seconds": 110.1,
-       "quote_checked": 61,
-       "quote_verified": 53,
-       "scheduled": 63,
-       "truth_in_input": 63,
+       "mean_input_tokens": 928379.5,
+       "mean_seconds": 195.2,
+       "median_input_tokens": 594553.0,
+       "median_seconds": 111.1,
+       "quote_checked": 62,
+       "quote_verified": 54,
+       "scheduled": 64,
+       "truth_in_input": 64,
        "truth_missing_answered": 0
       },
       {
-       "abstain": 2,
+       "abstain": 3,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 46,
        "hit1_ci95": [
-        0.61,
-        0.824
+        0.599,
+        0.814
        ],
        "hit1_of_completed": 46,
-       "hit1_rate": 0.73,
+       "hit1_rate": 0.719,
        "hit3": 50,
        "hit3_ci95": [
-        0.678,
-        0.875
+        0.666,
+        0.865
        ],
        "hit3_of_completed": 50,
-       "hit3_rate": 0.794,
+       "hit3_rate": 0.781,
        "hit5": 50,
        "hit5_ci95": [
-        0.678,
-        0.875
+        0.666,
+        0.865
        ],
        "hit5_of_completed": 50,
-       "hit5_rate": 0.794,
+       "hit5_rate": 0.781,
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 300020,
-       "mean_input_tokens": 272197.0,
-       "mean_seconds": 156.8,
-       "median_input_tokens": 287976,
-       "median_seconds": 45.2,
+       "mean_input_tokens": 272438.3,
+       "mean_seconds": 159.3,
+       "median_input_tokens": 287823.5,
+       "median_seconds": 46.2,
        "quote_checked": 61,
        "quote_verified": 56,
-       "scheduled": 63,
+       "scheduled": 64,
        "truth_in_input": 58,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
        "abstain": 5,
        "arm": "bm2564k",
        "calls_per_case": 1,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 41,
        "hit1_ci95": [
-        0.528,
-        0.757
+        0.518,
+        0.747
        ],
        "hit1_of_completed": 41,
-       "hit1_rate": 0.651,
+       "hit1_rate": 0.641,
        "hit3": 43,
        "hit3_ci95": [
-        0.56,
-        0.784
+        0.55,
+        0.774
        ],
        "hit3_of_completed": 43,
-       "hit3_rate": 0.683,
+       "hit3_rate": 0.672,
        "hit5": 43,
        "hit5_ci95": [
-        0.56,
-        0.784
+        0.55,
+        0.774
        ],
        "hit5_of_completed": 43,
-       "hit5_rate": 0.683,
+       "hit5_rate": 0.672,
        "invented_ids": 0,
        "label": "Savant, BM25 top 64k tokens",
        "max_input_tokens": 84911,
-       "mean_input_tokens": 74118.3,
-       "mean_seconds": 146.1,
-       "median_input_tokens": 73488,
-       "median_seconds": 44.0,
-       "quote_checked": 58,
-       "quote_verified": 55,
-       "scheduled": 63,
+       "mean_input_tokens": 74099.2,
+       "mean_seconds": 145.9,
+       "median_input_tokens": 73483.5,
+       "median_seconds": 44.7,
+       "quote_checked": 59,
+       "quote_verified": 56,
+       "scheduled": 64,
        "truth_in_input": 47,
-       "truth_missing_answered": 16
+       "truth_missing_answered": 17
       },
       {
-       "abstain": 22,
+       "abstain": 23,
        "arm": "recent64k",
        "calls_per_case": 1,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 24,
        "hit1_ci95": [
-        0.271,
-        0.504
+        0.267,
+        0.497
        ],
        "hit1_of_completed": 24,
-       "hit1_rate": 0.381,
+       "hit1_rate": 0.375,
        "hit3": 25,
        "hit3_ci95": [
-        0.285,
-        0.52
+        0.281,
+        0.513
        ],
        "hit3_of_completed": 25,
-       "hit3_rate": 0.397,
+       "hit3_rate": 0.391,
        "hit5": 25,
        "hit5_ci95": [
-        0.285,
-        0.52
+        0.281,
+        0.513
        ],
        "hit5_of_completed": 25,
-       "hit5_rate": 0.397,
+       "hit5_rate": 0.391,
        "invented_ids": 0,
        "label": "Savant, most recent 64k tokens",
        "max_input_tokens": 85906,
-       "mean_input_tokens": 74293.7,
-       "mean_seconds": 136.5,
-       "median_input_tokens": 73466,
-       "median_seconds": 40.0,
+       "mean_input_tokens": 74261.3,
+       "mean_seconds": 139.5,
+       "median_input_tokens": 73457.0,
+       "median_seconds": 44.5,
        "quote_checked": 43,
        "quote_verified": 37,
-       "scheduled": 63,
+       "scheduled": 64,
        "truth_in_input": 26,
-       "truth_missing_answered": 37
+       "truth_missing_answered": 38
       },
       {
-       "abstain": 63,
+       "abstain": 64,
        "arm": "fixonly",
        "calls_per_case": 1,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 0,
@@ -3063,13 +3063,13 @@
        "invented_ids": 0,
        "label": "Savant, no history (memory check)",
        "max_input_tokens": 7455,
-       "mean_input_tokens": 1412.2,
+       "mean_input_tokens": 1406.0,
        "mean_seconds": 6.0,
-       "median_input_tokens": 891,
+       "median_input_tokens": 908.5,
        "median_seconds": 5.2,
        "quote_checked": 0,
        "quote_verified": 0,
-       "scheduled": 63,
+       "scheduled": 64,
        "truth_in_input": 0,
        "truth_missing_answered": 0
       },
@@ -3077,30 +3077,30 @@
        "abstain": 0,
        "arm": "bm25-alone",
        "calls_per_case": 0,
-       "completed": 63,
+       "completed": 64,
        "failed": 0,
        "failures": [],
        "hit1": 19,
        "hit1_ci95": [
-        0.202,
-        0.424
+        0.199,
+        0.418
        ],
        "hit1_of_completed": 19,
-       "hit1_rate": 0.302,
+       "hit1_rate": 0.297,
        "hit3": 31,
        "hit3_ci95": [
-        0.373,
-        0.612
+        0.366,
+        0.604
        ],
        "hit3_of_completed": 31,
-       "hit3_rate": 0.492,
+       "hit3_rate": 0.484,
        "hit5": 34,
        "hit5_ci95": [
-        0.418,
-        0.657
+        0.411,
+        0.648
        ],
        "hit5_of_completed": 34,
-       "hit5_rate": 0.54,
+       "hit5_rate": 0.531,
        "invented_ids": 0,
        "label": "BM25 ranking alone, no model",
        "max_input_tokens": null,
@@ -3110,12 +3110,12 @@
        "median_seconds": null,
        "quote_checked": 0,
        "quote_verified": 0,
-       "scheduled": 63,
-       "truth_in_input": 63,
+       "scheduled": 64,
+       "truth_in_input": 64,
        "truth_missing_answered": 0
       }
      ],
-     "cases": 63,
+     "cases": 64,
      "paired": [
       {
        "a": "whole",
@@ -3123,43 +3123,43 @@
        "hit1": {
         "a": 49,
         "b": 46,
-        "diff": 0.048,
+        "diff": 0.047,
         "diff_ci95": [
-         -0.032,
-         0.127
+         -0.031,
+         0.125
         ],
         "losses": 2,
         "mcnemar_p": 0.4531,
-        "ties": 56,
+        "ties": 57,
         "wins": 5
        },
        "hit3": {
         "a": 54,
         "b": 50,
-        "diff": 0.063,
+        "diff": 0.062,
         "diff_ci95": [
-         -0.048,
-         0.175
+         -0.047,
+         0.172
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 51,
+        "ties": 52,
         "wins": 8
        },
        "hit5": {
         "a": 54,
         "b": 50,
-        "diff": 0.063,
+        "diff": 0.062,
         "diff_ci95": [
-         -0.048,
-         0.175
+         -0.047,
+         0.172
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 51,
+        "ties": 52,
         "wins": 8
        },
-       "n": 63
+       "n": 64
       },
       {
        "a": "whole",
@@ -3167,43 +3167,43 @@
        "hit1": {
         "a": 49,
         "b": 41,
-        "diff": 0.127,
+        "diff": 0.125,
         "diff_ci95": [
          0.016,
-         0.238
+         0.234
         ],
         "losses": 3,
         "mcnemar_p": 0.0574,
-        "ties": 49,
+        "ties": 50,
         "wins": 11
        },
        "hit3": {
         "a": 54,
         "b": 43,
-        "diff": 0.175,
+        "diff": 0.172,
         "diff_ci95": [
-         0.063,
-         0.286
+         0.062,
+         0.281
         ],
         "losses": 2,
         "mcnemar_p": 0.0074,
-        "ties": 48,
+        "ties": 49,
         "wins": 13
        },
        "hit5": {
         "a": 54,
         "b": 43,
-        "diff": 0.175,
+        "diff": 0.172,
         "diff_ci95": [
-         0.063,
-         0.286
+         0.062,
+         0.281
         ],
         "losses": 2,
         "mcnemar_p": 0.0074,
-        "ties": 48,
+        "ties": 49,
         "wins": 13
        },
-       "n": 63
+       "n": 64
       },
       {
        "a": "whole",
@@ -3211,43 +3211,43 @@
        "hit1": {
         "a": 49,
         "b": 24,
-        "diff": 0.397,
+        "diff": 0.391,
         "diff_ci95": [
-         0.27,
-         0.524
+         0.266,
+         0.516
         ],
         "losses": 1,
         "mcnemar_p": 0.0,
-        "ties": 36,
+        "ties": 37,
         "wins": 26
        },
        "hit3": {
         "a": 54,
         "b": 25,
-        "diff": 0.46,
+        "diff": 0.453,
         "diff_ci95": [
-         0.333,
-         0.587
+         0.328,
+         0.578
         ],
         "losses": 0,
         "mcnemar_p": 0.0,
-        "ties": 34,
+        "ties": 35,
         "wins": 29
        },
        "hit5": {
         "a": 54,
         "b": 25,
-        "diff": 0.46,
+        "diff": 0.453,
         "diff_ci95": [
-         0.333,
-         0.587
+         0.328,
+         0.578
         ],
         "losses": 0,
         "mcnemar_p": 0.0,
-        "ties": 34,
+        "ties": 35,
         "wins": 29
        },
-       "n": 63
+       "n": 64
       },
       {
        "a": "whole",
@@ -3255,43 +3255,43 @@
        "hit1": {
         "a": 49,
         "b": 0,
-        "diff": 0.778,
+        "diff": 0.766,
         "diff_ci95": [
-         0.667,
-         0.873
+         0.656,
+         0.859
         ],
         "losses": 0,
         "mcnemar_p": 0.0,
-        "ties": 14,
+        "ties": 15,
         "wins": 49
        },
        "hit3": {
         "a": 54,
         "b": 0,
-        "diff": 0.857,
+        "diff": 0.844,
         "diff_ci95": [
-         0.762,
-         0.937
+         0.75,
+         0.922
         ],
         "losses": 0,
         "mcnemar_p": 0.0,
-        "ties": 9,
+        "ties": 10,
         "wins": 54
        },
        "hit5": {
         "a": 54,
         "b": 0,
-        "diff": 0.857,
+        "diff": 0.844,
         "diff_ci95": [
-         0.762,
-         0.937
+         0.75,
+         0.922
         ],
         "losses": 0,
         "mcnemar_p": 0.0,
-        "ties": 9,
+        "ties": 10,
         "wins": 54
        },
-       "n": 63
+       "n": 64
       },
       {
        "a": "whole",
@@ -3299,43 +3299,43 @@
        "hit1": {
         "a": 49,
         "b": 19,
-        "diff": 0.476,
+        "diff": 0.469,
         "diff_ci95": [
-         0.333,
-         0.619
+         0.328,
+         0.594
         ],
         "losses": 2,
         "mcnemar_p": 0.0,
-        "ties": 29,
+        "ties": 30,
         "wins": 32
        },
        "hit3": {
         "a": 54,
         "b": 31,
-        "diff": 0.365,
+        "diff": 0.359,
         "diff_ci95": [
-         0.222,
-         0.508
+         0.219,
+         0.5
         ],
         "losses": 3,
         "mcnemar_p": 0.0,
-        "ties": 34,
+        "ties": 35,
         "wins": 26
        },
        "hit5": {
         "a": 54,
         "b": 34,
-        "diff": 0.317,
+        "diff": 0.312,
         "diff_ci95": [
-         0.175,
-         0.46
+         0.156,
+         0.453
         ],
         "losses": 4,
         "mcnemar_p": 0.0002,
-        "ties": 35,
+        "ties": 36,
         "wins": 24
        },
-       "n": 63
+       "n": 64
       }
      ]
     },
@@ -3862,11 +3862,11 @@
        "truth_missing_answered": 0
       },
       {
-       "abstain": 2,
+       "abstain": 3,
        "arm": "bm25256k",
        "calls_per_case": 1,
-       "completed": 57,
-       "failed": 3,
+       "completed": 58,
+       "failed": 2,
        "failures": [
         "error: network: Server disconnected without sending a response."
        ],
@@ -3894,15 +3894,15 @@
        "invented_ids": 0,
        "label": "Savant, BM25 top 256k tokens",
        "max_input_tokens": 299676,
-       "mean_input_tokens": 269115.2,
-       "mean_seconds": 171.0,
-       "median_input_tokens": 287671,
-       "median_seconds": 55.8,
+       "mean_input_tokens": 269434.7,
+       "mean_seconds": 173.5,
+       "median_input_tokens": 287657.0,
+       "median_seconds": 56.3,
        "quote_checked": 55,
        "quote_verified": 48,
        "scheduled": 60,
        "truth_in_input": 52,
-       "truth_missing_answered": 5
+       "truth_missing_answered": 6
       },
       {
        "abstain": 5,
@@ -4079,43 +4079,43 @@
        "hit1": {
         "a": 41,
         "b": 38,
-        "diff": 0.055,
+        "diff": 0.054,
         "diff_ci95": [
          -0.036,
-         0.145
+         0.143
         ],
         "losses": 2,
         "mcnemar_p": 0.4531,
-        "ties": 48,
+        "ties": 49,
         "wins": 5
        },
        "hit3": {
         "a": 46,
         "b": 42,
-        "diff": 0.073,
+        "diff": 0.071,
         "diff_ci95": [
-         -0.055,
-         0.2
+         -0.054,
+         0.196
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 43,
+        "ties": 44,
         "wins": 8
        },
        "hit5": {
         "a": 46,
         "b": 42,
-        "diff": 0.073,
+        "diff": 0.071,
         "diff_ci95": [
-         -0.055,
-         0.2
+         -0.054,
+         0.196
         ],
         "losses": 4,
         "mcnemar_p": 0.3877,
-        "ties": 43,
+        "ties": 44,
         "wins": 8
        },
-       "n": 55
+       "n": 56
       },
       {
        "a": "whole",
