@@ -1,0 +1,39 @@
+{
+ "case": "PZ-F04F7D",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"__io_napi_busy_loop() computes the remaining wait time as an unsigned min_t() cap without clamping a negative (already-expired) timeout to zero.\",\"abstain\":false,\"candidates\":[{\"id\":\"C9719\",\"quote\":\"+       iowq->napi_busy_poll_dt = READ_ONCE(ctx->napi_busy_poll_dt);\\n+       if (iowq->timeout != KTIME_MAX) {\\n+               ktime_t dt = ktime_sub(iowq->timeout, ktime_get());\\n+\\n+               iowq->napi_busy_poll_dt = min_t(u64, iowq->napi_busy_poll_dt, dt);\\n+       }\",\"reason\":\"This commit replaced io_napi_adjust_timeout(), which clamped against a positive wait duration, with a ktime_sub() subtraction in the busy-loop path. When the absolute timeout has already passed, dt is negative and the unsigned min_t() interprets it as a huge value, so the cap no longer limits the busy poll. That is precisely the missing max_t(ktime_t, dt, 0) the fix adds.\",\"confidence\":0.95}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:08:52.426403+00:00",
+  "seconds": 10.2,
+  "prompt_tokens": 15498,
+  "completion_tokens": 701,
+  "reasoning_tokens": 425,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "20cfd6c27db187d4fd59fc4a799e8eefd00f10b64a831d7e76dee14adece298d"
+ },
+ "shown": [
+  "C5146",
+  "C8256",
+  "C5670",
+  "C9719",
+  "C2303",
+  "C9760",
+  "C4266",
+  "C5042",
+  "C1920",
+  "C7220",
+  "C2127",
+  "C2508",
+  "C1868",
+  "C5591",
+  "C8606",
+  "C1994"
+ ],
+ "est_tokens": 13643,
+ "n_commits": 16
+}

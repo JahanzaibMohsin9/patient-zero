@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+data/commits/
+data/cve_records.json
+.pytest_cache/
+data/ranges/
+data/regz_reports/
+data/regz_rows_partial.json
+interim.py
+.claude/

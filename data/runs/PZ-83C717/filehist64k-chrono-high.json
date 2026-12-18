@@ -1,0 +1,26 @@
+{
+ "case": "PZ-83C717",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"tcpmss_mt_check() was registered as checkentry only for the NFPROTO_IPV4 xt_match entry, leaving the IPv6 match without parameter validation.\",\"abstain\":false,\"candidates\":[{\"id\":\"C6000\",\"quote\":\"+static int tcpmss_mt_check(const struct xt_mtchk_param *par)\\n+{\\n+\\tconst struct xt_tcpmss_match_info *info = par->matchinfo;\\n+\\n+\\tif (info->mss_min > info->mss_max)\\n+\\t\\treturn -EINVAL;\",\"reason\":\"This commit added the validation callback but wired it into the IPv4 match registration only. The fix therefore extends that same registration to the IPv6 entry, so C6000 is the commit that introduced the incomplete behaviour.\",\"confidence\":0.95} ]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:36:00.003537+00:00",
+  "seconds": 4.5,
+  "prompt_tokens": 3394,
+  "completion_tokens": 228,
+  "reasoning_tokens": 39,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "f2e694260547c151c74e318dcc5e7538a03de69bff29194948abf1af32deef88"
+ },
+ "shown": [
+  "C9130",
+  "C8637",
+  "C6000"
+ ],
+ "est_tokens": 3103,
+ "n_commits": 3
+}

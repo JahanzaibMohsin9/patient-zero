@@ -1,0 +1,38 @@
+{
+ "case": "RG-9D30BF",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"rt721-sdca runtime resume returns -ENODATA from regcache_sync() when the cache is dirty, so the jack PCMs cannot be opened; the sync replays hardware-rejected defaults (PDE23 REQ_POWER_STATE, MBQ 0x2000046/0x6100006).\", \"abstain\": true, \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:40:02.043316+00:00",
+  "seconds": 160.4,
+  "prompt_tokens": 82469,
+  "completion_tokens": 11567,
+  "reasoning_tokens": 11477,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "a3fcc6148fb32c091fe5bb9a97305f55556a605ccdde336bc1d7e9e6b1c78450"
+ },
+ "shown": [
+  "C9542",
+  "C8222",
+  "C3550",
+  "C5941",
+  "C7813",
+  "C4249",
+  "C8590",
+  "C8509",
+  "C1028",
+  "C9673",
+  "C7007",
+  "C1231",
+  "C4199",
+  "C9102",
+  "C7544"
+ ],
+ "est_tokens": 72253,
+ "n_commits": 15
+}

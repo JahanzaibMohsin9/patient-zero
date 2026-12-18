@@ -1,0 +1,29 @@
+{
+ "case": "PZ-3C5498",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"bpf_io_uring_submit_sqes() submits user-controlled SQEs via io_submit_sqes() while the BPF program's run context is still current, so has_current_bpf_ctx() is true for the issued requests and the socket option paths skip sockopt_capable() and lock_sock().\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C6079\",\n      \"quote\": \"+__bpf_kfunc int bpf_io_uring_submit_sqes(struct io_ring_ctx *ctx, u32 nr)\\n+{\\n+\\treturn io_submit_sqes(ctx, nr);\\n+}\",\n      \"reason\": \"This commit introduced the kfunc that calls io_submit_sqes() from inside the loop program without clearing current->bpf_ctx. That is exactly the missing context reset the fix adds, so the faulty contract (SQEs issued as if from a BPF helper) first appeared here.\"\n    ,\n      \"confidence\": 0.9\n    },\n    {\n      \"id\": \"C3741\",\n      \"quote\": \"-__bpf_kfunc int bpf_io_uring_submit_sqes(struct io_ring_ctx *ctx, u32 nr)\\n+__bpf_kfunc int bpf_io_uring_submit_sqes(struct iou_ctx *loop_ctx, u32 nr)\\n {\\n+\\tstruct io_ring_ctx *ctx = io_loop_demangle_ctx(loop_ctx);\\n+\\n \\treturn io_submit_sqes(ctx, nr);\\n }\",\n      \"reason\": \"This later commit touched the same function but only changed the ctx type/demangling; it preserved the unconditional io_submit_sqes() call with the BPF run context still set. It is a later modifier, not the origin of the faulty assumption.\",\n      \"confidence\": 0.1\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:02:04.893172+00:00",
+  "seconds": 11.7,
+  "prompt_tokens": 10434,
+  "completion_tokens": 621,
+  "reasoning_tokens": 184,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "69c12c79e6479e5189f396b1a7383f7a642c7e38d531600b0fff06134849d560"
+ },
+ "shown": [
+  "C9790",
+  "C6079",
+  "C2270",
+  "C5669",
+  "C3741",
+  "C6497"
+ ],
+ "est_tokens": 9379,
+ "n_commits": 6
+}

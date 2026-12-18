@@ -1,0 +1,136 @@
+136 jobs
+RB-EC26BF whole chrono cached
+RB-3441BC whole chrono cached
+RB-D231CB bm25 chrono cached
+RB-D231CB whole chrono cached
+RB-0ADEF9 whole chrono cached
+RB-0ADEF9 bm25 chrono cached
+RB-3441BC bm25 chrono cached
+RB-EC26BF bm25 chrono cached
+RB-2E199D whole chrono cached
+RB-BBF266 bm25 chrono cached
+RB-7C8BE5 bm25 chrono cached
+RB-2E199D bm25 chrono cached
+RB-23880E whole chrono cached
+RB-04CCB2 whole chrono cached
+RB-7C8BE5 whole chrono cached
+RB-BBF266 whole chrono cached
+RB-04CCB2 bm25 chrono cached
+RB-23880E bm25 chrono cached
+RB-EE851C whole chrono cached
+RB-8F78B0 whole chrono cached
+RB-EE851C bm25 chrono cached
+RB-8F78B0 bm25 chrono cached
+RB-576531 whole chrono cached
+RB-576531 bm25 chrono cached
+RB-A6E27E bm25 chrono cached
+RB-A6E27E whole chrono cached
+RB-DB1F74 bm25 chrono cached
+RB-10FA15 whole chrono cached
+RB-FD8249 bm25 chrono 69247 tok, 28.2s
+RB-10FA15 bm25 chrono 47257 tok, 57.8s
+RB-9D30BF bm25 chrono 76927 tok, 33.5s
+RB-534D8D bm25 chrono 71988 tok, 172.0s
+RB-FD8249 whole chrono 1253064 tok, 191.7s
+RB-29D8B6 bm25 chrono 74816 tok, 18.7s
+RB-BD8487 bm25 chrono 70395 tok, 18.5s
+RB-9D30BF whole chrono 1260694 tok, 61.7s
+RB-2FB318 bm25 chrono 70973 tok, 11.8s
+RB-DB1F74 whole chrono 1253410 tok, 350.2s
+RB-8D51BC bm25 chrono 70362 tok, 46.2s
+RB-534D8D whole chrono 1256122 tok, 408.7s
+RB-2FB318 whole chrono 1098702 tok, 38.1s
+RB-29D8B6 whole chrono 1257820 tok, 98.0s
+RB-C4B652 bm25 chrono 74157 tok, 47.7s
+RB-F6A241 bm25 chrono 73437 tok, 42.4s
+RB-3AE03F bm25 chrono 70411 tok, 11.1s
+RB-BD8487 whole chrono 1253716 tok, 72.6s
+RB-44EFAB bm25 chrono 69743 tok, 13.2s
+RB-C4B652 whole chrono 1100960 tok, 104.6s
+RB-FDBBF9 whole chrono 22954 tok, 22.5s
+RB-FDBBF9 bm25 chrono 22984 tok, 20.3s
+RB-0D1ED8 whole chrono 1254278 tok, 336.8s
+RB-503F71 bm25 chrono 72601 tok, 15.5s
+RB-A7A1B7 bm25 chrono 84021 tok, 27.6s
+RB-44EFAB whole chrono 1097462 tok, 50.4s
+RB-8D51BC whole chrono 1098126 tok, 91.8s
+RB-F6A241 whole chrono 1100724 tok, 189.0s
+RB-3AE03F whole chrono 1097664 tok, 65.1s
+RB-503F71 whole chrono 1100734 tok, 72.4s
+RB-5DD0FD bm25 chrono 69392 tok, 14.5s
+RB-A7A1B7 whole chrono 1111140 tok, 46.3s
+RB-5DD0FD whole chrono 1097296 tok, 53.7s
+RB-B2B0C9 bm25 chrono 60393 tok, 64.6s
+RB-886DBE bm25 chrono 69495 tok, 67.1s
+RB-886DBE whole chrono 1097350 tok, 111.8s
+RB-4C5F9E bm25 chrono 71202 tok, 19.4s
+RB-4C5F9E whole chrono 1048373 tok, 64.2s
+RB-B2B0C9 whole chrono 60363 tok, 258.2s
+RB-CB50C2 bm25 chrono 70136 tok, 56.2s
+RB-3FA8FC bm25 chrono 69830 tok, 20.0s
+RB-A20A58 bm25 chrono 69386 tok, 238.1s
+RB-0D1ED8 bm25 chrono 70646 tok, 1024.6s
+RB-CB50C2 whole chrono 1144820 tok, 99.5s
+RB-7EC69E bm25 chrono 69141 tok, 27.4s
+RB-A20A58 whole chrono 1046509 tok, 325.4s
+RB-70DED4 bm25 chrono 69342 tok, 19.0s
+RB-DE5412 bm25 chrono 71571 tok, 160.6s
+RB-A39C14 bm25 chrono 70188 tok, 46.8s
+RB-3FA8FC whole chrono 1046427 tok, 241.5s
+RB-7EC69E whole chrono 1046161 tok, 191.2s
+RB-A39C14 whole chrono 1047283 tok, 61.1s
+RB-70DED4 whole chrono 1046435 tok, 53.8s
+RB-20DD8F bm25 chrono 73084 tok, 16.1s
+RB-7C519D bm25 chrono 70101 tok, 22.6s
+RB-B0498D bm25 chrono 71767 tok, 107.4s
+RB-24CDC7 bm25 chrono 26504 tok, 12.5s
+RB-24CDC7 whole chrono 26474 tok, 22.1s
+RB-169F1C whole chrono 26994 tok, 43.1s
+RB-169F1C bm25 chrono 27024 tok, 41.3s
+RB-84F40A bm25 chrono 70380 tok, 58.4s
+RB-2914AB whole chrono 36642 tok, 8.0s
+RB-2914AB bm25 chrono 36672 tok, 12.3s
+RB-DE5412 whole chrono 1047505 tok, 195.0s
+RB-E67CC1 bm25 chrono 30052 tok, 15.2s
+RB-E67CC1 whole chrono 30022 tok, 29.9s
+RB-DA409B whole chrono 29936 tok, 15.3s
+RB-DA409B bm25 chrono 29966 tok, 21.1s
+RB-B0498D whole chrono 1049091 tok, 263.3s
+RB-7C519D whole chrono 1047305 tok, 116.9s
+RB-E0ECF7 bm25 chrono 18245 tok, 28.3s
+RB-84F40A whole chrono 1047547 tok, 76.2s
+RB-2F6CB9 whole chrono 29375 tok, 7.9s
+RB-2F6CB9 bm25 chrono 29405 tok, 9.6s
+RB-9033A3 bm25 chrono 28106 tok, 11.5s
+RB-9033A3 whole chrono 28076 tok, 23.8s
+RB-7F036E bm25 chrono 69406 tok, 149.1s
+RB-20DD8F whole chrono 1050489 tok, 55.8s
+RB-E0ECF7 whole chrono 18215 tok, 135.7s
+RB-9E5C0C bm25 chrono 73383 tok, 16.5s
+RB-7BA039 whole chrono 14616 tok, 15.5s
+RB-7BA039 bm25 chrono 14646 tok, 15.9s
+RB-9CFEC1 bm25 chrono 68830 tok, 69.4s
+RB-713D72 whole chrono network: Server disconnected without sending a response. tok, Nones
+RB-2C4676 bm25 chrono 70395 tok, 21.1s
+RB-1AD2BC bm25 chrono 70657 tok, 24.8s
+RB-7F036E whole chrono 936454 tok, 172.7s
+RB-9E5C0C whole chrono 940250 tok, 92.7s
+RB-1AD2BC whole chrono 972714 tok, 68.0s
+RB-F9E4B8 bm25 chrono 69999 tok, 49.8s
+RB-842F67 bm25 chrono 73815 tok, 20.8s
+RB-6779B2 bm25 chrono 70763 tok, 21.8s
+RB-2C4676 whole chrono 972886 tok, 59.2s
+RB-842F67 whole chrono 975212 tok, 44.4s
+RB-415C5D bm25 chrono 77408 tok, 44.8s
+RB-85F1DA bm25 chrono 71291 tok, 36.9s
+RB-9CFEC1 whole chrono 936184 tok, 206.6s
+RB-6779B2 whole chrono 971888 tok, 55.1s
+RB-9298BC bm25 chrono 69695 tok, 18.4s
+RB-5D20AA bm25 chrono 70446 tok, 27.6s
+RB-9298BC whole chrono 912553 tok, 49.6s
+RB-5D20AA whole chrono 912971 tok, 45.6s
+RB-186DB0 bm25 chrono 82052 tok, 27.2s
+RB-F9E4B8 whole chrono 972134 tok, 191.6s
+RB-186DB0 whole chrono 924969 tok, 100.9s
+RB-85F1DA whole chrono 912969 tok, 119.3s
+RB-415C5D whole chrono 964895 tok, 383.5s

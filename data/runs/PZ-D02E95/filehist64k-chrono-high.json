@@ -1,0 +1,25 @@
+{
+ "case": "PZ-D02E95",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"mptcp_diag_get_info() exports MPTCP Data Sequence Numbers (mptcpi_write_seq, mptcpi_snd_una, mptcpi_rcv_nxt) via INET_DIAG_INFO without checking CAP_NET_ADMIN.\", \"abstain\": true, \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:59:19.968238+00:00",
+  "seconds": 12.3,
+  "prompt_tokens": 6475,
+  "completion_tokens": 535,
+  "reasoning_tokens": 455,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "6529fc1094880de06aaf1ddf88bc426e3d269dc1a330146bdfd913cf550435c7"
+ },
+ "shown": [
+  "C5793",
+  "C2544"
+ ],
+ "est_tokens": 5667,
+ "n_commits": 2
+}

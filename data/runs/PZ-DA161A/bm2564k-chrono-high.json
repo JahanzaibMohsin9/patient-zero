@@ -1,0 +1,43 @@
+{
+ "case": "PZ-DA161A",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"abstain\": true, \"bug_summary\": \"coalesce_t2() trusts server-supplied DataOffset values without bounds validation before computing source and target data pointers.\", \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:47:27.988734+00:00",
+  "seconds": 35.2,
+  "prompt_tokens": 73319,
+  "completion_tokens": 1742,
+  "reasoning_tokens": 1696,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "f4d79b12bcebe6fa2f1e9fbba2e83305baf0674ca2cf976933237b8fd94fe203"
+ },
+ "shown": [
+  "C8935",
+  "C4328",
+  "C4546",
+  "C1586",
+  "C3928",
+  "C8264",
+  "C2411",
+  "C3500",
+  "C1224",
+  "C7850",
+  "C8962",
+  "C8286",
+  "C2557",
+  "C3711",
+  "C5382",
+  "C2118",
+  "C9849",
+  "C9311",
+  "C4458",
+  "C3150"
+ ],
+ "est_tokens": 65870,
+ "n_commits": 20
+}

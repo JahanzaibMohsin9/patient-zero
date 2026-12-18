@@ -1,0 +1,25 @@
+{
+ "case": "PZ-1A6E83",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"`len` in is_valid_oplock_break() is computed as `srv->total_read - srv->pdu_size`, which is identically zero once total_read no longer includes the RFC1002 preamble, so the `data_offset > len - sizeof(...)` check wraps and never rejects anything.\",\"abstain\":true,\"candidates\":[]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T09:59:44.738851+00:00",
+  "seconds": 8.3,
+  "prompt_tokens": 15530,
+  "completion_tokens": 527,
+  "reasoning_tokens": 445,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "64bda9856e5efceed6677ad297291d449d71b96e2f7a7868b24fdedff5d75b8b"
+ },
+ "shown": [
+  "C6181",
+  "C2884"
+ ],
+ "est_tokens": 13473,
+ "n_commits": 2
+}

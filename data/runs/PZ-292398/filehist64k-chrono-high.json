@@ -1,0 +1,38 @@
+{
+ "case": "PZ-292398",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"nft_payload permits an arbitrary NFTA_PAYLOAD_CSUM_OFFSET for transport-header checksum updates, so userspace can rewrite fields such as tcp->doff through the checksum-fixup path even though the payload write itself is validated. This invalidates the header validation that conntrack and helpers assume was done in nf_conntrack_in().\", \"abstain\": false, \"candidates\": [{\"id\": \"C1919\", \"quote\": \"+        /* no further check here; offset can't be negative so bogus\\n+         * offsets can corrupt L4 or payload but not l3 headers.\\n+         * We already allow arbitrary l4/inner payload writes.\\n+         */\\n+        return true;\", \"reason\": \"This commit added nft_payload_validate_inet_csum_offset() and deliberately returned true for transport-header checksum updates without checking csum_offset. That permissive branch is exactly the side channel the fix closes, and the fix rewrites these same lines. It also added the nft_payload_csum_write_ok() call site that the fix extends.\", \"confidence\": 0.85}, {\"id\": \"C1909\", \"quote\": \"+static bool nft_nh_write_ok(const struct nft_pktinfo *pkt,\\n+                const struct nft_payload_set *priv,\\n+                const u32 *src)\", \"reason\": \"This commit restricted payload writes to safe link/network header fields, which the fix's message refers to as \\\"The 'Fixes' commit restricts writes to safe fields\\\". However it did not touch the checksum-offset validation path, so it is the context rather than the direct origin of the faulty assumption.\", \"confidence\": 0.12}, {\"id\": \"C7779\", \"quote\": \"+static bool nft_th_write_ok(const struct nft_pktinfo *pkt,\\n+                const struct nft_payload_set *priv)\\n+{\\n+    unsigned int doff = offsetof(struct tcphdr, ack_seq) + sizeof(__be32);\", \"reason\": \"This commit already tried to protect tcp->doff against payload stores, but only in the direct-write path, leaving the checksum-fixup path unvalidated. It is a plausible weak candidate because it shows the same assumption was known to be incomplete, yet it did not introduce the checksum-offset flaw.\", \"confidence\": 0.03}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:42:02.037396+00:00",
+  "seconds": 3391.2,
+  "prompt_tokens": 46433,
+  "completion_tokens": 1419,
+  "reasoning_tokens": 880,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 3,
+  "request_sha256": "993f3977508f9b3f60020e720ec8e57b3574e95d1b594d1b1ccbeec8ab84a28e"
+ },
+ "shown": [
+  "C3861",
+  "C2314",
+  "C2589",
+  "C5806",
+  "C5799",
+  "C3599",
+  "C9750",
+  "C5437",
+  "C1707",
+  "C9119",
+  "C2634",
+  "C1909",
+  "C1919",
+  "C2953",
+  "C7779"
+ ],
+ "est_tokens": 40928,
+ "n_commits": 15
+}

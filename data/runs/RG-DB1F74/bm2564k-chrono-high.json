@@ -1,0 +1,41 @@
+{
+ "case": "RG-DB1F74",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"Build error: a ql_log() format string uses %lx for a size_t argument in qla29xx_process_rd_image() (qla_init.c), which is fatal under -Werror,-Wformat on 32-bit arm where size_t is unsigned int.\", \"abstain\": false, \"candidates\": [{\"id\": \"C9988\", \"quote\": \"+ \\t\\tif (section_size > req->length * qla_req_entry_size(ha)) {\\n+ \\t\\t\\tql_log(ql_log_fatal, vha, 0x0098,\\n+ \\t\\t\\t    \\\"TIM section too large (0x%x bytes, ring 0x%lx bytes).\\\\n\\\",\\n+ \\t\\t\\t    section_size,\\n+ \\t\\t\\t    req->length * qla_req_entry_size(ha));\", \"reason\": \"This commit added qla29xx_process_rd_image() with the ql_log() call that formats req->length * qla_req_entry_size(ha) with %lx. qla_req_entry_size() returns size_t, which is 'unsigned int' on the reported 32-bit arm build, so clang-21 emits the -Wformat error at exactly the reported line 9272/9274.\" , \"confidence\": 0.95}, {\"id\": \"C6137\", \"quote\": \"+static inline size_t\\n+qla_req_entry_size(struct qla_hw_data *ha)\\n+{\\n+\\treturn IS_QLA29XX(ha) ? sizeof(struct request_ext) : sizeof(request_t);\\n+}\", \"reason\": \"This is the commit that introduced qla_req_entry_size() with a size_t return type, which is the argument type that conflicts with %lx. It is a prerequisite of the warning but not where the bad format string lives, so bisect would land on the commit that added the ql_log() call.\" , \"confidence\": 0.3}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:23:06.862761+00:00",
+  "seconds": 16.6,
+  "prompt_tokens": 71460,
+  "completion_tokens": 1144,
+  "reasoning_tokens": 707,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "41b67cceaa03b002c074ec635e6741d74aa864f3e6a07a39b36c44f15f3b2671"
+ },
+ "shown": [
+  "C4132",
+  "C7213",
+  "C5570",
+  "C2734",
+  "C3957",
+  "C1487",
+  "C8741",
+  "C6296",
+  "C9614",
+  "C9988",
+  "C6137",
+  "C1903",
+  "C4527",
+  "C2631",
+  "C6265",
+  "C5032",
+  "C1523",
+  "C6558"
+ ],
+ "est_tokens": 65278,
+ "n_commits": 18
+}

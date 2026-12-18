@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient Zero</title>
+<meta name="description" content="Patient Zero reads every commit in a Linux kernel release, about a million tokens, in one SubQ Savant request, and names the commit that caused a user's regression report: the job git bisect does with a dozen build-and-boot cycles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--soft:light-dark(#4a4a4a,#a9c4b6);--em:#00a86b;--emd:light-dark(#00875a,#2fd197);--pink:light-dark(#ffd6e0,#5a2232);--pinkink:light-dark(#b0173f,#ff9ab4);--line:light-dark(#e4e4e4,#16352a);--panel:light-dark(#f6f6f4,#0a2219);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}
+h1{font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:70ch}
+.top{background:var(--em);color:#04140d}
+.top .lede{font-size:clamp(18px,2.2vw,23px);max-width:52ch;margin:0 0 22px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#04140d;color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:30px;border-top:2px solid #04140d}
+.fig{padding:14px 18px 4px 0}
+.fig b{display:block;font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;font-weight:600;display:block;max-width:26ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.chip{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1.25 "Schibsted Grotesk",sans-serif;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip small{display:block;font-weight:400;opacity:.8}
+.timeline{background:var(--panel);border-radius:14px;padding:16px 16px 12px}
+.tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.tl-head b{color:var(--ink)}
+svg.tl{width:100%;height:132px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px}
+.card.pick{border-color:var(--ink)}
+.mail{font:13px/1.5 var(--mono);background:var(--panel);border-radius:10px;padding:10px 12px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.tag{display:inline-block;font:600 13px/1 "Schibsted Grotesk",sans-serif;padding:6px 9px;border-radius:999px;background:var(--panel);margin:0 6px 6px 0}
+.tag.ok{background:var(--em);color:#04140d}.tag.no{background:var(--pink);color:var(--pinkink)}
+.files{font:12px/1.4 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.alts{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.alts li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.alts .n{display:inline-block;width:1.6em;font-weight:800}
+.reveal{margin-top:16px;padding:16px;border-radius:14px;background:var(--pink);color:light-dark(#3a0614,#ffe3ea)}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.verdict{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.verdict b{display:block;font-size:15px}
+.results{background:var(--panel)}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar-row{display:grid;grid-template-columns:minmax(140px,260px) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.bar-row{grid-template-columns:minmax(0,1fr)}}
+.bar-track{background:var(--bg);border-radius:8px;height:34px;position:relative;overflow:hidden}
+.bar-fill{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:8px}
+.bar-fill.lc{background:var(--em)}
+.bar-fill.t5{opacity:.28}
+.bar-val{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--bg);white-space:nowrap}
+.bar-val.out{color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{border-top:4px solid var(--em);padding-top:12px}
+.note{font-size:14px;color:var(--soft)}
+footer{background:#04140d;color:#cfe9dc}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar-fill{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Patient Zero</h1>
+  <p class="lede" id="lede"></p>
+  <div class="links">
+   <a class="btn" href="#case">Replay a real regression</a>
+   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero">Code and raw runs</a>
+   <a class="btn ghost" href="https://github.com/JahanzaibMohsin9/patient-zero/blob/main/RESULTS.md">Full results</a>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band" id="case">
+ <div class="wrap">
+  <h2>A user reports a regression. Which of the release's commits broke it?</h2>
+  <p id="case-intro"></p>
+  <div class="chips" id="chips" role="group" aria-label="Choose a regression"></div>
+  <div class="timeline">
+   <div class="tl-head"><span id="tl-left"></span><span id="tl-right"></span></div>
+   <svg class="tl" id="tl" role="img" aria-label="Commits in the release range by day, with the model's pick marked"></svg>
+   <div class="legend" id="legend"></div>
+  </div>
+  <div class="cols">
+   <div class="card">
+    <h3>The report</h3>
+    <div id="rep-meta" class="note"></div>
+    <div class="mail" id="rep"></div>
+   </div>
+   <div class="card pick">
+    <h3>Savant's answer</h3>
+    <div id="pick"></div>
+   </div>
+  </div>
+  <button class="btn" id="reveal-btn" style="margin-top:18px">Reveal the bisected culprit</button>
+  <div class="reveal" id="reveal" hidden></div>
+ </div>
+</section>
+
+<section class="band results" id="results">
+ <div class="wrap">
+  <h2>Results</h2>
+  <div class="seg" id="exps" role="group" aria-label="Which experiment"></div>
+  <p id="exp-intro"></p>
+  <div class="bars" id="bars"></div>
+  <p class="note" id="bars-note"></p>
+  <div class="scroll" style="margin-top:22px"><table class="stack" id="table"></table></div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="limits" style="padding-top:0">
+ <div class="wrap">
+  <h2>What this does not show</h2>
+  <ul id="limits-list"></ul>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Built for Subquadratic's Contextmaxxing competition with SubQ Savant 1.4. #BuiltWithSavant. Ground truth from the Linux kernel regression tracker (regzbot) and developers' Fixes: tags. Kernel commits are © their authors under GPL-2.0; reports are public mailing-list posts on lore.kernel.org, quoted for analysis. Code: <a href="https://github.com/JahanzaibMohsin9/patient-zero">github.com/JahanzaibMohsin9/patient-zero</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,n)=>n?100*a/n:0;
+let D=null,cur=0,exp=0,revealed=false;
+const COL={truth:'var(--pinkink)',savant:'var(--ink)',search:'var(--em)'};
+
+function figs(){
+ $('lede').textContent=D.lede;
+ $('case-intro').textContent=D.case_intro;
+ $('figs').innerHTML=D.figures.map(([b,s])=>`<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+function chips(){
+ $('chips').innerHTML=D.cases.map((c,i)=>`<button class="chip" aria-pressed="${i===cur}">${esc(c.short)}<small>${esc(c.area)} · ${c.n.toLocaleString()} commits</small></button>`).join('');
+ $('chips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=i;chips();show()});
+}
+
+function drawTl(){
+ const c=D.cases[cur],svg=$('tl'),W=svg.clientWidth||800,H=132,top=22,base=104;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const max=Math.max(...c.hist),bw=(W-16)/c.hist.length,x=p=>8+(W-16)*p;
+ let s='';
+ c.hist.forEach((v,i)=>{const h=(base-top-8)*Math.sqrt(v/max);if(v)s+=`<rect x="${(8+i*bw).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--soft)" fill-opacity=".35"/>`});
+ s+=`<line x1="8" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--soft)" stroke-opacity=".5"/>`;
+ const mark=(p,col,label,y,ty)=>{if(p==null)return'';const X=x(p),tx=Math.min(Math.max(X,48),W-48);return`<line x1="${X}" x2="${X}" y1="${y}" y2="${base+2}" stroke="${col}" stroke-width="3"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${esc(label)}</text>`};
+ const w=c.whole?.candidates?.[0];
+ if(w&&w.pos!=null)s+=mark(w.pos,COL.savant,'Savant',top,top-8);
+ if(revealed)s+=mark(c.truth.pos,COL.truth,'culprit',top+10,H-4);
+ svg.innerHTML=s;
+ $('tl-left').innerHTML=`<b>${esc(c.good)} → ${esc(c.bad)}</b>: ${c.n.toLocaleString()} commits, ${esc(c.first_date)} to ${esc(c.last_date)}`;
+ $('tl-right').textContent=`git bisect: about ${Math.ceil(Math.log2(c.n))} build-boot-test rounds`;
+ $('legend').innerHTML=[['soft','commits per day'],['savant',"Savant's first pick"],...(revealed?[['truth','bisected culprit']]:[])].map(([k,l])=>`<span><i style="background:${k==='soft'?'var(--soft)':COL[k]};${k==='soft'?'opacity:.45':''}"></i>${esc(l)}</span>`).join('');
+}
+
+function cand(p,big){
+ return `<p style="margin:0 0 6px"><b>${esc(p.subject)}</b><br><span class="note">${esc(p.date)} · ${esc(p.sha.slice(0,12))}</span></p><div class="files">${p.files.map(esc).join('<br>')}${p.more?`<br>+${p.more} more files`:''}</div>${big?`<p style="margin:10px 0 0">${esc(p.reason)}</p>`:''}`;
+}
+
+function show(){
+ const c=D.cases[cur];revealed=false;
+ $('reveal').hidden=true;$('reveal-btn').hidden=false;
+ $('rep-meta').innerHTML=`<b>${esc(c.report_subject)}</b><br>${esc(c.report_date)} · <a href="${esc(c.report_url)}">original post on lore.kernel.org</a> · commit references replaced by &lt;a commit&gt;`;
+ $('rep').textContent=c.report;
+ const w=c.whole;
+ if(!w||w.abstain){$('pick').innerHTML='<p>Savant gave no answer.</p>';drawTl();return}
+ const [first,...rest]=w.candidates;
+ $('pick').innerHTML=`<p class="note" style="margin:0 0 8px">${(w.tokens||0).toLocaleString()} input tokens · ${esc(w.seconds)} s · all ${c.n.toLocaleString()} commits in one request</p>`+
+  (first.sha?cand(first,true):'<p>First pick was not a listed commit.</p>')+
+  (rest.length?`<ol class="alts" start="2">${rest.map((p,i)=>`<li><span class="n">${i+2}</span>${p.sha?`${esc(p.subject)} <span class="note">${esc(p.date)}</span>`:'(not a listed commit)'}</li>`).join('')}</ol>`:'');
+ drawTl();
+}
+
+function reveal(){
+ const c=D.cases[cur],t=c.truth;revealed=true;
+ const v=x=>`<div class="verdict"><b>${x.ok?'✓':'✗'} ${esc(x.name)}</b>${esc(x.text)}</div>`;
+ const rank=c.whole?.candidates?.findIndex(p=>p.right);
+ $('reveal').innerHTML=`<b>Culprit: ${esc(t.sha.slice(0,12))} ("${esc(t.subject)}")</b><br>${esc(t.date)} · bisected by the reporter or a developer and recorded by the kernel's regression tracker${rank>0?` · Savant ranked it #${rank+1}`:''}<div class="verdicts">${c.verdicts.map(v).join('')}</div>`;
+ $('reveal').hidden=false;$('reveal-btn').hidden=true;drawTl();
+}
+
+function results(){
+ const e=D.experiments[exp];
+ $('exps').innerHTML=D.experiments.map((x,i)=>`<button class="chip" aria-pressed="${i===exp}">${esc(x.title)}<small>${esc(x.sub)}</small></button>`).join('');
+ $('exps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{exp=i;results()});
+ $('exp-intro').textContent=e.intro;
+ const sel=e.arms.map(([a,label])=>{const r=e.summary.find(r=>r.arm===a&&r.stratum===e.stratum&&(r.order===undefined||r.order==='chrono'||r.order==='-'));return r&&{...r,label,lc:a==='whole'}}).filter(Boolean);
+ const k=e.topk||3,hk='hit'+k;
+ $('bars').innerHTML=sel.map(r=>{const v=pct(r.hit1,r.n),v5=pct(r[hk]??r.hit1,r.n),out=v<22;return`<div class="bar-row"><div><b>${esc(r.label)}</b><br><span class="note">${r.mean_tokens?esc(r.mean_tokens.toLocaleString())+' input tokens':'no model'}</span></div><div class="bar-track" role="img" aria-label="${esc(r.label)}: ${r.hit1} of ${r.n} right first, ${r[hk]??r.hit1} in top ${k}"><div class="bar-fill t5 ${r.lc?'lc':''}" style="width:${v5}%"></div><div class="bar-fill ${r.lc?'lc':''}" style="width:${v}%"></div><span class="bar-val ${out?'out':''}" style="${out?`left:calc(${v}% + 10px)`:''}">${r.hit1}/${r.n}</span></div></div>`}).join('');
+ $('bars-note').textContent=`Solid bar: right on the first pick. Faint bar: right within the top ${k}. ${e.note||''}`;
+ $('table').innerHTML=`<thead><tr><th>Method</th><th>Right first</th><th>Top ${k}</th><th>No answer</th><th>Mean input tokens</th></tr></thead><tbody>${sel.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.hit1}/${r.n}</td><td>${r[hk]??'–'}/${r.n}</td><td>${r.abstain}</td><td>${r.mean_tokens?r.mean_tokens.toLocaleString():'0'}</td></tr>`).join('')}</tbody>`;
+}
+
+function prose(){
+ $('steps').innerHTML=D.steps.map(s=>`<div class="step"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+ $('limits-list').innerHTML=D.limits.map(l=>`<li>${esc(l)}</li>`).join('');
+}
+
+$('reveal-btn').onclick=reveal;
+new ResizeObserver(()=>D&&drawTl()).observe($('tl'));
+fetch('replay.json').then(r=>r.json()).then(d=>{D=d;figs();chips();show();results();prose()}).catch(e=>{$('case-intro').textContent='Could not load replay.json: '+e.message});
+}
+</script>
+</body>
+</html>

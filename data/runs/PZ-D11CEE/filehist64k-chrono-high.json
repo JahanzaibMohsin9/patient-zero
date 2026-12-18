@@ -1,0 +1,30 @@
+{
+ "case": "PZ-D11CEE",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"update_extent_range() can merge a contiguous range beyond EXT_INIT_MAX_LEN, so finish_range() writes a length whose MSB is interpreted as the unwritten marker.\",\"abstain\":true,\"candidates\":[]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:43:11.978202+00:00",
+  "seconds": 61.0,
+  "prompt_tokens": 20111,
+  "completion_tokens": 3350,
+  "reasoning_tokens": 3294,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "cb361e171b544b23bb3472c13efc122604c019d6ed9e7bf4f46c3e6e5884b720"
+ },
+ "shown": [
+  "C5539",
+  "C9955",
+  "C8114",
+  "C7227",
+  "C5951",
+  "C2029",
+  "C8848"
+ ],
+ "est_tokens": 17507,
+ "n_commits": 7
+}

@@ -1,0 +1,34 @@
+{
+ "case": "PZ-D6328A",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"bpf_kfree_skb() unconditionally calls kfree_skb() even though it is registered as the destructor for skb kptrs, which can run with irqs disabled (under a bpf_spin_lock or the rq lock) and deadlock by waking tasks or raising softirqs.\", \"abstain\": false, \"candidates\": [{\"id\": \"C4135\", \"quote\": \"+__bpf_kfunc void bpf_kfree_skb(struct sk_buff *skb)\\n+{\\n+\\tkfree_skb(skb);\\n+}\", \"reason\": \"This commit introduced bpf_kfree_skb() as a plain kfree_skb() wrapper and registered it as the destructor of sk_buff kptrs (BTF_ID(func, bpf_kfree_skb) in bpf_sk_buff_dtor_ids), so every field-destruction path, including ones under bpf_spin_lock with irqs off or under the rq lock, inherited kfree_skb()'s assumption that it may enable softirqs, sleep on PREEMPT_RT, or wake tasks. The fix repairs exactly that by deferring to irq_work when irqs are disabled or the caller is not preemptible on PREEMPT_RT.\", \"confidence\": 0.92}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:18:58.148690+00:00",
+  "seconds": 16.5,
+  "prompt_tokens": 16188,
+  "completion_tokens": 739,
+  "reasoning_tokens": 439,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "771cff5fb8a1a9c0c10ac7ca54a171b107e6b6eb8642af91b2429349ae14e0a6"
+ },
+ "shown": [
+  "C5155",
+  "C4135",
+  "C4963",
+  "C7641",
+  "C1092",
+  "C4758",
+  "C8468",
+  "C5503",
+  "C8404",
+  "C7568",
+  "C3718"
+ ],
+ "est_tokens": 14454,
+ "n_commits": 11
+}

@@ -1,0 +1,22 @@
+{
+ "case": "PZ-E7918F",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"\", \"subject\": \"\", \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:13:03.363415+00:00",
+  "seconds": 5.1,
+  "prompt_tokens": 946,
+  "completion_tokens": 260,
+  "reasoning_tokens": 242,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "9b98ee831a9bb99d9d543bd971fa096db924d5ab0308a20415c587b6717996d1"
+ },
+ "shown": [],
+ "est_tokens": 809,
+ "n_commits": 0
+}

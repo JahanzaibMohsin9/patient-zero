@@ -1,0 +1,42 @@
+{
+ "case": "RG-2FB318",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"abstain\": false, \"bug_summary\": \"On a Meteor Lake Lenovo ThinkPad P14s Gen 5 (I219-LM), K1 idle state causes heavy packet loss; disabling K1 via the private flag fixes it. The regression is the commit that re-enabled K1 by default for MTP and later while only DMI-quirked systems disable it.\", \"candidates\": [{\"confidence\": 0.9, \"id\": \"C7542\", \"quote\": \"+ \\t\\t\\telse if (hw->mac.type == e1000_pch_mtp ||\\n+ \\t\\t\\t\\t hw->mac.type == e1000_pch_ptp)\\n+ \\t\\t\\t\\tphy_reg |= 0x1D5;\\n...\\n- \\tif (hw->mac.type >= e1000_pch_mtp)\\n+ \\t/* disable K1 by default on known problematic systems */\\n+ \\tif (hw->mac.type >= e1000_pch_mtp && dmi_check_system(disable_k1_list))\\n \\t\\tadapter->flags2 |= FLAG2_DISABLE_K1;\", \"reason\": \"This commit re-enables K1 by default on Meteor Lake (previously disabled outright by the K1-disable change) and gates the disable-k1 default on a DMI quirk list. The reporter's Lenovo P14s Gen 5 is not in disable_k1_list, so K1 stays enabled on a machine where it demonstrably causes packet loss; turning K1 off with the private flag restores 0% loss. That matches the report's statement that the PLL clock gate reconfiguration is insufficient and the DMI table from this commit should be extended.\"}, {\"confidence\": 0.1, \"id\": \"C9498\", \"quote\": \"+\\tphy_timeout &= ~I217_PHY_TIMEOUTS_K1_EXIT_TO_MASK;\\n+\\tphy_timeout |= 0xF00;\\n...\\n+\\tfextnvm12 &= ~E1000_FEXTNVM12_PHYPD_CTRL_MASK;\\n+\\tfextnvm12 |= E1000_FEXTNVM12_PHYPD_CTRL_P1;\", \"reason\": \"This commit first changes the Kumeran K1 power-down state and K1 exit timeout on Meteor Lake and later, which is the K1 configuration the report blames. It is a weaker candidate because it has no DMI quirk table and the report's wording points at the later re-enable commit, but it is the other plausible source of marginal K1 behavior on this hardware.\"}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:43:21.903124+00:00",
+  "seconds": 33.1,
+  "prompt_tokens": 74138,
+  "completion_tokens": 1645,
+  "reasoning_tokens": 1066,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "14d55c1dd128873f6b23f4455958bc3d805812763043d4d63d524467e6172483"
+ },
+ "shown": [
+  "C9318",
+  "C9506",
+  "C3080",
+  "C6471",
+  "C5335",
+  "C7106",
+  "C4777",
+  "C6085",
+  "C9498",
+  "C3770",
+  "C5958",
+  "C3806",
+  "C1455",
+  "C8920",
+  "C5551",
+  "C8230",
+  "C3082",
+  "C7542",
+  "C2500"
+ ],
+ "est_tokens": 66602,
+ "n_commits": 19
+}

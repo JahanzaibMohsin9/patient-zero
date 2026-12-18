@@ -1,0 +1,41 @@
+{
+ "case": "PZ-4A9041",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"ip_vs_checksum_needed() decided LOCAL_IN vs FORWARD by inspecting skb->dev and the IPv4/IPv6 route flags (RTCF_LOCAL / RTF_LOCAL) instead of the hook number, so checksum validation was skipped for FORWARD packets (and depended on dst games).\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C8531\",\n      \"quote\": \"+static inline bool ip_vs_checksum_needed(struct sk_buff *skb, int af)\\n+{\\n+\\t/* Checksum unnecessary or already validated? */\\n+\\tif (skb_csum_unnecessary(skb))\\n+\\t\\treturn false;\\n+\\t/* LOCAL_OUT ? */\\n+\\tif (!skb->dev || skb->dev->flags & IFF_LOOPBACK)\\n+\\t\\treturn false;\\n+\\t/* !LOCAL_IN (FORWARD) ? */\\n+\\tif (af == AF_INET6) {\\n+\\t\\tif (!(dst_rt6_info(skb_dst(skb))->rt6i_flags & RTF_LOCAL))\\n+\\t\\t\\treturn false;\\n+\\t} else {\\n+\\t\\tif (!(skb_rtable(skb)->rt_flags & RTCF_LOCAL))\\n+\\t\\t\\treturn false;\\n+\\t}\",\n      \"reason\": \"This commit added the helper whose rt/dst-flag heuristic the fix now removes. Because it infers the hook from skb->dev and route flags rather than the hook number, FORWARD traffic from real servers (e.g. FTP-CMD packets) bypasses checksum validation, which is exactly the faulty assumption the fix corrects. The fix's diff context (ip_vs_checksum_needed(skb, af), the <net/route.h>/<net/ip6_fib.h> includes) matches this commit verbatim.\"\n   ,\n      \"confidence\": 0.95\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:34:22.830380+00:00",
+  "seconds": 12.9,
+  "prompt_tokens": 75275,
+  "completion_tokens": 982,
+  "reasoning_tokens": 531,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "5afeb369c684f00fef34a48520716175d08d35f87316649b82226152bc70781b"
+ },
+ "shown": [
+  "C9945",
+  "C8172",
+  "C9587",
+  "C8240",
+  "C1214",
+  "C6129",
+  "C2129",
+  "C9845",
+  "C3360",
+  "C2824",
+  "C6194",
+  "C4953",
+  "C8334",
+  "C4611",
+  "C8531",
+  "C5815",
+  "C7505",
+  "C1060"
+ ],
+ "est_tokens": 65964,
+ "n_commits": 18
+}

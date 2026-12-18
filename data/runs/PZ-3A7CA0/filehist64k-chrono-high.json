@@ -1,0 +1,42 @@
+{
+ "case": "PZ-3A7CA0",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"The fix repairs the SIP/H323 expectation-pair insertion path, where nf_ct_unexpect_related() can leave an expectation with NF_CT_EXPECT_DEAD set instead of removing it immediately.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C9017\",\n      \"quote\": \"- nf_ct_remove_expect(exp);\\n+ WRITE_ONCE(exp->flags, exp->flags | NF_CT_EXPECT_DEAD);\",\n      \"reason\": \"C9017 changed nf_ct_unexpect_related() from immediate removal to marking the expectation dead and deferring reaping to GC. The SIP/H323 pair loops call nf_ct_unexpect_related() on the first expectation when the second insert is busy and then retry, so after C9017 the first expectation can remain in the master list with the dead flag set. The fix avoids that retry pattern by checking and inserting both expectations under one lock in nf_ct_expect_related_pair().\"\n   \n  ,\n      \"confidence\": 0.93\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:32:26.934250+00:00",
+  "seconds": 64.1,
+  "prompt_tokens": 48084,
+  "completion_tokens": 2939,
+  "reasoning_tokens": 2690,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "6456712c968e4489d6cc8f73a334f50291e7b0593041c3393effcdda2cc73e16"
+ },
+ "shown": [
+  "C3509",
+  "C3919",
+  "C8047",
+  "C6332",
+  "C6188",
+  "C4210",
+  "C5867",
+  "C6021",
+  "C2072",
+  "C3550",
+  "C4721",
+  "C5733",
+  "C9017",
+  "C9545",
+  "C2633",
+  "C8113",
+  "C1043",
+  "C7877",
+  "C3573"
+ ],
+ "est_tokens": 41983,
+ "n_commits": 19
+}

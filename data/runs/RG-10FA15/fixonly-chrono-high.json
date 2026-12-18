@@ -1,0 +1,22 @@
+{
+ "case": "RG-10FA15",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"000000000000\", \"subject\": \"UNKNOWN - cannot determine from the material provided\"\n\n, \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:33:14.341310+00:00",
+  "seconds": 2.9,
+  "prompt_tokens": 2421,
+  "completion_tokens": 68,
+  "reasoning_tokens": 34,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "aa9ee205df179e57c03d974e00990fb458cd006596e255a55e1d72c7686422d4"
+ },
+ "shown": [],
+ "est_tokens": 2256,
+ "n_commits": 0
+}

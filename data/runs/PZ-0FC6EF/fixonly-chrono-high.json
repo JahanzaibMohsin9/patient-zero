@@ -1,0 +1,22 @@
+{
+ "case": "PZ-0FC6EF",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"000000000000\", \"subject\": \"ABSTAIN: the material does not identify the introducing commit\" , \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:14:47.698777+00:00",
+  "seconds": 5.8,
+  "prompt_tokens": 421,
+  "completion_tokens": 362,
+  "reasoning_tokens": 326,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "497207c40b199100df8f37e19ea891aa3d1d28d8efc845ab88d6b65040dbb0dd"
+ },
+ "shown": [],
+ "est_tokens": 331,
+ "n_commits": 0
+}

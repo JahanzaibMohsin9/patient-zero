@@ -1,0 +1,29 @@
+{
+ "case": "PZ-9027CA",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"The RST timeout override added for non-closing RSTs unconditionally set the timeout to the UNACK timeout, which can *extend* the timeout when the ESTABLISHED timeout has been tuned below UNACK via sysctl.\",\"abstain\":false,\"candidates\":[{\"id\":\"C2409\",\"quote\":\"+ else if (unlikely(index == TCP_RST_SET &&\\n+                         new_state == TCP_CONNTRACK_ESTABLISHED))\\n+         timeout = timeouts[TCP_CONNTRACK_UNACK];\",\"reason\":\"This commit introduced the branch the fix amends: it assigns the UNACK timeout for RSTs that leave the entry in ESTABLISHED without checking whether that value is actually lower than the ESTABLISHED timeout, so a sysctl-tuned ESTABLISHED timeout smaller than UNACK gets extended. The fix adds the missing `timeouts[new_state] > timeouts[TCP_CONNTRACK_UNACK]` guard to the same condition.\",\"confidence\":0.99} ,{\"id\":\"C4110\",\"quote\":\"+                         && ct->proto.tcp.last_index == TCP_SYN_SET\\n+                         && ct->proto.tcp.last_dir != dir)\",\"reason\":\"It touched the same state-machine region around RST handling in nf_conntrack_proto_tcp.c, but it only tightened a direction check for RST-triggered CLOSE transitions; it did not create the timeout-selection branch being fixed.\",\"confidence\":0.03} ,{\"id\":\"C6799\",\"quote\":\"- *      sES -> sFW\",\"reason\":\"This commit is comment-only typo cleanup in the same file and cannot have introduced the faulty timeout logic; listed only as a weak third candidate because it touched the file.\",\"confidence\":0.01}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:33:59.271960+00:00",
+  "seconds": 7.2,
+  "prompt_tokens": 6363,
+  "completion_tokens": 565,
+  "reasoning_tokens": 173,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "87a3950e2400396ac1bd3cf4f9263bbdd7ac7992b865b066204240f98da85d85"
+ },
+ "shown": [
+  "C2504",
+  "C1219",
+  "C4110",
+  "C6799",
+  "C5399",
+  "C2409"
+ ],
+ "est_tokens": 5602,
+ "n_commits": 6
+}

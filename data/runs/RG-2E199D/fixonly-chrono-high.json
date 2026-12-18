@@ -1,0 +1,22 @@
+{
+ "case": "RG-2E199D",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"ABSTAIN\", \"subject\": \"ABSTAIN\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:15:08.117646+00:00",
+  "seconds": 6.5,
+  "prompt_tokens": 678,
+  "completion_tokens": 271,
+  "reasoning_tokens": 246,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "a63b7c7b1a6f80005d9e2c8baa4f5bcdc968e243da60efc9c9349ef77be6335d"
+ },
+ "shown": [],
+ "est_tokens": 590,
+ "n_commits": 0
+}

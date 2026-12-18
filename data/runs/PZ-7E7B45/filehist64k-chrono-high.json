@@ -1,0 +1,33 @@
+{
+ "case": "PZ-7E7B45",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"The 256 floor in codel_init()'s clamp forces the CoDel no-drop threshold above one packet on links whose MTU plus hard_header_len is below 256, delaying drop/mark eligibility.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C6241\",\n      \"quote\": \"- q->params.mtu = psched_mtu(qdisc_dev(sch));\\n+ q->params.mtu = clamp_t(u32, psched_mtu(qdisc_dev(sch)), 256, 1 << 20);\",\n      \"reason\": \"This commit introduced the clamp that the fix now narrows to the upper bound only. The lower bound of 256 overrides the real device packet size on small-MTU links, extending CoDel's minimum-backlog exemption beyond one packet, which is exactly what the fix removes.\"\n   \n  \n        \n      ,\n      \"confidence\": 0.99\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:20:27.699209+00:00",
+  "seconds": 31.7,
+  "prompt_tokens": 22674,
+  "completion_tokens": 414,
+  "reasoning_tokens": 197,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "496fbe72a3489de99dde180b38b4df7165f7cd6e7f49d42f6ac3e659213bebb2"
+ },
+ "shown": [
+  "C2310",
+  "C4320",
+  "C9748",
+  "C8326",
+  "C4401",
+  "C5868",
+  "C9709",
+  "C8682",
+  "C3699",
+  "C6241"
+ ],
+ "est_tokens": 20820,
+ "n_commits": 10
+}

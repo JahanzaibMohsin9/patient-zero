@@ -1,0 +1,71 @@
+RG-D58CED fs/ntfs 336 2026-10-20 [REGRESSION][NTFS] Linux 7.3.4 mounts 64K-cluster NTFS read-only after
+RG-DFC6AC sound/soc/sof 428 2026-10-13 [REGRESSION] mainline/master: (build)invalid use of undefined type ‘st
+RG-0ADEF9 arch/riscv/kvm 250 2026-10-03 [REGRESSION] next/master: (build)arch/riscv/kvm/kvm.ko: symbol 'kvm_ar
+RG-EC26BF sound/hda/codecs 491 2026-10-03 [REGRESSION] ALSA: hda/tas2781: divide error on playback open after ac
+RG-D231CB drivers/net/wireless/realtek/rtw89 993 2026-09-30 [REGRESSION] wifi: rtw89: incorrect MAC register programming after mas
+RG-3441BC sound/usb 511 2026-09-29 [REGRESSION] usb-audio: Behringer UMC204HD broken in 7.2.10
+RG-23880E io_uring 1163 2026-09-28 [REGRESSION] io_uring: final close can hang on a stopped submitter
+RG-2E199D drivers/iommu/amd 235 2026-09-24 [REGRESSION] AMD IOMMU NULL pointer dereference during boot with v7.4-
+RG-BBF266 sound/hda/codecs 519 2026-09-02 [REGRESSION] ALSA: hda/cs420x: MacBookPro11,3 internal speaker half-di
+RG-7C8BE5 fs/smb/server 818 2026-08-17 ksmbd: Kerberos login fails on 7.3 with released ksmbd-tools
+RG-04CCB2 drivers/gpu/drm/nouveau 378 2026-08-14 [REGRESSION] drm/nouveau: NULL pointer dereference in drm_atomic_commi
+RG-EE851C kernel/sched 1589 2026-08-14 [REGRESSION] sched: <a commit> makes 1-CPU TCP loopback ping-pong ~25%
+RG-8F78B0 drivers/hid 963 2026-08-14 [REGRESSION 7.3-rc1] HID: logitech-hidpp: hi-res scroll mode forcibly 
+RG-0D1ED8 drivers/usb/host 398 2026-08-14 [REGRESSION] HID: Corsair K70 RAPIDFIRE interface 1 times out on Linux
+RG-576531 fs/nfsd 762 2026-08-10 [REGRESSION] nfsd: blocking NFSv4.2 LOCK never woken by CB_NOTIFY_LOCK
+RG-A6E27E drivers/bluetooth 455 2026-08-07 Re: Thread for updating minor properties of tracked regressions [consi
+RG-DB1F74 drivers/scsi/qla2xxx 179 2026-08-06 [REGRESSION] mainline/master: (build) format specifies type 'unsigned 
+RG-534D8D drivers/net/wireless/realtek/rtw89 992 2026-07-30 RTL8851BE: 5 GHz 80 MHz/HE beacon loss then auth timeout since 7.3
+RG-10FA15 drivers/net/wireless/mediatek/mt76 667 2026-07-22 hang during shutdown in next-20260722+ with MT7925
+RG-FD8249 drivers/mmc/host 558 2026-07-13 [REGRESSION] rtsx_usb_sdmmc: RTS5129 (0bda:0129) no longer detects SD 
+RG-9D30BF sound/soc/codecs 2000 2026-07-09 [REGRESSION] ASoC: rt721-sdca: runtime resume fails with -ENODATA sinc
+RG-29D8B6 drivers/remoteproc 302 2026-07-09 [REGRESSION] qcom PAS TZ API migration breaks GPU and modem on TrustZo
+RG-BD8487 init 219 2026-06-29 [REGRESSION] fs: validate_fs_switch() rewrites fs_struct under PID 1 t
+RG-2FB318 drivers/net/ethernet/intel 1058 2026-06-22 [REGRESSION] e1000e: heavy packet loss on Lenovo ThinkPad P14s Gen 5 (
+RG-8D51BC drivers/bluetooth 447 2026-06-11 [REGRESSION] RTL8761BU 0bda:a728: removing BROKEN_EXT_SCAN fixes 0x200
+RG-C4B652 arch/powerpc/include/asm 246 2026-06-08 [BUG] powerpc/pseries: WARN in __replay_soft_interrupts() during SMP b
+RG-F6A241 fs/btrfs 2015 2026-06-08 7.2-rc1 regression Folio lock leak in writepage_delalloc()
+RG-3AE03F fs/proc 190 2026-06-05 deadlock from exec_update_lock and reading procfs
+RG-44EFAB drivers/clocksource 151 2026-06-03 [REGRESSION] OpenPandora (OMAP3) fails to boot since v7.2-rc1, bisecte
+RG-FDBBF9 drivers/net/wireless/intel/iwlwifi/mvm 333 2026-05-30 [REGRESSION] iwlwifi IO_PAGE_FAULT and Master Disable Timed Out
+RG-503F71 drivers/media/pci 213 2026-05-28 [REGRESSION 7.1 -> 7.2] media: ipu-bridge: IVSC camera broken by <a co
+RG-A7A1B7 net/core 1452 2026-05-26 [REGRESSION] rtnetlink: RTM_GETLINK reply can be queued after a newer 
+RG-713D72 drivers/pci/controller/dwc 371 2026-05-18 [REGRESSION] mainline/master: Apalis iMX6 no longer boots
+RG-5DD0FD drivers/thermal 379 2026-05-13 [REGRESSION] thermal: per-zone hwmon names break Steam Deck fan contro
+RG-B2B0C9 fs/netfs 159 2026-05-12 PROBLEM: [REGRESSION 7.1-rc4 -> 7.1-rc5] 9p: silent NUL corruption of 
+RG-886DBE sound/usb 466 2026-04-27 [REGRESSION] Audient EVO4 hardware volume control now requires quirk
+RG-A20A58 drivers/net/ethernet/stmicro/stmmac 764 2026-04-13 [REGRESSION][BISECTED] stmmac: suspend hangs since <a commit>
+RG-4C5F9E sound/usb 421 2026-04-11 [REGRESSION] ALSA: usb-audio: Logitech PRO X Wireless 046d:0aba playba
+RG-CB50C2 kernel/sched 1077 2026-04-08 [REGRESSION] sched/deadline: Hard lockup during CPU offline after <a c
+RG-3FA8FC fs/btrfs 2119 2026-04-07 Inline data is compressed unconditinally even when results in increase
+RG-7EC69E drivers/platform/x86 1322 2026-04-07 asus-laptop: Fn hotkeys no longer work on ThinkPad SL400 after <a comm
+RG-DE5412 drivers/gpu/drm/amd/display/amdgpu_dm 1040 2026-04-03 [REGRESSION] drm/amd/display: screen will randomly display static on h
+RG-70DED4 drivers/platform/x86 1229 2026-03-31 Re: Bug#1141604: linux-image-6.12.94+deb13-amd64: does not detect Scre
+RG-A39C14 drivers/platform/x86 1339 2026-03-31 asus-wmi: screenpad backlight power state is never read back (UX5400EA
+RG-B0498D drivers/net/wireless/mediatek/mt76/mt7925 202 2026-03-24 [REGRESSION] mt7925: MLO connectivity silently stalls with 6GHz link a
+RG-20DD8F drivers/platform/x86 1168 2026-03-24 [REGRESSION] platform/x86: asus-wmi: charge_control_end_threshold retu
+RG-7C519D Makefile 234 2026-03-18 MO flag not working properly for building out-of-tree modules, tries t
+RG-24CDC7 kernel/sched 1214 2026-03-16 [REGRESSION] sched/idle: Sysbench threads regression after <a commit>
+RG-169F1C drivers/hid 971 2026-03-16 [REGRESSION] amd_sfh: accelerometer broken since 6.19 ("Event data for
+RG-84F40A drivers/net/wireless/realtek/rtw89 835 2026-03-16 [regression] rtw89_8852be: silent RX stalls since v7.1; reverting <a c
+RG-2914AB drivers/net/can 373 2026-03-02 [REGRESSION] can: usb: f81604: TX broken with "short int URB: 9 < 12" 
+RG-E67CC1 fs/smb/client 835 2026-02-26 [REGRESSION] in Linux 7.0: empty CIFS mount point with vers=1.0
+RG-DA409B sound/usb 262 2026-02-23 ALSA: usb-audio: SKIP_IFACE_SETUP regression on Focusrite Scarlett 2i2
+RG-7F036E drivers/gpu/drm/amd/display/dc 1191 2026-02-03 No HDMI audio with Linux Kernel 7 rc1 or rc2...
+RG-E0ECF7 sound/hda/codecs 268 2026-01-23 [REGRESSION] Speaker pop/chirp on Meteor Lake ALC287 (17aa:231e) -- 6.
+RG-2F6CB9 drivers/net/usb 161 2026-01-20 <a commit> breaks rmnet over usb
+RG-9033A3 tools/objtool 203 2026-01-13 [Regression in 6.19-rc6] Build breakage after <a commit>
+RG-9CFEC1 arch/arm64/boot/dts/rockchip 637 2026-01-09 [REGRESSION] rk3588s-evb1-v10 board unable to boot based on linux-next
+RG-9E5C0C drivers/media/platform 925 2026-01-05 [REGRESSION] boot failure on imx8mp due to <a commit>
+RG-7BA039 sound/usb 384 2025-12-13 [REGRESSION] snd-usb-audio: <a commit> breaks DSD playback on Musical 
+RG-1AD2BC net/netfilter 351 2025-11-28 [regression] Network failure beyond first connection after <a commit>
+RG-2C4676 sound/pci 539 2025-11-25 [REGRESSION 6.14 -> 7.0] ALSA snd-ctxfi: no PCM playback on Creative X
+RG-F9E4B8 drivers/net/ethernet/stmicro/stmmac 746 2025-11-18 [REGRESSION] stmmac: Random DMA reset failure on RK3399 since v6.18
+RG-842F67 scripts 937 2025-11-08 Re: [GIT PULL] kbuild changes for v6.19
+RG-6779B2 drivers/gpu/drm/amd/display/dc 1199 2025-10-20 [BUG] HDMI monitor shows no signal when the refresh rate is higher tha
+RG-415C5D drivers/char 256 2025-09-08 acpi_power_meter: power*_average sysfs read hangs, mutex deadlock in h
+RG-85F1DA drivers/gpu/drm/amd/amdgpu 1669 2025-07-28 [REGRESSION] Freeze while shutting down Steam inside of gamescope afte
+RG-9298BC drivers/scsi 846 2025-07-24 [REGRESSION?] scsi: sas: wildcard user scan may iterate over huge max_
+RG-5D20AA security/apparmor 206 2025-07-15 [REGRESSION] apparmor: AF_UNIX datagram send slowdown after <a commit>
+RG-186DB0 block 592 2025-06-30 [regression] failed command: READ FPDMA QUEUED after boot for INTEL SS
+70 cases; skipped {'culprit committed after report': 10, 'report names the culprit': 55, 'directory history too large': 41, 'first message is a patch': 126, 'report not fetched': 1, 'culprit is a merge or empty': 1, 'report too short': 5}

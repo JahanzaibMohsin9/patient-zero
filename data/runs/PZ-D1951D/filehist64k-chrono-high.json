@@ -1,0 +1,36 @@
+{
+ "case": "PZ-D1951D",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"The faulty expression `ctx->pos = (ctx->pos & ~(sb->s_blocksize - 1)) | offset;` truncates to 32 bits on 32-bit kernels because `sb->s_blocksize` is `unsigned long`.\", \"abstain\": true, \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:44:25.549511+00:00",
+  "seconds": 23.4,
+  "prompt_tokens": 34104,
+  "completion_tokens": 1682,
+  "reasoning_tokens": 1605,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "028391ea9896b9138a8f6a5b1439f1389dba3af4dd90b76eaca558461be0a600"
+ },
+ "shown": [
+  "C8768",
+  "C9265",
+  "C9776",
+  "C9529",
+  "C4661",
+  "C8110",
+  "C6914",
+  "C4213",
+  "C1312",
+  "C5775",
+  "C8546",
+  "C7747",
+  "C4964"
+ ],
+ "est_tokens": 30174,
+ "n_commits": 13
+}

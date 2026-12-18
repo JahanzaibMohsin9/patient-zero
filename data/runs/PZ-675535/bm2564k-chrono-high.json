@@ -1,0 +1,43 @@
+{
+ "case": "PZ-675535",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"The protection window for readdir updating i_size relied on explicit time_last_write stamps placed at each close-path site (cifs_close, smb2_deferred_work_close, and the misc.c drain loops). Any path that dropped the final cifsFileInfo reference without going through one of those sites -- notably background I/O after userspace close() -- left time_last_write stale, so is_size_safe_to_change() could let a stale server size overwrite the cached i_size. The fix repairs this by moving the stamp into _cifsFileInfo_put(), which every close path reaches.\", \"abstain\": false, \"candidates\": [{\"id\": \"C7147\", \"quote\": \"+ \\tunsigned long time_last_write;\\t/* jiffies of last writable close or truncate */\\n+ \\t\\tif (file->f_mode & FMODE_WRITE) {\\n+ \\t\\t\\t/* Pairs with smp_load_acquire() in is_size_safe_to_change(). */\\n+ \\t\\t\\tsmp_store_release(&cinode->time_last_write, jiffies);\\n+ \\t\\t}\", \"reason\": \"This commit introduced time_last_write and the design of stamping it at individual close-path call sites rather than at the single point where the file handle reference is finally dropped. Because background I/O can hold the last reference after cifs_close() has already stamped, the window could expire while a close was still outstanding, which is exactly the gap the fix closes by stamping in _cifsFileInfo_put(). The fix's own hunks delete precisely the stamps this commit added in cifs_close(), smb2_deferred_work_close() and the misc.c drain loops.\", \"confidence\": 0.8}, {\"id\": \"C5323\", \"quote\": \"+ \\tif (failed_cfile) {\\n+ \\t\\tif (OPEN_FMODE(failed_cfile->f_flags) & FMODE_WRITE) {\\n+ \\t\\t\\t/* Pairs with smp_load_acquire() in is_size_safe_to_change(). */\\n+ \\t\\t\\tsmp_store_release(&CIFS_I(d_inode(failed_cfile->dentry))->time_last_write,\\n+ \\t\\t\\t\\t\\t  jiffies);\\n+ \\t\\t}\", \"reason\": \"A follow-on that extended the same per-site stamping pattern to the kmalloc-failure paths in the three drain functions instead of consolidating it. It is the last commit that touched several of the exact lines the fix removes, but it did not create the underlying assumption that every close path must stamp time_last_write itself -- it only propagated it, so it is a weaker Fixes: candidate than C7147.\", \"confidence\": 0.2}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T09:54:42.729950+00:00",
+  "seconds": 15.7,
+  "prompt_tokens": 77295,
+  "completion_tokens": 1183,
+  "reasoning_tokens": 572,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "5a3c411f1ebb308cc5d25aa799c0b702fc2d7666b885dde2e6ac2a5c14a0e24d"
+ },
+ "shown": [
+  "C2381",
+  "C5770",
+  "C3186",
+  "C3385",
+  "C2970",
+  "C6502",
+  "C3634",
+  "C2405",
+  "C1688",
+  "C1828",
+  "C3094",
+  "C5102",
+  "C6574",
+  "C1438",
+  "C3104",
+  "C6826",
+  "C3516",
+  "C3794",
+  "C7147",
+  "C5323"
+ ],
+ "est_tokens": 68864,
+ "n_commits": 20
+}

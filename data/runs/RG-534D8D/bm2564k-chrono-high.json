@@ -1,0 +1,41 @@
+{
+ "case": "RG-534D8D",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"RTL8851BE on 5 GHz HE80: association succeeds but beacons are lost ~1 s later, and subsequent 5 GHz auth TX times out until the driver is reloaded; HT20/HT40 and 2.4 GHz keep working.\",\"abstain\":false,\"candidates\":[{\"id\":\"C1908\",\"quote\":\"+\\trtw89_fw_h2c_tbtt_tuning(rtwdev, rtwvif_link, offset);\\n+\\tbcn_track->bcn_timeout = bcn_timeout + rtw89_bcn_get_rx_time(rtwdev, chan);\\n+\\trtw89_core_bcn_track(rtwdev);\",\"reason\":\"This commit adds beacon tracking: the driver derives a TBTT offset and a beacon timeout from the last 32 beacons and programs them into firmware via TBTT tuning. On RTL8851BE at 5 GHz HE80, a bad offset/timeout makes the firmware's beacon filter miss the real TBTT, so beacons disappear about one second after association. The programmed TBTT/timeout state persists in firmware after the session dies, which is why later 5 GHz auth TX times out until the module is reloaded, while HT20/HT40 sessions compute different values and stay up.\",\"confidence\":0.62},{\"id\":\"C8398\",\"quote\":\"+\\tprep = rtw89_wait_for_cond_prep(wait, cond);\\n+\\tif (IS_ERR(prep))\\n+\\t\\tgoto out;\\n+out:\\n+\\treturn rtw89_wait_for_cond_eval(wait, prep, ret);\",\"reason\":\"This commit moves the C2H condition wait window before the H2C send and funnels all error paths through rtw89_wait_for_cond_eval(). If a wait condition is left busy, later H2C commands that require a C2H acknowledgement fail without completing, leaving the firmware/mac state inconsistent. That is consistent with persistent 5 GHz auth timeouts after the first beacon-loss event, though the report does not show an H2C timeout directly.\",\"confidence\":0.18},{\"id\":\"C9783\",\"quote\":\"+\\tif (time_left == 0) {\\n+\\t\\tret = -ETIMEDOUT;\\n+\\t\\tlist_add_tail(&wait->list, &rtwdev->tx_waits);\\n+\\t\\twiphy_delayed_work_queue(rtwdev->hw->wiphy, &rtwdev->tx_wait_work,\\n+\\t\\t\\t\\t\\t RTW89_TX_WAIT_WORK_TIMEOUT);\",\"reason\":\"This commit changes the TX-wait timeout path so the skb/wait is parked on rtwdev->tx_waits and released by delayed work instead of being freed by the completion path. If the completion never arrives, the skb stays owned by the driver and the TX wait state is not cleaned up. That can stall the TX path used for management frames, matching the 5 GHz auth TX timeouts, but it is the weakest of the three because the report shows no TX-wait trace.\",\"confidence\":0.10}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:27:31.618528+00:00",
+  "seconds": 566.1,
+  "prompt_tokens": 75184,
+  "completion_tokens": 13386,
+  "reasoning_tokens": 12694,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "194a09862052ede0d326c0ebe0c1ef48a310075fada1a00dd8d036d27dfbeb05"
+ },
+ "shown": [
+  "C3298",
+  "C2864",
+  "C7860",
+  "C2798",
+  "C1178",
+  "C8713",
+  "C1908",
+  "C8398",
+  "C9783",
+  "C3245",
+  "C5618",
+  "C1315",
+  "C3923",
+  "C1718",
+  "C4757",
+  "C4414",
+  "C3632",
+  "C9433"
+ ],
+ "est_tokens": 67748,
+ "n_commits": 18
+}

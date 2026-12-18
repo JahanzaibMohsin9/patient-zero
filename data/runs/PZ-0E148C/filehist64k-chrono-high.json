@@ -1,0 +1,31 @@
+{
+ "case": "PZ-0E148C",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"bpf_io_unreg() identifies a registration only by ops->priv, so after ring teardown clears ops->priv, a second struct_ops link can re-register the same map through a reused ring_fd and the first link's unregistration can eject the newer registration.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C9944\",\n      \"quote\": \"+ guard(mutex)(&io_bpf_ctrl_mutex);\\n+ ctx = ops->priv;\\n+ if (ctx) {\\n+   guard(mutex)(&ctx->uring_lock);\\n+   if (WARN_ON_ONCE(ctx->bpf_ops != ops))\\n+     return;\",\n      \"reason\": \"This commit implemented bpf_io_reg()/bpf_io_unreg() and made ops->priv the sole identity of a registration. Nothing records which struct_ops link performed the registration, so unregistration cannot distinguish the registering link from a later one. The fix adds exactly that missing link identity.\"\n    ,\n      \"confidence\": 0.87\n    },\n    {\n      \"id\": \"C2305\",\n      \"quote\": \"+ if (ops->priv)\\n+   return -EBUSY;\",\n      \"reason\": \"This guard rejects re-registration only while ops->priv is set. Ring teardown clears ops->priv, so a later link can still re-register the map via a reused ring_fd, and this commit reinforces the assumption that ops->priv is sufficient identity. It is a secondary candidate because it hardened the path but did not originate the link-identity flaw.\"\n    ,\n      \"confidence\": 0.33\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:06:43.920205+00:00",
+  "seconds": 30.9,
+  "prompt_tokens": 12141,
+  "completion_tokens": 2970,
+  "reasoning_tokens": 2594,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "fcb51b3373f389923f49299c3fc0a934f80150ac1f46159393d00829b0975b76"
+ },
+ "shown": [
+  "C4044",
+  "C6706",
+  "C9944",
+  "C1669",
+  "C5214",
+  "C2305",
+  "C6287",
+  "C4117"
+ ],
+ "est_tokens": 10959,
+ "n_commits": 8
+}

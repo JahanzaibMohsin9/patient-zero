@@ -1,0 +1,22 @@
+{
+ "case": "PZ-CC260C",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"unknown\", \"subject\": \"unknown\" , \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:18:29.927535+00:00",
+  "seconds": 13.4,
+  "prompt_tokens": 725,
+  "completion_tokens": 472,
+  "reasoning_tokens": 449,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "ed3ed2b8072aef2e345863de400c4c73898192213329a85cbd5cdc8c6db00c0b"
+ },
+ "shown": [],
+ "est_tokens": 615,
+ "n_commits": 0
+}

@@ -1,0 +1,22 @@
+{
+ "case": "PZ-8157FB",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"ABSTAIN\", \"subject\": \"ABSTAIN\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T09:54:38.437198+00:00",
+  "seconds": 2.5,
+  "prompt_tokens": 2390,
+  "completion_tokens": 137,
+  "reasoning_tokens": 112,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "4db46d2a2d0b8bcd11d8d53504d05d965d75e3c5a540149b41da87dbb5b7d42e"
+ },
+ "shown": [],
+ "est_tokens": 2063,
+ "n_commits": 0
+}

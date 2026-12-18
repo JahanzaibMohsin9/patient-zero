@@ -1,0 +1,42 @@
+{
+ "case": "PZ-9582AC",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"fq_dequeue() can run with now < f->time_next_packet once pacing offload permits early dequeue; the drift compensation then underflows.\",\"abstain\":false,\"candidates\":[{\"id\":\"C8022\",\"quote\":\"- \\t\\tif (now < time_next_packet) {\\n+ \\t\\tif (now + q->offload_horizon < time_next_packet) {\\n \\t\\t\\thead->first = f->next;\\n \\t\\t\\tf->time_next_packet = time_next_packet;\\n \\t\\t\\tfq_flow_set_throttled(q, f);\",\"reason\":\"C8022 introduced offload_horizon and changed the dequeue gate so a packet may be dequeued while now < time_next_packet. The existing drift compensation assumed now >= time_next_packet, so with pacing offload enabled (now - f->time_next_packet) underflows and min(len/2, ...) wrongly selects len/2. This is the commit that established the early-dequeue contract the fix repairs.\"\n,\"confidence\":0.95}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:17:46.890435+00:00",
+  "seconds": 26.2,
+  "prompt_tokens": 37387,
+  "completion_tokens": 1534,
+  "reasoning_tokens": 1290,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "577cea7dd609b1217a937810ecba258cd3f2637d682bd6fec87bb9f80dab1ce1"
+ },
+ "shown": [
+  "C7099",
+  "C8022",
+  "C2556",
+  "C4918",
+  "C9264",
+  "C3984",
+  "C4313",
+  "C8517",
+  "C2447",
+  "C6915",
+  "C1308",
+  "C7568",
+  "C6069",
+  "C5264",
+  "C5110",
+  "C8475",
+  "C7399",
+  "C7639",
+  "C8152"
+ ],
+ "est_tokens": 34245,
+ "n_commits": 19
+}

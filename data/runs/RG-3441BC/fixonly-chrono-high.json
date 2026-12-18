@@ -1,0 +1,22 @@
+{
+ "case": "RG-3441BC",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:13:58.993178+00:00",
+  "seconds": 3.7,
+  "prompt_tokens": 763,
+  "completion_tokens": 183,
+  "reasoning_tokens": 162,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "e141dd7f04c18faffaaf4f418c0e64f34691db779519f2d7298013bbf29f3202"
+ },
+ "shown": [],
+ "est_tokens": 691,
+ "n_commits": 0
+}

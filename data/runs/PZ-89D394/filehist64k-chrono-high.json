@@ -1,0 +1,36 @@
+{
+ "case": "PZ-89D394",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"In the DIRECT xmit case of flow_offload_fill_route(), the decision to keep the dst_cache/dst_cookie (and to skip dst_release) was based on the tuple being filled (flow_tuple->tun_num), but the xmit path consumes the encapsulation/tunnel metadata from the *other* tuple (tuplehash[!dir]); the direction used to detect a tunnel was therefore reversed.\", \"abstain\": false, \"candidates\": [{\"id\": \"C8888\", \"quote\": \"+ \\t\\tif (flow_tuple->tun_num) {\\n+ \\t\\t\\tflow_tuple->dst_cache = dst;\\n+ \\t\\t\\tflow_tuple->dst_cookie =\\n+ \\t\\t\\t\\tflow_offload_dst_cookie(flow_tuple);\\n+ \\t\\t}\\n...\\n+ \\t\\tif (!flow_tuple->tun_num)\\n+ \\t\\t\\tdst_release(dst);\", \"reason\": \"This commit introduced the conditional dst handling in the FLOW_OFFLOAD_XMIT_DIRECT branch keyed on flow_tuple->tun_num, i.e. the ingress tunnel count of the tuple being filled. Since the transmit path for that direction uses the opposite tuple's tunnel metadata, the condition tests the wrong direction, which is exactly what the fix changes to route->tuple[!dir].in.num_tuns.\", \"confidence\": 0.85}, {\"id\": \"C5063\", \"quote\": \"+ \\tflow_tuple->tun = route->tuple[dir].in.tun;\\n \\tflow_tuple->encap_num = route->tuple[dir].in.num_encaps;\\n+ \\tflow_tuple->tun_num = route->tuple[dir].in.num_tuns;\", \"reason\": \"This commit introduced the tunnel metadata and tun_num into the flow tuple, storing the value from route->tuple[dir] while nft_dev_forward_path() populates the tunnel information under !dir. That established the direction mismatch later relied upon by the dst handling, so it is a plausible older root cause even though the fixed lines come from C8888.\", \"confidence\": 0.4}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:35:06.152803+00:00",
+  "seconds": 36.4,
+  "prompt_tokens": 21373,
+  "completion_tokens": 2375,
+  "reasoning_tokens": 1902,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "7033a1e5576759bbd016764d99817122c23a59eb1c6fdc92be3ceb6c9868ac33"
+ },
+ "shown": [
+  "C5316",
+  "C9570",
+  "C9169",
+  "C1086",
+  "C9711",
+  "C5036",
+  "C4071",
+  "C5063",
+  "C1042",
+  "C6781",
+  "C3155",
+  "C2234",
+  "C8888"
+ ],
+ "est_tokens": 18934,
+ "n_commits": 13
+}

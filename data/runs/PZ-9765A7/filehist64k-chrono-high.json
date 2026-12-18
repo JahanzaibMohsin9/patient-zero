@@ -1,0 +1,33 @@
+{
+ "case": "PZ-9765A7",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"teql_master_xmit() can acquire slaves_lock with hard IRQs already disabled (netpoll/netconsole), but slaves_lock is a spinlock_t, which is an rtmutex on PREEMPT_RT.\",\"abstain\":false,\"candidates\":[{\"id\":\"C3206\",\"quote\":\".sched.sch_teql\",\"reason\":\"This commit changed the xmit-side acquisition from the _bh variant to a plain spin_lock(), directly creating the IRQ-disabled/rtmutex acquisition described in the fix. The control paths (teql_dequeue, teql_destroy, teql_qdisc_init) remained spin_lock_bh(), so the lock could also be held with different IRQ expectations depending on the path. The fix is explicitly a followup to this xmit-side BH change.\",\"confidence\":0.9},{\"id\":\"C7374\",\"quote\":\"+\\\\tspinline_t\\\\t\\\\tslaves_lock; /* serializes writes to ->slaves */\",\"reason\":\"This introduced slaves_lock as a spinlock_t and first took it in teql_master_xmit(), so it is the origin of using an RT-mutex-backed lock in a path reachable from netpoll with IRQs disabled. Later C3206 changed that acquisition to plain spin_lock(), making the final form of the faulty lock usage. It is a weaker Fixes candidate because the specific plain-lock asymmetry came later.\",\"confidence\":0.3}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:24:33.473330+00:00",
+  "seconds": 65.7,
+  "prompt_tokens": 29230,
+  "completion_tokens": 2922,
+  "reasoning_tokens": 2604,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "3b25b95ed677b0d5fcca14397f113c4c1ba52d26200ebb7602ee6d330efd6f78"
+ },
+ "shown": [
+  "C2641",
+  "C8036",
+  "C1210",
+  "C4667",
+  "C7374",
+  "C3206",
+  "C1306",
+  "C9908",
+  "C5383",
+  "C2862"
+ ],
+ "est_tokens": 26881,
+ "n_commits": 10
+}

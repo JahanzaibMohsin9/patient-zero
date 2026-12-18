@@ -1,0 +1,22 @@
+{
+ "case": "RG-CB50C2",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T13:39:34.623022+00:00",
+  "seconds": 10.0,
+  "prompt_tokens": 696,
+  "completion_tokens": 414,
+  "reasoning_tokens": 393,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "a58197f19d2799eaa599dcd32e1e807f05f8314f0da8631c44b3d7644d522461"
+ },
+ "shown": [],
+ "est_tokens": 588,
+ "n_commits": 0
+}

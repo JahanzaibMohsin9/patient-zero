@@ -1,0 +1,22 @@
+{
+ "case": "RG-FD8249",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"unknown\", \"subject\": \"unknown\" , \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:36:13.246849+00:00",
+  "seconds": 4.4,
+  "prompt_tokens": 405,
+  "completion_tokens": 213,
+  "reasoning_tokens": 190,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "0e9957975c9857f3867a4065ced398c2cc0d3468838ddce79ca7a5c81d170e3b"
+ },
+ "shown": [],
+ "est_tokens": 307,
+ "n_commits": 0
+}

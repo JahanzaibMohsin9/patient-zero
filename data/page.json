@@ -1,0 +1,147 @@
+{
+ "featured": [
+  "RB-2E199D",
+  "RB-EE851C",
+  "RB-44EFAB",
+  "RB-842F67",
+  "RB-A20A58",
+  "RB-7F036E"
+ ],
+ "short": {
+  "RB-2E199D": "AMD IOMMU crash at boot",
+  "RB-EE851C": "Loopback TCP 25% slower",
+  "RB-44EFAB": "OpenPandora hangs at boot",
+  "RB-842F67": "Clang tooling gets fake entries",
+  "RB-A20A58": "Laptop freezes on suspend",
+  "RB-7F036E": "No HDMI audio (a miss)"
+ },
+ "verdict_arms": [
+  [
+   "whole",
+   "Savant, every commit in the range"
+  ],
+  [
+   "bm2564k",
+   "Savant, 64k tokens of BM25 search"
+  ],
+  [
+   "bm25-alone",
+   "BM25 search alone, no model"
+  ]
+ ],
+ "page": {
+  "lede": "A user reports that something broke after a kernel upgrade. Patient Zero reads every commit in that release range, up to 16,418 commits and 1.4 million tokens, in one SubQ Savant request and names the commit that caused it. Today that is the job of git bisect: about 14 rounds of build, boot and test.",
+  "case_intro": "Each report below is a real regression report posted to a kernel mailing list in 2025 or 2026. Commit references were removed from it. Savant read the report and one line for every commit between the last good and first bad release, all in one request. The answer is checked against the culprit the kernel's regression tracker recorded after bisecting.",
+  "figures": [],
+  "steps": [
+   [
+    "1. Take the report as written",
+    "The first message of a real regression report from lore.kernel.org, fetched raw. Quoted replies, bisect logs, trailers and anything that names a commit are removed, and reports that mention the culprit's subject are skipped."
+   ],
+   [
+    "2. List the whole range",
+    "Every non-merge commit between the last good and the first bad tag: 11,404 to 16,418 commits for a merge window. One line each: a random id, date, subject, files touched and the first sentence of the message. About 1.1 to 1.4 million Savant tokens."
+   ],
+   [
+    "3. One request",
+    "subq-savant-1.4 reads the report and the entire range in a single call and returns up to five ranked commit ids, with how each change produces the symptom, or abstains. reasoning_effort high, JSON schema output."
+   ],
+   [
+    "4. Check against the tracker",
+    "Ids must exist in the list and each quoted subject must match its commit. The culprit that the kernel regression tracker (regzbot) recorded after bisecting is used only for scoring."
+   ]
+  ],
+  "limits": []
+ },
+ "experiments": [
+  {
+   "title": "Report \u2192 culprit in the release",
+   "sub": "67 regressions \u00b7 159 to 16,418 commits",
+   "summary_file": "summary_release.json",
+   "stratum": "all",
+   "topk": 5,
+   "intro": "The user's report and one line for every commit between the last good and first bad tag. Truth: the culprit the kernel's regression tracker recorded after bisecting. Merge-window ranges hold 11,404 to 16,418 commits; the 15 narrower ranges (one -rc to the next) hold 159 to 647.",
+   "arms": [
+    [
+     "whole",
+     "Savant, every commit in the range"
+    ],
+    [
+     "bm2564k",
+     "Savant, 64k tokens of BM25 search"
+    ],
+    [
+     "bm25-alone",
+     "BM25 search alone, no model"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "title": "Report \u2192 culprit in the subsystem",
+   "sub": "70 regressions \u00b7 full diffs",
+   "summary_file": "summary_dir.json",
+   "stratum": "all",
+   "topk": 5,
+   "intro": "The same kind of report, but the history is every commit to the culprit's directory since August 2024 with full diffs: 150 to 2,200 commits, up to 2.5 million tokens. This tests reading code changes rather than one-line summaries.",
+   "arms": [
+    [
+     "whole",
+     "Savant, whole directory history"
+    ],
+    [
+     "bm2564k",
+     "Savant, 64k tokens of BM25 search"
+    ],
+    [
+     "recent64k",
+     "Savant, most recent 64k tokens"
+    ],
+    [
+     "bm25-alone",
+     "BM25 search alone, no model"
+    ],
+    [
+     "fixonly",
+     "Savant, report only (memory check)"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "title": "Fix \u2192 commit that introduced the bug",
+   "sub": "84 fixes \u00b7 developer's Fixes: tag",
+   "summary_file": "summary.json",
+   "stratum": "all",
+   "topk": 3,
+   "intro": "A real fix with its Fixes: tag, links and commit references removed, and every commit to the subsystem since August 2024 with full diffs: 320 to 1,220 commits, about 820k tokens on average. Truth: the developer's own Fixes: tag. git blame is the tool developers use for this today.",
+   "arms": [
+    [
+     "whole",
+     "Savant, whole subsystem history"
+    ],
+    [
+     "bm2564k",
+     "Savant, 64k tokens of BM25 search"
+    ],
+    [
+     "filehist64k",
+     "Savant, git log of the fixed files"
+    ],
+    [
+     "blame-context",
+     "git blame + neighbouring lines"
+    ],
+    [
+     "blame-bszz",
+     "git blame (B-SZZ)"
+    ],
+    [
+     "fixonly",
+     "Savant, fix only (memory check)"
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

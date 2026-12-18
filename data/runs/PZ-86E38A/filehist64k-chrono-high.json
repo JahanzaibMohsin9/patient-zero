@@ -1,0 +1,32 @@
+{
+ "case": "PZ-86E38A",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"io_uring's own CQ-wait hrtimer is armed with HRTIMER_MODE_ABS, so on PREEMPT_RT it expires in the ktimers thread rather than hard IRQ context, delaying wakeups of real-time waiters.\",\"abstain\":true,\"candidates\":[]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:08:22.454533+00:00",
+  "seconds": 85.1,
+  "prompt_tokens": 22393,
+  "completion_tokens": 2065,
+  "reasoning_tokens": 1991,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "fab0112442db1994f34acee666fc29a4e0f20b71628d3342305b1e3830a10d7e"
+ },
+ "shown": [
+  "C5845",
+  "C2754",
+  "C7391",
+  "C4668",
+  "C5640",
+  "C3611",
+  "C9058",
+  "C1519",
+  "C3863"
+ ],
+ "est_tokens": 20180,
+ "n_commits": 9
+}

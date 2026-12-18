@@ -1,0 +1,43 @@
+{
+ "case": "PZ-747917",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"A hole in a file is indistinguishable from allocated zeroes: the EOF extension path can report blocks that were never allocated, so SEEK_DATA/SEEK_HOLE and stat-based allocation checks see a sparse file as fully allocated.\",\"abstain\":false,\"candidates\":[{\"id\":\"C2258\",\"quote\":\"+ \\tif (offset < old_size && (u64)inode->i_blocks > blocks)\\n+ \\t\\tinode->i_blocks = blocks;\",\"reason\":\"C2258 deliberately made cifs_setsize() stop accounting EOF extension as allocation and only clamp i_blocks on shrink, leaving allocation growth to write completion or server-reported AllocationSize. That is exactly the contract the hole-reporting logic relies on, and it is the commit that introduced the faulty i_blocks expectation for extending truncates.\",\"confidence\":0.78},{\"id\":\"C3033\",\"quote\":\"+\\tinode->i_blocks = CIFS_INO_BLOCKS(offset);\",\"reason\":\"C3033 consolidated i_blocks updates into cifs_setsize() using the new EOF as the block estimate, so EOF extension began inflating i_blocks. C2258 later narrowed that behavior, but C3033 is where the size-based i_blocks assumption entered cifs_setsize().\",\"confidence\":0.2}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T09:54:22.466563+00:00",
+  "seconds": 126.6,
+  "prompt_tokens": 73804,
+  "completion_tokens": 10395,
+  "reasoning_tokens": 10105,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "6072498737d3322c95bf0967bf9c65b2cbe7ae45088247e8a3251166e768c2ab"
+ },
+ "shown": [
+  "C2235",
+  "C2878",
+  "C2928",
+  "C9088",
+  "C9103",
+  "C6268",
+  "C2196",
+  "C3033",
+  "C8758",
+  "C8997",
+  "C4062",
+  "C8176",
+  "C1338",
+  "C1328",
+  "C2258",
+  "C2820",
+  "C7816",
+  "C9622",
+  "C7536",
+  "C2930"
+ ],
+ "est_tokens": 65164,
+ "n_commits": 20
+}

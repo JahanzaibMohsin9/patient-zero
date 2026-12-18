@@ -1,0 +1,40 @@
+{
+ "case": "PZ-D6BCA6",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"fq_codel_init() applied the [256, FQ_CODEL_QUANTUM_MAX] clamp intended for the DRR quantum to cparams.mtu as well, so on links with MTU+hard_header_len < 256 the CoDel no-drop threshold was forced up to 256, extending the minimum-backlog exemption beyond one packet and delaying drop/ECN eligibility.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C2090\",\n      \"quote\": \"+\\tmtu = clamp_t(u32, psched_mtu(qdisc_dev(sch)), 256, FQ_CODEL_QUANTUM_MAX);\\n+\\tq->quantum = mtu;\\n-\\tq->cparams.mtu = psched_mtu(qdisc_dev(sch));\\n+\\tq->cparams.mtu = mtu;\",\n      \"reason\": \"This commit introduced the shared clamped variable and assigned it to cparams.mtu, so the 256 floor that only makes sense for the DRR quantum leaked into the CoDel no-drop threshold. The fix in <fix> repairs exactly that by keeping the clamp for q->quantum but using only min_t(FQ_CODEL_QUANTUM_MAX) for cparams.mtu. Before this commit cparams.mtu was the raw psched_mtu(), i.e. the device MTU plus hard-header length.\"\n   \n  ,\n      \"confidence\": 0.95\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:24:57.696568+00:00",
+  "seconds": 11.2,
+  "prompt_tokens": 51658,
+  "completion_tokens": 491,
+  "reasoning_tokens": 164,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "6ad88685cefa2fc0d153a53a41fa60eac3918f41efd75444fdd614295c86a874"
+ },
+ "shown": [
+  "C9114",
+  "C6857",
+  "C2981",
+  "C5216",
+  "C8488",
+  "C7607",
+  "C7075",
+  "C7189",
+  "C7729",
+  "C9876",
+  "C2101",
+  "C8969",
+  "C5418",
+  "C9521",
+  "C1058",
+  "C1963",
+  "C2090"
+ ],
+ "est_tokens": 47421,
+ "n_commits": 17
+}

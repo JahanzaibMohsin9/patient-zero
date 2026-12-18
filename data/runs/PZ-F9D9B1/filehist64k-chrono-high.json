@@ -1,0 +1,29 @@
+{
+ "case": "PZ-F9D9B1",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"finish_range() no longer overwrote the transaction-restart indication (retval == 1) after a successful extent insertion, so callers mistook success for migration failure.\",\"abstain\":false,\"candidates\":[{\"id\":\"C4451\",\"quote\":\"-\\tretval = ext4_ext_insert_extent(handle, inode, &path, &newext, 0);\\n+\\tpath = ext4_ext_insert_extent(handle, inode, path, &newext, 0);\\n+\\tif (IS_ERR(path))\\n+\\t\\tretval = PTR_ERR(path);\",\"reason\":\"C4451 changed ext4_ext_insert_extent() to return a path instead of an integer error code. In finish_range(), the old integer assignment always overwrote retval, but the new code assigns retval only on error, leaving the restart indication 1 from ext4_datasem_ensure_credits() after a successful insertion. Callers then treat that nonzero value as a migration failure.\"\n  ,\"confidence\":0.99}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:27:49.593962+00:00",
+  "seconds": 13.4,
+  "prompt_tokens": 19630,
+  "completion_tokens": 763,
+  "reasoning_tokens": 525,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "ee570603cf23e8447a153150a1b1605cc564dc07103d824267bd6c9da5db0ba7"
+ },
+ "shown": [
+  "C4451",
+  "C3814",
+  "C6803",
+  "C4909",
+  "C8171",
+  "C8919"
+ ],
+ "est_tokens": 17044,
+ "n_commits": 6
+}

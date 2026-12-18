@@ -1,0 +1,39 @@
+{
+ "case": "PZ-4A9041",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"ip_vs_checksum_needed() inferred the netfilter hook from skb->dev and route flags, causing checksum validation to be skipped for FORWARD packets and relying on fragile dst/rt state instead of the actual hook.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C8531\",\n      \"quote\": \"+static inline bool ip_vs_checksum_needed(struct sk_buff *skb, int af)\\n+{\\n+\\t/* Checksum unnecessary or already validated? */\\n+\\tif (skb_csum_unnecessary(skb))\\n+\\t\\treturn false;\\n+\\t/* LOCAL_OUT ? */\\n+\\tif (!skb->dev || skb->dev->flags & IFF_LOOPBACK)\\n+\\t\\treturn false;\",\n      \"reason\": \"C8531 introduced ip_vs_checksum_needed() with the hook-detection heuristic based on skb->dev and LOOPBACK rather than an explicit hook number. Its subsequent route-flag checks then classify non-LOCAL_IN traffic, including FORWARD, as not needing checksum validation. The fix removes exactly that heuristic and restores validation for FORWARD.\"\n   ,\n      \"confidence\": 95\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:34:42.920366+00:00",
+  "seconds": 10.2,
+  "prompt_tokens": 75330,
+  "completion_tokens": 659,
+  "reasoning_tokens": 369,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "c866152e2f19edc0b79900f1c932994b39d1220f66975bcc92879615bf546fe4"
+ },
+ "shown": [
+  "C6846",
+  "C7382",
+  "C9619",
+  "C6129",
+  "C2129",
+  "C1266",
+  "C3859",
+  "C1252",
+  "C1878",
+  "C6357",
+  "C4953",
+  "C8334",
+  "C8531",
+  "C5815",
+  "C7505",
+  "C1060"
+ ],
+ "est_tokens": 65793,
+ "n_commits": 16
+}

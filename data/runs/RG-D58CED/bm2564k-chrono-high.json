@@ -1,0 +1,42 @@
+{
+ "case": "RG-D58CED",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"abstain\": false,\n  \"bug_summary\": \"On Linux 7.3.4 the fs/ntfs driver compares every mirrored $MFT record against $MFTMirr, flags record 24 as mismatched on a 64K-cluster Windows volume, records a mount error, and forces the volume read-only even with errors=continue. 7.2.12 mounted the same volume read-write.\",\n  \"candidates\": [\n    {\n      \"confidence\": 0.85,\n      \"id\": \"C1296\",\n      \"quote\": \"+ \\t\\t/* Compare the two records. */\\n+ \\t\\tif (memcmp(kmft, kmirr, bytes)) {\\n+ \\t\\t\\tntfs_error(sb,\\n+ \\t\\t\\t\\t   \\\"$MFT and $MFTMirr record %i do not match.  Run chkdsk.\\\",\\n+ \\t\\t\\t\\t   i);\\n+ \\t\\t\\tgoto mm_unmap_out;\\n+ \\t\\t}\",\n      \"reason\": \"This commit restores the byte-wise memcmp of each $MFT record against its $MFTMirr copy, which produces exactly the reported log line for record 24. On volumes where Windows does not keep every mirror record in sync (large clusters), the comparison is a false positive that records a volume error at mount. That error is what later downgrades the mount to read-only.\"\n    },\n    {\n      \"confidence\": 0.1,\n      \"id\": \"C4366\",\n      \"quote\": \"+ \\t} else if (!sb_rdonly(sb) && NVolErrors(vol)) {\\n+ \\t\\t/* Match the read-write remount restriction for recorded errors. */\\n+ \\t\\tsb->s_flags |= SB_RDONLY;\\n+ \\t\\tntfs_error(sb,\\n+ \\t\\t    \\\"Errors were recorded during mount.  Mounting read-only.  Run chkdsk.\\\");\",\n      \"reason\": \"This adds the unconditional read-only conversion for any error recorded during mount, which matches the second reported log line and overrides errors=continue. It is the mechanism that makes the mount read-only, but it only triggers because of the mirror mismatch recorded by C1296, so bisect would normally land on C1296.\"\n    },\n    {\n      \"confidence\": 0.05,\n      \"id\": \"C7418\",\n      \"quote\": \"-int ntfs_sync_mft_mirror(ntfs_volume *vol, const unsigned long mft_no,\\n-\\t\\tMFT_RECORD *m, int sync)\\n+int ntfs_sync_mft_mirror(struct ntfs_volume *vol, const unsigned long mft_no,\\n+\\t\\tstruct mft_record *m)\",\n      \"reason\": \"The MFT operations rewrite changed how the mirror is written and read, so it is the surrounding code the mirror check runs on. Nothing in its diff itself reports the record 24 mismatch, so it is only a weak fallback candidate.\"\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:10:34.675957+00:00",
+  "seconds": 30.7,
+  "prompt_tokens": 70788,
+  "completion_tokens": 1549,
+  "reasoning_tokens": 872,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "45a7bab3fb88fad2369e0b696c8b91105789f9b47a7ac03e51157e705c83d7c2"
+ },
+ "shown": [
+  "C2202",
+  "C8333",
+  "C5361",
+  "C7418",
+  "C8669",
+  "C3175",
+  "C4755",
+  "C9829",
+  "C1296",
+  "C3307",
+  "C4173",
+  "C6615",
+  "C9675",
+  "C7663",
+  "C4366",
+  "C6455",
+  "C5156",
+  "C1383",
+  "C5449"
+ ],
+ "est_tokens": 65502,
+ "n_commits": 19
+}

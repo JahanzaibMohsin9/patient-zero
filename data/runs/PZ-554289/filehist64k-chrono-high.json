@@ -1,0 +1,26 @@
+{
+ "case": "PZ-554289",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"physdev_mt_check applied the 'nul terminated' strnlen check to in_mask/out_mask, which are bitmasks, not C strings, so a valid 15-character interface name with a 16-byte 0xff mask was rejected with -ENAMETOOLONG.\", \"abstain\": false, \"candidates\": [{\"id\": \"C9179\", \"quote\": \"+#define X(memb) strnlen(info->memb, sizeof(info->memb)) >= sizeof(info->memb)\\n+\\tif (X(in_mask))\\n+\\t\\treturn -ENAMETOOLONG;\\n+\\tif (X(out_mask))\\n+\\t\\treturn -ENAMETOOLONG;\\n+#undef X\", \"reason\": \"This commit added the mask checks under the same X() macro used for the device-name strings, wrongly treating the mask fields as nul-terminated strings. The fix simply deletes exactly these lines, so this is the commit the developer would name in Fixes:.\", \"confidence\": 0.95}, {\"id\": \"C1645\", \"quote\": \"-\\tif (X(in_mask))\\n-\\t\\treturn -ENAMETOOLONG;\\n-\\tif (X(out_mask))\\n-\\t\\treturn -ENAMETOOLONG;\", \"reason\": \"It only relocated the existing mask checks from physdev_mt_check into the hooks/checkentry split, preserving the faulty behaviour rather than creating it. A later touch of the same lines, but not the origin of the wrong assumption.\", \"confidence\": 0.05}, {\"id\": \"C3941\", \"quote\": \"-static struct xt_match physdev_mt_reg __read_mostly = {\", \"reason\": \"This commit only changed match registration/family handling for xt_physdev and did not touch the mask validation logic, so it cannot have introduced this bug.\", \"confidence\": 0.01}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:34:18.271974+00:00",
+  "seconds": 6.8,
+  "prompt_tokens": 9168,
+  "completion_tokens": 472,
+  "reasoning_tokens": 53,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "cf67259c1449d4dad647342f13dfc2a7274104f01f11ebce7033b1a1074a7dce"
+ },
+ "shown": [
+  "C9179",
+  "C3941",
+  "C1645"
+ ],
+ "est_tokens": 8157,
+ "n_commits": 3
+}

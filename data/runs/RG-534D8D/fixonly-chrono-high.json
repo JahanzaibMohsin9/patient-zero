@@ -1,0 +1,22 @@
+{
+ "case": "RG-534D8D",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{ \"sha\": \"\", \"subject\": \"\", \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:28:07.995069+00:00",
+  "seconds": 4.8,
+  "prompt_tokens": 1934,
+  "completion_tokens": 254,
+  "reasoning_tokens": 236,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "e49aeb42e2c822ad8602f7a7af11f41df0f4b5d3cf0f2810f519f56cdb9b6b27"
+ },
+ "shown": [],
+ "est_tokens": 1800,
+ "n_commits": 0
+}

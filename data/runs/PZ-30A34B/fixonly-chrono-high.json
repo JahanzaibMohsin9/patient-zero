@@ -1,0 +1,22 @@
+{
+ "case": "PZ-30A34B",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T09:50:51.786686+00:00",
+  "seconds": 9.6,
+  "prompt_tokens": 1220,
+  "completion_tokens": 253,
+  "reasoning_tokens": 232,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "d75797fe58dd8ed106f65e56b79264be0256ca915e9f737d9f8f91b75c986031"
+ },
+ "shown": [],
+ "est_tokens": 1020,
+ "n_commits": 0
+}

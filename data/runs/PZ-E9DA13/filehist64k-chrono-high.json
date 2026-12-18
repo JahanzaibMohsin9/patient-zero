@@ -1,0 +1,37 @@
+{
+ "case": "PZ-E9DA13",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"The orphan-file size cap became block-size dependent (512 blocks), so a 2MB orphan file created by e2fsprogs 1.47.4 on a 1k-block filesystem (2MB > 512KB) was rejected at mount time.\", \"abstain\": false, \"candidates\": [{\"id\": \"C3223\", \"quote\": \"-#define EXT4_MAX_ORPHAN_FILE_BLOCKS 512\\n-+ if (inode->i_size > (EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits)) {\", \"reason\": \"This commit replaced the earlier fixed 8MB limit with 512 filesystem blocks shifted by the block size, making the accepted maximum shrink to 512KB on 1k-block filesystems. Since e2fsprogs 1.47.4 writes a 2MB orphan file regardless of block size, that newly introduced check rejects a valid filesystem. The fix keeps this block-based limit but raises it to at least 2MB via max().\" , \"confidence\": 0.95}]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:32:11.865796+00:00",
+  "seconds": 15.1,
+  "prompt_tokens": 35778,
+  "completion_tokens": 778,
+  "reasoning_tokens": 528,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "63fed90974b87a74b8155b2149f7c7e644a4c81c111ecabeb9e1ab74e520749f"
+ },
+ "shown": [
+  "C3805",
+  "C3824",
+  "C8257",
+  "C7047",
+  "C1822",
+  "C2129",
+  "C9718",
+  "C3223",
+  "C1850",
+  "C4301",
+  "C7106",
+  "C5598",
+  "C8721",
+  "C8647"
+ ],
+ "est_tokens": 31324,
+ "n_commits": 14
+}

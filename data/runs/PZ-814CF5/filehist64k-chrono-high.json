@@ -1,0 +1,28 @@
+{
+ "case": "PZ-814CF5",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"teql_master_xmit() takes the RCU read-side critical section with the _bh variants before the restart label and never drops it before goto restart, so retries hold RCU (and disable BH) unboundedly; the _bh primitives can also warn in_hardirq() when xmit is reached via netpoll or a softirq path with hard IRQs disabled.\", \"abstain\": false, \"candidates\": [{\"id\": \"C2738\", \"quote\": \"+ \\trcu_read_lock_bh();\\n+\\n+\\tstart = rcu_dereference_bh(master->slaves);\\n \\n restart:\\n \\tnores = 0;\\n \\tbusy = 0;\", \"reason\": \"This commit introduced the rcu_read_lock_bh()/rcu_read_unlock_bh() pair and placed the lock acquisition before the restart: label (and the spin_lock_bh on slaves_lock), which is exactly the code the fix rewrites. Because the nores path does `skb_res = skb; goto restart;` without releasing RCU, each retry holds the RCU read lock longer, and the _bh variants are the ones that can trigger in_hardirq() warnings in netpoll/softirq xmit contexts. The fix is explicitly a followup on this patch's sashiko review comments.\", \"confidence\": 0.9} ]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:23:39.252978+00:00",
+  "seconds": 14.1,
+  "prompt_tokens": 20261,
+  "completion_tokens": 455,
+  "reasoning_tokens": 141,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "7929aee9f3ae305e7198ae194d3a67b765af490ee13fda23e20ea8d9628bede3"
+ },
+ "shown": [
+  "C1520",
+  "C3267",
+  "C3575",
+  "C9568",
+  "C2738"
+ ],
+ "est_tokens": 18686,
+ "n_commits": 5
+}

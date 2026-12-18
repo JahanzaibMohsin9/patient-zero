@@ -1,0 +1,40 @@
+{
+ "case": "PZ-D4E177",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"pipapo_get_avx2() dirties the upper halves of the YMM registers but returns from inside the FPU-protected region without executing vzeroupper, so any later SSE code pays the AVX-SSE transition penalty. The fix funnels all exits through one 'out:' label so vzeroupper can run before kernel_fpu_end().\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C6182\",\n      \"quote\": \"+ \\t\\tif (ret < 0) {\\n+ \\t\\t\\tscratch->map_index = map_index;\\n+ \\t\\t\\tkernel_fpu_end();\\n+ \\t\\t\\treturn NULL;\\n+ \\t\\t}\",\n      \"reason\": \"This commit split the lookup into the standalone YMM-using helper pipapo_get_avx2() and replaced the single 'goto out' cleanup path with duplicated early returns (the ret < 0 case and the last-match case), each doing kernel_fpu_end() directly. From then on there is no common exit where vzeroupper could be issued, which is exactly the structure the fix repairs by reintroducing an 'out:' label. Every caller of the helper inherits the dirty upper YMM halves.\"\n    ,\n      \"confidence\": 0.8\n    },\n    {\n      \"id\": \"C8189\",\n      \"quote\": \"+ \\t\\te = pipapo_get_avx2(m, data, genmask, tstamp);\\n+ \\t\\tlocal_bh_enable();\\n+ \\t\\treturn e;\",\n      \"reason\": \"This commit made pipapo_get_avx2() reachable from the insertion/control-plane path, where substantial SSE-using code (allocation, memcpy) runs immediately after the lookup returns. That turns the missing vzeroupper from a packet-path curiosity into a visible performance regression, though the absence of the instruction itself predates it.\"\n    ,\n      \"confidence\": 0.2\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T11:04:04.108099+00:00",
+  "seconds": 1976.0,
+  "prompt_tokens": 26074,
+  "completion_tokens": 13460,
+  "reasoning_tokens": 13008,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 2,
+  "request_sha256": "4a94c63348eb4355bd7eea954252588bcd234163fbbf2036202ecdc6eefdf6e4"
+ },
+ "shown": [
+  "C5202",
+  "C8495",
+  "C8076",
+  "C4262",
+  "C3984",
+  "C1444",
+  "C6182",
+  "C8189",
+  "C4713",
+  "C4962",
+  "C2032",
+  "C3921",
+  "C1208",
+  "C2976",
+  "C7708",
+  "C7030",
+  "C9650"
+ ],
+ "est_tokens": 24233,
+ "n_commits": 17
+}

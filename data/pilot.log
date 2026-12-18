@@ -1,0 +1,13 @@
+12 jobs
+PZ-4F7B16 bm25 chrono 73633 tok, 25.2s
+PZ-E7918F whole chrono 484612 tok, 27.4s
+PZ-09540D bm25 chrono 72140 tok, 9.3s
+PZ-C9A921 bm25 chrono 73849 tok, 38.7s
+PZ-09540D whole chrono 881354 tok, 37.7s
+PZ-6621C7 whole chrono 858750 tok, 41.7s
+PZ-4F7B16 whole chrono 680744 tok, 49.0s
+PZ-6621C7 bm25 chrono 72210 tok, 33.2s
+PZ-E7918F bm25 chrono 73032 tok, 63.9s
+PZ-70CCA5 bm25 chrono 72655 tok, 37.0s
+PZ-70CCA5 whole chrono 972470 tok, 37.0s
+PZ-C9A921 whole chrono 627381 tok, 145.3s

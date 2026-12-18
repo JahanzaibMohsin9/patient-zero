@@ -1,0 +1,290 @@
+289 cases; eligible {'fs/smb/server': 60, 'fs/smb/client': 52, 'io_uring': 79, 'net/mptcp': 19, 'net/sched': 18, 'fs/ext4': 31, 'net/netfilter': 30} skipped {'fixes target not in clone': 581, 'fixes target outside subsystem window': 13}
+PZ-1B3659 fs/smb/server modify 821 age 66 ksmbd: restore Kerberos logins with released ksmbd-tools
+PZ-30A34B fs/smb/server modify 577 age 47 ksmbd: apply the pre-authentication PDU limit when decompressing
+PZ-851FE0 fs/smb/server modify 560 age 10 ksmbd: remove stale channels from all sessions on teardown
+PZ-4F7B16 fs/smb/server add-only 620 age 674 smb: server: fix leak of ksmbd_ipc_login_request_ext() returned buffer
+PZ-09540D fs/smb/server modify 756 age 64 ksmbd: fix AFP_AfpInfo header fields in synthesized xattr
+PZ-6621C7 fs/smb/server modify 742 age 642 ksmbd: fix iface_list use-after-free during server reset
+PZ-FB7183 fs/smb/server modify 556 age 492 ksmbd: pin conn during async oplock break notification
+PZ-C9A921 fs/smb/server modify 561 age 10 ksmbd: lock the binding preauth session in smb3_preauth_hash_rsp
+PZ-4776B8 fs/smb/server modify 778 age 490 ksmbd: fix named stream write and EOF handling
+PZ-E6298B fs/smb/server modify 827 age 125 ksmbd: fix app-instance non-durable supersede session UAF
+PZ-70CCA5 fs/smb/server add-only 805 age 64 ksmbd: reject FSCTL_SET_ZERO_DATA on a directory handle
+PZ-D991BF fs/smb/server add-only 557 age 15 ksmbd: zero the smb2_read alignment tail to avoid an infoleak
+PZ-F44259 fs/smb/server modify 774 age 119 ksmbd: use u8 for SMB2 oplock level values
+PZ-A994B8 fs/smb/server modify 815 age 36 ksmbd: drain session procfs readers before dropping table references
+PZ-DDF53A fs/smb/server modify 701 age 61 ksmbd: handle encrypted compressed requests
+PZ-3FB883 fs/smb/server add-only 856 age 2 ksmbd: keep group denials when a POSIX ACL entry decides access
+PZ-96DC76 fs/smb/server modify 726 age 14 ksmbd: validate normalized name response length
+PZ-3433A5 fs/smb/server modify 707 age 189 smb/server: update session counter under sessions table lock
+PZ-50F833 fs/smb/server add-only 654 age 120 ksmbd: validate ipc response length before dereferencing its fields
+PZ-49217F fs/smb/server modify 708 age 189 smb/server: fix session counter on session removal
+PZ-B5BC7B fs/smb/server modify 720 age 742 ksmbd: safely drain sessions during logoff
+PZ-5B4223 fs/smb/server modify 812 age 36 ksmbd: hold a connection reference for each session channel
+PZ-790A92 fs/smb/server modify 679 age 55 smb/server: fix posix state check for directory rename
+PZ-2D0F04 fs/smb/server modify 841 age 75 ksmbd: enforce the read-only share flag when creating a stream
+PZ-553590 fs/smb/server modify 727 age 1 ksmbd: fix sparc build with atomic work state
+PZ-2FEF6D fs/smb/server modify 567 age 94 ksmbd: restore DACL size on check_add_overflow() to avoid malformed AC
+PZ-921D17 fs/smb/server modify 779 age 119 ksmbd: validate AppInstanceId takeover target
+PZ-78674E fs/smb/server modify 790 age 64 ksmbd: rebind completed CREATE replays without draining the old channe
+PZ-7C1F68 fs/smb/server modify 852 age 84 ksmbd: evaluate the DACL in order for explicit access requests
+PZ-7A9EB5 fs/smb/server modify 559 age 10 ksmbd: fix stack buffer overflow in multichannel session-key copy
+PZ-8C1A75 fs/smb/server modify 673 age 189 smb/server: abort initialization when proc setup fails
+PZ-7A3CA2 fs/smb/server add-only 855 age 85 ksmbd: refuse reauthentication of an expired session as another user
+PZ-57FF7E fs/smb/server modify 831 age 5 ksmbd: keep retry timeout clamp bounds constant
+PZ-36A5E2 fs/smb/server modify 762 age 64 ksmbd: fix SMB2 CREATE response buffer overflow
+PZ-DE699D fs/smb/server modify 851 age 138 ksmbd: skip metadata-only stream opens in the delete check
+PZ-75DC51 fs/smb/server modify 571 age 35 ksmbd: reject undersized decompressed SMB2 requests
+PZ-39CA80 fs/smb/server modify 728 age 93 ksmbd: fix use-after-free in oplock break notification
+PZ-5F7014 fs/smb/server modify 860 age 89 ksmbd: fix out-of-bounds read in expired-session LOCK check
+PZ-39D6E8 fs/smb/server modify 576 age 47 ksmbd: validate compression Flags before kvmalloc
+PZ-AD49F6 fs/smb/server modify 839 age 72 ksmbd: return complete and aligned stream information
+PZ-7199E1 fs/smb/server modify 810 age 50 ksmbd: accept share config responses from ksmbd-tools before 3.5.3
+PZ-5BDF11 fs/smb/server modify 659 age 47 ksmbd: only rebind the reopened file's own oplock on durable reconnect
+PZ-C021CC fs/smb/server add-only 838 age 748 ksmbd: fix session reference leak on compounded SESSION_SETUP
+PZ-4A34A5 fs/smb/server modify 833 age 71 ksmbd: fix SMB2 CREATE response buffer overflow in compound requests
+PZ-62700E fs/smb/server modify 725 age 273 ksmbd: fix listener task lifetime on netdev events
+PZ-3C8405 fs/smb/server modify 811 age 36 ksmbd: defer connection scavenging while session locks are busy
+PZ-780EB6 fs/smb/server modify 842 age 75 ksmbd: revert fsids on durable reconnect and replay failure
+PZ-64BE91 fs/smb/server modify 755 age 64 ksmbd: look up stream size by exact xattr name
+PZ-364C6D fs/smb/server add-only 733 age 29 ksmbd: fix partial normalized name responses
+PZ-6EF2A8 fs/smb/server modify 674 age 189 smb/server: call ksmbd_proc_cleanup() on module init failure
+PZ-FF7E6F fs/smb/server modify 676 age 55 ksmbd: fix use-after-free in lease break notification
+PZ-15AFC5 fs/smb/server modify 814 age 36 ksmbd: reclaim ended sessions on logoff and expiration
+PZ-F47C5C fs/smb/server modify 813 age 36 ksmbd: limit sessions on each connection
+PZ-69B0A6 fs/smb/server add-only 829 age 111 ksmbd: prevent session binding in compound requests
+PZ-0EB01D fs/smb/server modify 729 age 16 ksmbd: validate COPYCHUNK source and target ranges
+PZ-9F4D04 fs/smb/server modify 697 age 109 ksmbd: scope session state changes to bound connections
+PZ-D054E2 fs/smb/server modify 587 age 259 ksmbd: Do not skip lock checks for single-byte ranges
+PZ-5DFAE5 fs/smb/server modify 575 age 47 smb: compress: reject Pattern_V1 when not negotiated
+PZ-8F3331 fs/smb/server modify 757 age 64 ksmbd: print IPv6 client addresses correctly in procfs
+PZ-46F0E4 fs/smb/server add-only 843 age 76 ksmbd: fix NULL pointer dereference in session_user_name() and session
+PZ-747917 fs/smb/client add-only 961 age 291 cifs: add fscache_resize_cookie() to cifs_setsize()
+PZ-8157FB fs/smb/client modify 1065 age 36 smb: client: clear post-EOF pagecache when extending a file via trunca
+PZ-675535 fs/smb/client modify 959 age 5 cifs: consolidate time_last_write stamp into _cifsFileInfo_put()
+PZ-B5E7FB fs/smb/client modify 1164 age 699 smb: client: don't resurrect an exiting tcon from cached dir workers
+PZ-68EBFF fs/smb/client modify 1071 age 762 smb: client: flush dirty data before zeroing a range
+PZ-76BE5E fs/smb/client modify 1014 age 325 smb: client: fix data corruption with concurrent writes and O_TRUNC
+PZ-4A44F5 fs/smb/client add-only 1191 age 66 smb: client: hold the inode across cifs_oplock_break()
+PZ-34FFDA fs/smb/client modify 1217 age 89 smb: client: handle zero DataOffset in CIFSSMBRead()
+PZ-D0E1FB fs/smb/client modify 1213 age 227 smb: client: don't use zero RDMA limits without a connection
+PZ-1A6E83 fs/smb/client modify 992 age 261 smb: client: restore the data_offset bound in is_valid_oplock_break()
+PZ-6E945B fs/smb/client modify 1035 age 653 smb: client: fix one-byte OOB read in smb2_parse_native_symlink()
+PZ-EFFA04 fs/smb/client modify 1178 age 273 smb: client: don't retry failed writes forever regardless of mount opt
+PZ-5CBFC3 fs/smb/client modify 1219 age 51 smb: client: don't let the mfsymlinks probe overwrite an earlier error
+PZ-1C8D65 fs/smb/client add-only 1070 age 30 smb: client: drain outstanding I/O before truncating on O_TRUNC open
+PZ-F19C98 fs/smb/client modify 974 age 313 cifs: remove dead size-update blocks in cifs_setattr_unix/nounix
+PZ-EC64DB fs/smb/client modify 972 age 22 cifs: add cifs_resize_file_locked() to guard fscache_resize_cookie() u
+PZ-97E3E0 fs/smb/client modify 1209 age 227 smb: client: change server->smbd_conn only under server->srv_lock
+PZ-87F81C fs/smb/client modify 1202 age 813 smb: client: don't use read data that failed signature verification
+PZ-5F5934 fs/smb/client modify 960 age 5 cifs: fix time_last_write stamp placement in setattr/truncate paths
+PZ-5A4C71 fs/smb/client modify 1220 age 303 smb: smbdirect: don't post a partial PDU after a send error
+PZ-845897 fs/smb/client modify 1037 age 434 smb: client: validate absolute native symlink targets before NT fixups
+PZ-D15F99 fs/smb/client modify 1136 age 758 smb: client: require stable pages for SMB compression
+PZ-35FD0D fs/smb/client modify 1177 age 273 smb: client: don't give up writeback on the first replayable error
+PZ-7BFF46 fs/smb/client modify 1067 age 763 smb: client: discard post-EOF pagecache when extending a file via copy
+PZ-24D992 fs/smb/client add-only 928 age 126 smb: client: fix busy dentry warning on unmount after DIO
+PZ-23F0EC fs/smb/client modify 1210 age 227 smb: client: pass server to smbd_get_parameters()
+PZ-8C90C2 fs/smb/client modify 1061 age 538 smb: client: preserve create-context parsing errors
+PZ-DF4A84 fs/smb/client modify 944 age 5 smb: client: reject overlapping data areas in SMB2 responses
+PZ-3415E2 fs/smb/client modify 1090 age 311 smb: client: log the selected security type on session setup failure
+PZ-631723 fs/smb/client modify 921 age 522 smb: client: preserve leading slash for POSIX absolute symlink targets
+PZ-1CCEE4 fs/smb/client modify 1192 age 576 smb: client: flush deferred handles of other names before a hard link 
+PZ-5B529C fs/smb/client modify 1072 age 763 smb: client: drain and invalidate before server-side copy/clone
+PZ-6F1872 fs/smb/client modify 1011 age 167 smb: client: fix multiuser mount with krb5
+PZ-767E77 fs/smb/client add-only 1200 age 259 smb: client: fix busy dentry on unmount from persistent handle reopen
+PZ-EC07B4 fs/smb/client modify 978 age 551 smb/client: preserve open info type across compound queries
+PZ-1269BC fs/smb/client modify 1075 age 763 smb: client: distinguish real EOF from a stale remote_i_size on read
+PZ-EF7814 fs/smb/client add-only 991 age 319 cifs: clear tcon after cifsFileInfo_put() in cifs_file_set_size()
+PZ-C8C78D fs/smb/client add-only 971 age 22 cifs: use cifs_invalidate_cache() in cifs_do_truncate() for O_TRUNC
+PZ-31662B fs/smb/client add-only 967 age 191 smb: client: set replay flag on the read send-error retry path
+PZ-7C367A fs/smb/client modify 1013 age 325 cifs: don't update i_size in cifs_do_truncate without a cached handle
+PZ-51C7DB fs/smb/client modify 1053 age 472 smb: client: fix reparse buffer bounds in cifs_query_reparse_point()
+PZ-C203C0 fs/smb/client modify 1212 age 227 smb: client: don't use server->smbd_conn without a reference or lock
+PZ-E1D47F fs/smb/client modify 1179 age 273 smb: client: don't spend read retries on reads cut short by a reconnec
+PZ-7AADC7 fs/smb/client modify 1199 age 259 smb: client: fix busy dentry and inode on unmount from late oplock bre
+PZ-4BCD1D fs/smb/client add-only 965 age 130 smb/client: return EOPNOTSUPP for unsupported O_TMPFILE
+PZ-77E430 fs/smb/client modify 1169 age 423 smb: client: fix OOB write when compounding SMB2_IOCTL with encryption
+PZ-1C8481 fs/smb/client modify 939 age 18 smb/client: refresh allocation size after duplicate extents
+PZ-E244A5 fs/smb/client modify 1211 age 227 smb: client: pass server to smbd_register_mr()
+PZ-5122DC fs/smb/client modify 1049 age 400 smb: client: reject short Next offsets in parse_server_interfaces()
+PZ-62894E fs/smb/client modify 964 age 242 smb: client: fix SMB1 TRANS2 multi-response truncation in SendReceive(
+PZ-1F5BF3 fs/smb/client modify 1188 age 589 smb: client: don't replay handle reopens inside SMB2_open()
+PZ-45EE95 fs/smb/client modify 1176 age 273 smb: client: let umount -f abort retried reads and writes
+PZ-9D9030 io_uring modify 1188 age 36 io_uring: only wait for in-flight requests if the closing task uses th
+PZ-3C5498 io_uring modify 1162 age 225 io_uring/bpf-ops: clear bpf_ctx while submitting SQEs
+PZ-F80F27 io_uring modify 1054 age 740 io_uring/net: let io_recv_buf_select return the length of the buffer r
+PZ-A12465 io_uring modify 1094 age 360 io_uring/waitid: own the request before clearing ->head
+PZ-DE5B35 io_uring modify 1068 age 148 io_uring/net: populate CONNECT filter fields for 24-byte sockaddr_in6
+PZ-83B6C6 io_uring modify 1170 age 470 io_uring/net: fix multishot recv length limit accounting
+PZ-0E148C io_uring modify 1217 age 268 io_uring/bpf-ops: only let the registering link unregister
+PZ-694D1F io_uring modify 1157 age 7 io_uring: keep the drain active when a deferred drain request is start
+PZ-7CBBA1 io_uring add-only 1118 age 414 io_uring/register: don't wrap 32b CQEs when resizing
+PZ-86E38A io_uring modify 1145 age 785 io_uring/wait: wake real-time waiters from hard interrupt context
+PZ-F04F7D io_uring add-only 1127 age 781 io_uring/napi: don't busy poll past an expired timeout
+PZ-152B12 io_uring modify 1068 age 392 io_uring/fdinfo: ignore IORING_CQE_F_32 in last CQ array slot
+PZ-A68AF9 io_uring modify 1005 age 514 io_uring/rsrc: fix folio size overflow in io_vec_fill_bvec()
+PZ-3EC12F io_uring modify 1138 age 0 io_uring/timeout: don't put a sequence target behind the last flush
+PZ-564BCB io_uring modify 1063 age 461 io_uring/cmd_net: end TX_TIMESTAMP multishot when the CQ is full
+PZ-EB8793 io_uring add-only 1211 age 254 io_uring/bpf-ops: validate loop_step before registration
+PZ-996448 io_uring modify 1000 age 28 io_uring: fix dangling iovec after provided-buffer bundle grow failure
+PZ-7DC174 io_uring modify 1058 age 389 io_uring: only post the dummy skip CQE on CQE_MIXED rings
+PZ-C9BA50 io_uring add-only 1143 age 40 io_uring/net: keep recv buffer select length within MAX_RW_COUNT
+PZ-8A6294 io_uring modify 1018 age 90 io_uring/rsrc: reject overflowing regvec bvec byte counts
+PZ-31BEAE io_uring modify 1179 age 4 io_uring/sqpoll: don't set IO_SQ_THREAD_SHOULD_STOP on thread exit
+PZ-4522F9 io_uring modify 1216 age 54 io_uring/dma-buf: release the I/O context before the target file
+PZ-FB7E4E io_uring modify 1027 age 638 io_uring/memmap: account the pages a compound region really uses
+PZ-C4CC58 io_uring modify 1059 age 389 io_uring: fix free entry check for 32b CQEs on CQE32 rings
+PZ-472276 io_uring modify 1091 age 8 io_uring/dma-buf: don't fail fixed buffers without dma-buf support
+PZ-13B653 io_uring add-only 1082 age 647 io_uring/memmap: fix non-compound alloc fallback with memcg accounting
+PZ-89A236 io_uring modify 1001 age 420 io_uring/futex: don't mark futex wake requests as inflight
+PZ-DE33DF io_uring modify 1103 age 510 io_uring/io-wq: don't go to sleep on pending work
+PZ-A1C2AD io_uring modify 1187 age 21 io_uring: add feature flag for dma-buf support
+PZ-359575 io_uring add-only 1057 age 227 io_uring/bpf_filter: mark source as COW when cloning filters
+PZ-1E9C46 io_uring modify 1154 age 272 io_uring/net: mask socket type with SOCK_TYPE_MASK in io_socket_bpf_po
+PZ-32DB69 io_uring add-only 1061 age 190 io_uring: initialize task context before running the BPF loop
+PZ-3FAF78 io_uring modify 1016 age 259 io_uring/zcrx: don't clear master_ctx from the import path
+PZ-FB209C io_uring modify 1214 age 577 io_uring/zcrx: don't sync dma-bufs
+PZ-C157FD io_uring modify 1220 age 837 io_uring/rsrc: don't coalesce folios that don't fit in a bvec
+PZ-1E751A io_uring add-only 1069 age 389 io_uring: check for room before posting the dummy skip CQE
+PZ-D3D223 io_uring modify 1117 age 358 io_uring: don't split 128b SQEs at the SQPOLL cap
+PZ-D6F979 io_uring modify 1028 age 356 io_uring/uring_cmd: don't skip completion for a synchronous multishot 
+PZ-2B6D8A io_uring modify 1067 age 245 io_uring/register: don't exempt disabled rings from task restrictions
+PZ-781DF1 io_uring modify 1163 age 300 io_uring: free the task context after a grace period
+PZ-5B5FF4 io_uring modify 1171 age 1 io_uring/sqpoll: don't attach to a thread that is canceling
+PZ-E5B5D0 io_uring modify 1070 age 130 io_uring/rsrc: fix accounting for cloned buffers with huge pages
+PZ-26BE30 io_uring modify 1198 age 798 io_uring/io-wq: apply the current cpuset to new workers
+PZ-BA0287 io_uring add-only 1001 age 26 io_uring: restore RCU read section in io_req_local_work_add()
+PZ-7E9655 io_uring modify 1141 age 3 io_uring/poll: don't loop on HUP with multiple references
+PZ-FFE02F io_uring modify 1102 age 124 io_uring/mpscq: disable preemption while pushing
+PZ-27619C io_uring modify 1003 age 7 io_uring/kbuf: free the replaced iovec after a successful grow
+PZ-97F42B io_uring modify 1060 age 389 io_uring: zero big_cqe for aux CQEs on CQE32 rings
+PZ-98DE31 io_uring modify 1017 age 174 io_uring: preserve task restrictions across exec
+PZ-DFBCCB io_uring modify 1002 age 420 io_uring/futex: only mark private futex waits as inflight
+PZ-1BC84F io_uring modify 1147 age 526 io_uring: end the drain when the drain request completes
+PZ-2FD70A io_uring modify 1119 age 716 io_uring/register: handle index wrap when resizing
+PZ-13C5BB io_uring modify 1100 age 124 io_uring: don't lose the DEFER_TASKRUN wake up
+PZ-DCFDF2 io_uring add-only 1050 age 351 io_uring/query: cap user size passed to copy_struct_to_user
+PZ-37AD17 io_uring add-only 1005 age 122 io_uring/bpf-ops: reject re-registration of an already-bound ops
+PZ-28AF4C io_uring modify 1066 age 654 io_uring/kbuf: don't charge provided buffer rings to RLIMIT_MEMLOCK
+PZ-FCEACD io_uring modify 1121 age 417 io_uring/fdinfo: fix CQE dump of CQE32 rings
+PZ-F3815B io_uring add-only 1004 age 500 io_uring/cmd: fix iovec leak when the async cmd is not recycled
+PZ-B52DFC io_uring add-only 1155 age 262 io_uring/register: enforce per-task restrictions in io_uring_register_
+PZ-9913F4 io_uring modify 1125 age 781 io_uring/wait: no early -ETIME if min_wait finds work
+PZ-7DA618 io_uring modify 1055 age 741 io_uring/net: don't overconsume buffers when using MSG_TRUNC
+PZ-EF74C2 io_uring modify 1124 age 162 io_uring/timeout: use the right clock for ABS updates
+PZ-E19712 io_uring add-only 1208 age 58 io_uring: drop cached task refs on ring release
+PZ-27D027 io_uring modify 1131 age 542 io_uring/openclose: keep the lock in io_pipe_fixed()
+PZ-2EE4B7 io_uring modify 1128 age 605 io_uring/zcrx: fix buffer offsets in areas above 4GB
+PZ-4CA497 io_uring modify 1062 age 588 io_uring/zcrx: requeue multishot receives stopped by a local resource
+PZ-96F443 io_uring modify 1190 age 46 io_uring: don't run canceled local work from a foreign mm on release
+PZ-C1EE4E io_uring modify 1104 age 255 io_uring/io-wq: don't strand work when a worker exits
+PZ-4AC1C2 io_uring add-only 1116 age 414 io_uring: drop the CQE cache if a refill fails
+PZ-958C07 io_uring modify 1205 age 198 io_uring/timeout: hold timeout_lock for the link splice
+PZ-A2D933 io_uring add-only 1013 age 384 io_uring/net: initialize mshot_len for send
+PZ-50F719 io_uring modify 1120 age 358 io_uring/register: keep 128b SQEs intact on resize
+PZ-0ED7F8 io_uring modify 1065 age 654 io_uring: do not charge the SQ/CQ rings to RLIMIT_MEMLOCK
+PZ-F37ABF io_uring modify 1215 age 301 io_uring: enforce task restrictions on blind MSG_RING
+PZ-38139D io_uring modify 1219 age 832 io_uring/net: recheck buffer exhaustion after bundled receives
+PZ-76F5C8 io_uring modify 1133 age 429 io_uring/net: don't retry recv on uncommitted buffers
+PZ-4CE8D5 io_uring modify 1056 age 377 io_uring/rw: keep CQE flags on iopoll requests when adding kbuf flags
+PZ-AB1BC4 io_uring add-only 1201 age 646 io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer put
+PZ-FBF3F9 io_uring modify 1101 age 124 io_uring/cancel: rearm local work wake up before sleep
+PZ-D5F975 net/mptcp modify 396 age 28 mptcp: being below memory limit is a likely() condition
+PZ-8CD149 net/mptcp modify 364 age 240 mptcp: fix stale skb->sk reference on subflow close
+PZ-E4AF94 net/mptcp modify 444 age 370 mptcp: arm the rtx timer if a push leaves data behind
+PZ-47D6CE net/mptcp modify 431 age 649 mptcp: leave an orphan's DATA_FIN to the worker
+PZ-E7918F net/mptcp add-only 441 age 378 mptcp: reclaim forward memory after coalescing skbs
+PZ-D3AE9C net/mptcp modify 397 age 28 mptcp: avoid pruning for OoW data
+PZ-0FC6EF net/mptcp add-only 372 age 254 mptcp: reclaim forward-allocated memory on RX path errors
+PZ-0A217E net/mptcp modify 451 age 795 mptcp: stop resending data to a peer that fell back
+PZ-9B1DAA net/mptcp modify 425 age 359 mptcp: fix dummy mapping of overlapping segments
+PZ-FFEBAB net/mptcp modify 445 age 389 mptcp: reset the subflow on abort after fallback
+PZ-FEAA2C net/mptcp modify 399 age 707 mptcp: avoid unneeded actions on subflow reset
+PZ-A005C8 net/mptcp modify 398 age 673 mptcp: return sk_wait_data() errors from recvmsg()
+PZ-A2B64D net/mptcp modify 403 age 778 mptcp: fix subflow bitfield misuse
+PZ-16545F net/mptcp modify 442 age 378 mptcp: don't charge a shared page twice at accept()
+PZ-9F0734 net/mptcp modify 443 age 378 mptcp: don't charge the backlog twice at accept()
+PZ-5CE6C5 net/mptcp modify 394 age 680 mptcp: remove unneeded READ_ONCE() annotation
+PZ-8F345C net/mptcp modify 452 age 795 mptcp: don't resend data acked without MPTCP opts
+PZ-FC8D0A net/mptcp modify 365 age 49 mptcp: fix BUILD_BUG_ON on legacy ARM config
+PZ-6AA199 net/mptcp modify 435 age 437 mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+PZ-9582AC net/sched modify 348 age 686 net_sched: sch_fq: fix pacing delay underflow with pacing offload
+PZ-CC260C net/sched add-only 432 age 232 net: sched: prevent scheduling deactivated qdiscs
+PZ-D6328A net/sched add-only 445 age 586 bpf: net_sched: Defer bpf_kfree_skb() to irq_work with irqs off
+PZ-7E7B45 net/sched modify 397 age 34 net/sched: sch_codel: match the no-drop threshold to the packet size
+PZ-209811 net/sched modify 368 age 11 net/sched: fq: clamp quantum and initial_quantum in change path
+PZ-0B7E81 net/sched modify 327 age 146 net/sched: sch_cake: skip clearing unused tins during rate adjustment
+PZ-E1D999 net/sched modify 445 age 320 net/sched: sch_cake: use rcu_dereference_bh() in the cake_mq sync loop
+PZ-17D9BA net/sched add-only 430 age 733 net/sched: act_api: inherit filter offload flags only on new actions
+PZ-09393D net/sched modify 384 age 673 net/sched: cls_u32: fix manual hash table handle IDR aliasing
+PZ-814CF5 net/sched modify 320 age 3 net/sched: sch_teql: move rcu_read_lock()/spin_lock() from _bh variant
+PZ-9765A7 net/sched modify 435 age 120 net/sched: sch_teql: fix slaves_lock IRQ deadlock
+PZ-D6BCA6 net/sched modify 396 age 34 net/sched: fq_codel: match the no-drop threshold to the packet size
+PZ-78492A net/sched modify 370 age 695 net/sched: sfq: clamp quantum in change path
+PZ-22AA53 net/sched modify 372 age 408 net/sched: dualpi2: clamp psched_mtu at all call sites
+PZ-B1E4A2 net/sched add-only 448 age 496 net/sched: dualpi2: refresh head timestamps after trimming
+PZ-02F9CF net/sched add-only 358 age 171 net/sched: sch_teql: restore skb->dev on the slave failure path
+PZ-CF5A57 net/sched modify 404 age 67 net/sched: cls_bpf: accept dev-bound programs on shared blocks
+PZ-26B14C net/sched modify 388 age 456 net/sched: fix potential stack infoleak in em_text_dump()
+PZ-4AB459 fs/ext4 add-only 642 age 329 ext4: refuse encryption when block size > page size
+PZ-7B5263 fs/ext4 add-only 588 age 103 ext4: skip tail block zeroing for inline data files
+PZ-0D8202 fs/ext4 modify 735 age 423 ext4: preserve force-fsck requests across unmount
+PZ-F9D9B1 fs/ext4 modify 688 age 805 ext4: clear journal restart indication after inserting extent
+PZ-769C77 fs/ext4 modify 560 age 427 ext4: avoid tail write_begin walk for uptodate folios
+PZ-C0271D fs/ext4 modify 726 age 497 ext4: fix folio reference leak in mpage_submit_partial_folio()
+PZ-39A94A fs/ext4 modify 738 age 39 ext4: add inode to orphan list before extent conversion
+PZ-C98CAF fs/ext4 add-only 707 age 303 ext4: save converted extent before merging
+PZ-0E9AD3 fs/ext4 modify 605 age 388 ext4: fix transaction overflow during writeback
+PZ-6FB0B4 fs/ext4 modify 717 age 747 ext4: reject atomic writes on inodes that can't do direct I/O
+PZ-5B7CEB fs/ext4 modify 681 age 265 fsverity: Set S_VERITY only after rollback is no longer possible
+PZ-E9DA13 fs/ext4 modify 710 age 361 ext4: Fix maximum orphan file size check
+PZ-0B5CA6 fs/ext4 add-only 711 age 359 ext4: do not accept rec_len 0 for block sizes below 64k
+PZ-4B926A fs/ext4 modify 740 age 240 ext4: do not report inline conversion allocation failures as fs errors
+PZ-9FF903 fs/ext4 modify 597 age 307 ext4: fix incorrect function call when initializing s_resgid
+PZ-94C971 fs/ext4 add-only 643 age 329 ext4: reject encrypted inodes when block size > page size
+PZ-8EAD58 fs/ext4 modify 599 age 402 ext4: protect WRITE_ZEROES written extents with orphan list
+PZ-629464 fs/ext4 modify 624 age 694 ext4: reject delalloc to nodelalloc before applying remount options
+PZ-94209F fs/ext4 add-only 580 age 491 ext4: clear error before retrying inode xattr space fallback
+PZ-53193B fs/ext4 modify 730 age 227 ext4: skip eof zeroing when the zero range covers the eof block
+PZ-0F5571 fs/ext4 modify 706 age 303 ext4: Fix sparse warning in extents kunit test when EXT4_KUNIT_TESTS=m
+PZ-D6F185 fs/ext4 add-only 774 age 1 ext4: set s_user_ns in the KUnit tests' fake superblocks
+PZ-783161 fs/ext4 modify 622 age 377 ext4: only update tune mount options when requested
+PZ-A0DA10 fs/ext4 add-only 593 age 394 ext4: zero out whole block for clean edges in WRITE_ZEROES
+PZ-018FD9 fs/ext4 modify 594 age 394 ext4: write back partial-zeroed edges in WRITE_ZEROES
+PZ-4992CA fs/ext4 add-only 720 age 495 ext4: complete dropbehind writeback in task context
+PZ-8B0229 fs/ext4 modify 620 age 24 ext4: Avoid entering writeback paths during fastcommit replay
+PZ-CFFE9A fs/ext4 add-only 739 age 39 ext4: initialize map->m_pblk in ext4_da_map_blocks()
+PZ-2AEB59 fs/ext4 modify 689 age 749 fs: validate atomic writes after O_APPEND and limits
+PZ-F697CC fs/ext4 modify 736 age 39 ext4: return 0 instead of stale ret in ext4_iomap_writepages()
+PZ-6E1F8C fs/ext4 modify 634 age 513 ext4: fix orig_mlen initialization in ext4_map_blocks()
+PZ-3A7CA0 net/netfilter modify 573 age 31 netfilter: nf_conntrack_expect: add and use nf_ct_expect_related_pair(
+PZ-31FF11 net/netfilter modify 557 age 222 netfilter: flowtable: use dst in this direction when pushing IPIP head
+PZ-4B3D61 net/netfilter modify 661 age 9 netfilter: nf_tables: remove leftover set_update_list
+PZ-9027CA net/netfilter modify 629 age 10 netfilter: conntrack: always lower timeout for non-closing RST packets
+PZ-554289 net/netfilter modify 571 age 91 netfilter: xt_physdev: masks are not c-strings
+PZ-4A9041 net/netfilter modify 591 age 7 ipvs: return the csum validation for forward hook
+PZ-89D394 net/netfilter modify 568 age 2 netfilter: flowtable: use correct direction to set up tunnel route
+PZ-CED2F3 net/netfilter modify 695 age 87 netfilter: nfnetlink: Fix for interrupted hook dumps
+PZ-F6F1FD net/netfilter add-only 759 age 244 netfilter: nfnetlink_queue: drain cleanup work on netns exit
+PZ-83C717 net/netfilter add-only 586 age 21 netfilter: xt_tcpmss: extend checkentry to ipv6
+PZ-FB0CA8 net/netfilter modify 650 age 58 netfilter: ctnetlink: do not expose expectation DEAD flag
+PZ-292398 net/netfilter modify 691 age 62 netfilter: nft_payload: restrict checksum offsets to known values
+PZ-ED9048 net/netfilter modify 558 age 160 netfilter: flowtable: IPIP tunnel hardware offload is not yet support
+PZ-F96611 net/netfilter add-only 690 age 107 netfilter: flowtable: restore ieee80211 forward path
+PZ-EBB1DD net/netfilter modify 649 age 7 netfilter: nf_conntrack_expect: consolidate check for insertion of dea
+PZ-E033CF net/netfilter modify 681 age 66 netfilter: ipset: do not update comments from kernel-side adds
+PZ-C15B6F net/netfilter modify 548 age 161 netfilter: nft_set_rbtree: get command skips end element with open int
+PZ-DAFFD3 net/netfilter add-only 687 age 43 netfilter: nft_set_rbtree: skip transaction elements during GC
+PZ-567F2F net/netfilter modify 744 age 27 ipvs: honor the overload state and do not enter it forever
+PZ-3DCAFF net/netfilter modify 743 age 32 ipvs: read flags and seqs in master atomically
+PZ-8EBC9D net/netfilter modify 647 age 17 netfilter: ipset: remove need to allocate memory on delete operations
+PZ-68E556 net/netfilter modify 559 age 222 netfilter: flowtable: support IPIP tunnel with direct xmit
+PZ-1DA07B net/netfilter modify 679 age 175 netfilter: ctnetlink: fix suspicious RCU usage in expect_iter_name
+PZ-DE1875 net/netfilter modify 692 age 69 ipvs: fix more races around the overload flag
+PZ-C0DF63 net/netfilter modify 576 age 141 ipvs: adjust double hashing when fwd method changes
+PZ-83EAF9 net/netfilter add-only 547 age 10 netfilter: nfnetlink_cthelper: cap to maximum number of expectation pe
+PZ-7ED740 net/netfilter modify 695 age 269 netfilter: nft_set_rbtree: narrow down range completion to anonymous s
+PZ-4B88EB net/netfilter modify 672 age 475 netfilter: nf_tables: fix device name and prefix match in hook lookup
+PZ-902F97 net/netfilter add-only 660 age 9 netfilter: nf_tables: set on dead bit when performing early element re
+PZ-CAE654 net/netfilter add-only 732 age 654 netfilter: flowtable: extend ct timeout of offloaded GRE flows

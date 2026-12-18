@@ -1,0 +1,22 @@
+{
+ "case": "RG-EE851C",
+ "arm": "fixonly",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"sha\": \"\", \"subject\": \"\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T12:18:47.543078+00:00",
+  "seconds": 5.0,
+  "prompt_tokens": 2131,
+  "completion_tokens": 221,
+  "reasoning_tokens": 204,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "1f9ec9a3d1f66194fe7a884db311dcea6aec9f29229c9df8b9f4055f6dcdddac"
+ },
+ "shown": [],
+ "est_tokens": 2046,
+ "n_commits": 0
+}

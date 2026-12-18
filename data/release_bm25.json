@@ -1,0 +1,342 @@
+{
+"RB-0ADEF9": {
+"rank": 5,
+"n": 11662,
+"in64k": true
+},
+"RB-EC26BF": {
+"rank": 0,
+"n": 365,
+"in64k": true
+},
+"RB-D231CB": {
+"rank": 1,
+"n": 11662,
+"in64k": true
+},
+"RB-3441BC": {
+"rank": 2,
+"n": 535,
+"in64k": true
+},
+"RB-23880E": {
+"rank": 4,
+"n": 11662,
+"in64k": true
+},
+"RB-2E199D": {
+"rank": 231,
+"n": 11662,
+"in64k": true
+},
+"RB-BBF266": {
+"rank": 0,
+"n": 615,
+"in64k": true
+},
+"RB-7C8BE5": {
+"rank": 1,
+"n": 15267,
+"in64k": true
+},
+"RB-04CCB2": {
+"rank": 0,
+"n": 11662,
+"in64k": true
+},
+"RB-EE851C": {
+"rank": 48,
+"n": 16418,
+"in64k": true
+},
+"RB-8F78B0": {
+"rank": 1,
+"n": 15267,
+"in64k": true
+},
+"RB-0D1ED8": {
+"rank": 238,
+"n": 15267,
+"in64k": true
+},
+"RB-576531": {
+"rank": 0,
+"n": 15267,
+"in64k": true
+},
+"RB-A6E27E": {
+"rank": 3854,
+"n": 15267,
+"in64k": false
+},
+"RB-DB1F74": {
+"rank": 13,
+"n": 15267,
+"in64k": true
+},
+"RB-534D8D": {
+"rank": 2343,
+"n": 15267,
+"in64k": false
+},
+"RB-10FA15": {
+"rank": 108,
+"n": 540,
+"in64k": true
+},
+"RB-FD8249": {
+"rank": 0,
+"n": 15267,
+"in64k": true
+},
+"RB-9D30BF": {
+"rank": 0,
+"n": 15267,
+"in64k": true
+},
+"RB-29D8B6": {
+"rank": 11,
+"n": 15267,
+"in64k": true
+},
+"RB-BD8487": {
+"rank": 0,
+"n": 15267,
+"in64k": true
+},
+"RB-2FB318": {
+"rank": 0,
+"n": 13412,
+"in64k": true
+},
+"RB-8D51BC": {
+"rank": 2,
+"n": 13412,
+"in64k": true
+},
+"RB-C4B652": {
+"rank": 6,
+"n": 13412,
+"in64k": true
+},
+"RB-F6A241": {
+"rank": 14,
+"n": 13412,
+"in64k": true
+},
+"RB-3AE03F": {
+"rank": 0,
+"n": 13412,
+"in64k": true
+},
+"RB-44EFAB": {
+"rank": 148,
+"n": 13412,
+"in64k": true
+},
+"RB-FDBBF9": {
+"rank": 0,
+"n": 275,
+"in64k": true
+},
+"RB-503F71": {
+"rank": 2,
+"n": 13412,
+"in64k": true
+},
+"RB-A7A1B7": {
+"rank": 1,
+"n": 13412,
+"in64k": true
+},
+"RB-713D72": {
+"rank": 51,
+"n": 13412,
+"in64k": true
+},
+"RB-5DD0FD": {
+"rank": 0,
+"n": 13412,
+"in64k": true
+},
+"RB-B2B0C9": {
+"rank": 2,
+"n": 647,
+"in64k": true
+},
+"RB-886DBE": {
+"rank": 2,
+"n": 13412,
+"in64k": true
+},
+"RB-A20A58": {
+"rank": 1165,
+"n": 12996,
+"in64k": false
+},
+"RB-4C5F9E": {
+"rank": 2,
+"n": 12996,
+"in64k": true
+},
+"RB-CB50C2": {
+"rank": 0,
+"n": 14251,
+"in64k": true
+},
+"RB-3FA8FC": {
+"rank": 1,
+"n": 12996,
+"in64k": true
+},
+"RB-7EC69E": {
+"rank": 14,
+"n": 12996,
+"in64k": true
+},
+"RB-DE5412": {
+"rank": 40,
+"n": 12996,
+"in64k": true
+},
+"RB-70DED4": {
+"rank": 15,
+"n": 12996,
+"in64k": true
+},
+"RB-A39C14": {
+"rank": 0,
+"n": 12996,
+"in64k": true
+},
+"RB-B0498D": {
+"rank": 26,
+"n": 12996,
+"in64k": true
+},
+"RB-20DD8F": {
+"rank": 0,
+"n": 12996,
+"in64k": true
+},
+"RB-7C519D": {
+"rank": 0,
+"n": 12996,
+"in64k": true
+},
+"RB-24CDC7": {
+"rank": 0,
+"n": 322,
+"in64k": true
+},
+"RB-169F1C": {
+"rank": 1,
+"n": 322,
+"in64k": true
+},
+"RB-84F40A": {
+"rank": 0,
+"n": 12996,
+"in64k": true
+},
+"RB-2914AB": {
+"rank": 0,
+"n": 459,
+"in64k": true
+},
+"RB-E67CC1": {
+"rank": 3,
+"n": 372,
+"in64k": true
+},
+"RB-DA409B": {
+"rank": 1,
+"n": 372,
+"in64k": true
+},
+"RB-7F036E": {
+"rank": 4112,
+"n": 11588,
+"in64k": false
+},
+"RB-E0ECF7": {
+"rank": 2,
+"n": 190,
+"in64k": true
+},
+"RB-2F6CB9": {
+"rank": 12,
+"n": 380,
+"in64k": true
+},
+"RB-9033A3": {
+"rank": 0,
+"n": 345,
+"in64k": true
+},
+"RB-9CFEC1": {
+"rank": 346,
+"n": 11588,
+"in64k": true
+},
+"RB-9E5C0C": {
+"rank": 1,
+"n": 11588,
+"in64k": true
+},
+"RB-7BA039": {
+"rank": 1,
+"n": 159,
+"in64k": true
+},
+"RB-1AD2BC": {
+"rank": 1,
+"n": 12314,
+"in64k": true
+},
+"RB-2C4676": {
+"rank": 220,
+"n": 12314,
+"in64k": true
+},
+"RB-F9E4B8": {
+"rank": 0,
+"n": 12314,
+"in64k": true
+},
+"RB-842F67": {
+"rank": 205,
+"n": 12314,
+"in64k": true
+},
+"RB-6779B2": {
+"rank": 0,
+"n": 12314,
+"in64k": true
+},
+"RB-415C5D": {
+"rank": 5013,
+"n": 11974,
+"in64k": false
+},
+"RB-85F1DA": {
+"rank": 14,
+"n": 11404,
+"in64k": true
+},
+"RB-9298BC": {
+"rank": 0,
+"n": 11404,
+"in64k": true
+},
+"RB-5D20AA": {
+"rank": 0,
+"n": 11404,
+"in64k": true
+},
+"RB-186DB0": {
+"rank": 4,
+"n": 11404,
+"in64k": true
+}
+}

@@ -1,0 +1,28 @@
+{
+ "case": "PZ-4AB459",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"The fix hardens ext4_set_context() so that setting an fscrypt policy is refused when the filesystem block size exceeds the page size, covering the case where the encrypt feature was enabled on an already-mounted filesystem.\",\"abstain\":true,\"candidates\":[]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:25:39.137259+00:00",
+  "seconds": 95.0,
+  "prompt_tokens": 8435,
+  "completion_tokens": 3797,
+  "reasoning_tokens": 3731,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "c43900c77921fe76000819b0681ee38d911b759bf0be239499345eca509c5a9c"
+ },
+ "shown": [
+  "C6280",
+  "C4420",
+  "C6751",
+  "C2058",
+  "C7639"
+ ],
+ "est_tokens": 7498,
+ "n_commits": 5
+}

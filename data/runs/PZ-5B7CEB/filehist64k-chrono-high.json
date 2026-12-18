@@ -1,0 +1,37 @@
+{
+ "case": "PZ-5B7CEB",
+ "arm": "filehist",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"fsverity_info became visible to concurrent readers before ->end_enable_verity() had finished, and S_VERITY could still be rolled back afterwards.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C9268\",\n      \"quote\": \"+ err = fsverity_set_info(vi);\\n+ if (err) {\\n+ \\tfsverity_free_info(vi);\\n+ \\tgoto rollback;\\n+ }\",\n      \"reason\": \"C9268 moved fsverity_set_info() before ->end_enable_verity() and made S_VERITY, set by the filesystem, the point at which readers start using the verity info. ext4 sets S_VERITY via ext4_set_inode_flags() before ext4_mark_iloc_dirty() has succeeded, and can still roll back afterwards, so concurrent readers can use verity info that is later freed, causing the reported use-after-free.\"\n    \t\n  ,\n    \"confidence\": 0.93\n  }\n] \n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T10:31:44.095510+00:00",
+  "seconds": 15.9,
+  "prompt_tokens": 23429,
+  "completion_tokens": 1439,
+  "reasoning_tokens": 1198,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "ceb8a27626f9747c06f5b2299ecb85919c050fe09a527fd6ab97153f1ffb028a"
+ },
+ "shown": [
+  "C8422",
+  "C9592",
+  "C3240",
+  "C3516",
+  "C9123",
+  "C8181",
+  "C3346",
+  "C2984",
+  "C3740",
+  "C9598",
+  "C1973",
+  "C9268",
+  "C3909",
+  "C9349"
+ ],
+ "est_tokens": 20571,
+ "n_commits": 14
+}
