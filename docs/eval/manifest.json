@@ -4082,7 +4082,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"
@@ -4094,29 +4096,38 @@
 "arm": "bm25256k",
 "calls": 1,
 "case": "RG-10FA15",
-"completion_tokens": null,
+"completion_tokens": 22924,
+"confidence": 0.4,
 "effort": "high",
-"error": "network: Server disconnected without sending a response.",
 "est_tokens": 260831,
 "experiment": "dir",
-"finish_reason": null,
+"finish_reason": "stop",
 "hit1": false,
 "hit3": false,
 "hit5": false,
+"invented": 0,
 "model": "subq-savant-1.4",
 "n_commits": 130,
+"picks": [
+"78ab4be549533432d97ea8989d2f00b508fa68d8",
+"e1fca65c826b2e4810c8f9fddddd8f284eda7f5c",
+"4a91a8c30bf409c06d56017e09f4fc58c5d044ce"
+],
 "pool_size": 667,
-"prompt_tokens": null,
-"reasoning_tokens": null,
-"request_sha256": null,
-"seconds": null,
-"started": "2026-12-18T16:01:10.639298+00:00",
-"status": "error",
+"prompt_tokens": 292172,
+"quote_verified": true,
+"reasoning_tokens": 22191,
+"request_sha256": "2187eec4abc0929029a23b059d1bdc6be72cecfabc52d580f7e95bf915fdfc0e",
+"seconds": 327.9,
+"started": "2026-12-18T16:44:43.967694+00:00",
+"status": "ok",
 "strata": [
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"
@@ -4156,7 +4167,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"
@@ -4195,7 +4208,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"
@@ -4233,7 +4248,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"
@@ -4265,7 +4282,9 @@
 "all",
 "bisect mentioned",
 "report does not quote culprit code",
-"BM25-64k input missed the culprit"
+"BM25-64k input missed the culprit",
+"BM25-256k input missed the culprit",
+"every method answered"
 ],
 "truth": [
 "13b7e6a96a005c656d38f3da51581deaf9866375"

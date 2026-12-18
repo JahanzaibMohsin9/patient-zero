@@ -14,7 +14,7 @@ All model calls are to `subq-savant-1.4` with `reasoning_effort: high`, a JSON-s
 <!-- BEGIN:claims -->
 - **Claim.** Given a real user's regression report and every commit to the affected directory with full diffs (a median of 595k tokens, up to 2.7M, in one request), Savant names the commit that kernel developers recorded as the cause first in 51 of 69 regressions (74%), and in its top three in 56.
 - **Claim.** With the same prompt and report but only the 64k tokens BM25 selects, Savant gets 43/69. Paired on the 67 cases where both answered, the whole history is right where the 64k selection is wrong 12 times and the reverse 3 times (exact McNemar p = 0.0352). The gap is evidence coverage: the 64k selection did not contain the culprit in 20 of the 69 cases it answered.
-- **Not claimed: that retrieval cannot catch up.** With four times the budget, BM25 top 256k plus Savant gets 49/69, a statistical tie (5 to 2, p = 0.4531), at 272k tokens instead of 938k. It still lacked the culprit in 6 of the 67 cases it answered. The whole history needs no retriever and no budget choice. Within the directory boundary, which this benchmark takes from the culprit, it contains the answer by construction.
+- **Not claimed: that retrieval cannot catch up.** With four times the budget, BM25 top 256k plus Savant gets 49/69, a statistical tie (6 to 2, p = 0.2891), at 272k tokens instead of 938k. It still lacked the culprit in 7 of the 68 cases it answered. The whole history needs no retriever and no budget choice. Within the directory boundary, which this benchmark takes from the culprit, it contains the answer by construction.
 - **Not claimed: causation.** The answer key is the culprit recorded by the kernel regression tracker. We did not build kernels or rerun any regression test. A prediction is a lead for a developer to confirm, and we claim no bisection steps saved.
 - **Not claimed: a search-free real-world rate.** The directory that bounds each pool comes from the files the culprit touched. All methods share it, so comparisons between them are fair, but absolute rates are those of a user who already knows the affected directory.
 - **Not claimed: long context always wins.** In the two comparison benchmarks, where search has strong signals (a one-line-per-commit list, or a fix that shares its words with its culprit), whole-history reading and 64k BM25 tie.
@@ -70,7 +70,7 @@ Where the 64k selection left the culprit out (20 of 69 regressions), the whole h
 | Method | Top 1 (95% CI) | Top 3 | Top 5 | Answered | Abstained | Culprit in input | Quote verified | Mean input tokens | Mean s |
 |---|---|---|---|---|---|---|---|---|---|
 | **Savant, whole history (1 request)** | **51/69** (74%, 62–83%) | 56/69 | 56/69 | 67/69 | 2 | 69/69 | 55/65 | 937,980 | 209 |
-| Savant on BM25 top 256k tokens | 49/69 (71%, 59–80%) | 53/69 | 53/69 | 67/69 | 3 | 61/69 | 57/64 | 272,068 | 160 |
+| Savant on BM25 top 256k tokens | 49/69 (71%, 59–80%) | 53/69 | 53/69 | 68/69 | 3 | 61/69 | 58/65 | 272,364 | 162 |
 | Savant on BM25 top 64k tokens | 43/69 (62%, 50–73%) | 45/69 | 45/69 | 69/69 | 5 | 49/69 | 60/64 | 74,123 | 159 |
 | Savant on the most recent 64k tokens | 25/69 (36%, 26–48%) | 26/69 | 26/69 | 68/69 | 24 | 27/69 | 39/46 | 74,330 | 153 |
 | Savant, no history (memory check) | 0/69 (0%, 0–5%) | 0/69 | 0/69 | 69/69 | 69 | – | – | 1,393 | 6 |
@@ -82,7 +82,7 @@ Paired, on the cases where both methods answered:
 <!-- BEGIN:dir-paired -->
 | Whole history vs | Pairs | Whole right | Other right | Only whole / only other / same | Difference (95% CI) | Exact McNemar p |
 |---|---|---|---|---|---|---|
-| Savant on BM25 top 256k tokens | 65 | 50 | 47 | 5 / 2 / 58 | +5 pts (−3 to +12) | 0.4531 |
+| Savant on BM25 top 256k tokens | 66 | 51 | 47 | 6 / 2 / 58 | +6 pts (−2 to +15) | 0.2891 |
 | Savant on BM25 top 64k tokens | 67 | 51 | 42 | 12 / 3 / 52 | +13 pts (+3 to +25) | 0.0352 |
 | Savant on the most recent 64k tokens | 66 | 50 | 25 | 26 / 1 / 39 | +38 pts (+26 to +50) | 0.0 |
 | Savant, no history (memory check) | 67 | 51 | 0 | 51 / 0 / 16 | +76 pts (+66 to +87) | 0.0 |
@@ -94,16 +94,16 @@ Paired, on the cases where both methods answered:
 The same cases with less input. Each row is one request per case, restricted to the cases where every method answered, so the rows are directly comparable:
 
 <!-- BEGIN:dir-context -->
-| Input (64 cases where every method answered) | Culprit in input | Top 1 | Top 3 | Mean input tokens | Mean latency, s | Calls per case |
+| Input (65 cases where every method answered) | Culprit in input | Top 1 | Top 3 | Mean input tokens | Mean latency, s | Calls per case |
 |---|---|---|---|---|---|---|
-| Savant on the most recent 64k tokens | 26/64 | 24/64 | 25/64 | 74,261 | 140 | 1 |
-| Savant on BM25 top 64k tokens | 47/64 | 41/64 | 43/64 | 74,099 | 146 | 1 |
-| Savant on BM25 top 256k tokens | 58/64 | 46/64 | 50/64 | 272,438 | 159 | 1 |
-| Savant, whole history (1 request) | 64/64 | 49/64 | 54/64 | 928,380 | 195 | 1 |
+| Savant on the most recent 64k tokens | 27/65 | 25/65 | 26/65 | 74,301 | 138 | 1 |
+| Savant on BM25 top 64k tokens | 47/65 | 41/65 | 43/65 | 74,134 | 148 | 1 |
+| Savant on BM25 top 256k tokens | 58/65 | 46/65 | 50/65 | 272,742 | 162 | 1 |
+| Savant, whole history (1 request) | 65/65 | 50/65 | 55/65 | 928,029 | 194 | 1 |
 <!-- END:dir-context -->
 
 <!-- BEGIN:context-prose -->
-On the 64 cases where all four answered, first-pick accuracy rises with the evidence the model can see: 24 with the latest 64k, 41 with BM25's 64k, 46 with BM25's 256k and 49 with the whole history. The culprit was in the input 26, 47, 58 and 64 times. Retrieval comes close to the whole-history result only at four times a 64k budget. In the 6 cases where even the 256k selection lacked the culprit, the whole history named it first in 2. The cost of reading everything is input size and latency: a mean of 928k tokens and 195 s, against 272k and 159 s.
+On the 65 cases where all four answered, first-pick accuracy rises with the evidence the model can see: 25 with the latest 64k, 41 with BM25's 64k, 46 with BM25's 256k and 50 with the whole history. The culprit was in the input 27, 47, 58 and 65 times. Retrieval comes close to the whole-history result only at four times a 64k budget. In the 7 cases where even the 256k selection lacked the culprit, the whole history named it first in 3. The cost of reading everything is input size and latency: a mean of 928k tokens and 194 s, against 273k and 162 s.
 <!-- END:context-prose -->
 
 ### Subsets
@@ -120,7 +120,7 @@ First-pick hits by subset. "Report quotes culprit code" means that at least one 
 | report does not quote culprit code | 60 | 42/60 | 40/60 | 34/60 | 19/60 | 13/60 |
 | BM25-64k input had the culprit | 49 | 39/49 | 42/49 | 43/49 | 19/49 | 19/49 |
 | BM25-64k input missed the culprit | 20 | 12/20 | 7/20 | 0/20 | 6/20 | 0/20 |
-| BM25-256k input missed the culprit | 6 | 2/6 | 0/6 | 0/6 | 1/6 | 0/6 |
+| BM25-256k input missed the culprit | 7 | 3/7 | 0/7 | 0/7 | 2/7 | 0/7 |
 <!-- END:dir-strata -->
 
 ### Leakage audit
