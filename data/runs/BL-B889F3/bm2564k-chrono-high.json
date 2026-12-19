@@ -1,0 +1,39 @@
+{
+ "case": "BL-B889F3",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"bitland-mifs-wmi is newly bound on the RedmiBook Pro 15 (TM2017), which charges only over USB-C, so the driver's DC-only capability check permanently rejects 'performance'/'balanced-performance', and writes of 'low-power' are not reflected on readback.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C8696\",\n      \"quote\": \"+static int bitland_check_performance_capability(struct bitland_mifs_wmi_data *data)\\n+{\\n+\\t...\\n+\\t/* Full-speed/performance mode requires DC power (not USB-C) */\\n+\\tif (!power_supply_is_system_supplied())\\n+\\t\\treturn -EOPNOTSUPP;\\n+\\n+\\tret = bitland_mifs_wmi_call(data, &input, &output);\\n+\\tif (ret)\\n+\\t\\treturn ret;\\n+\\n+\\tif (output.data[0] != WMI_SYSTEM_AC_CIRCULARHOLE)\\n+\\t\\treturn -EOPNOTSUPP;\",\n      \"reason\": \"This is the commit that introduces bitland-mifs-wmi and its platform_profile handler; before it no platform_profile handler was bound on this machine, which matches the report's 'last good' kernel. The added DC-source gate in bitland_check_performance_capability() rejects the two performance profiles with -EOPNOTSUPP whenever the machine is powered only through USB-C/PD, and the added profile_set path writes the 'low-power' value without ensuring the firmware actually applies it, so the readback stays 'balanced'. No other commit in the history touches this driver.\"\n   \n  ,\n      \"confidence\": 0.9\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T19:10:58.994783+00:00",
+  "seconds": 18.5,
+  "prompt_tokens": 74024,
+  "completion_tokens": 770,
+  "reasoning_tokens": 369,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "c681803c205db3abf41431a0c2e304f4cc79012e429e70b60fb47e11e24bdd6a"
+ },
+ "shown": [
+  "C4406",
+  "C1688",
+  "C4297",
+  "C4583",
+  "C7743",
+  "C1213",
+  "C5465",
+  "C8050",
+  "C5173",
+  "C3961",
+  "C4239",
+  "C8696",
+  "C1950",
+  "C6687",
+  "C3835",
+  "C1390"
+ ],
+ "est_tokens": 66015,
+ "n_commits": 16
+}

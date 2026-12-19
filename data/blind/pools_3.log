@@ -1,0 +1,6 @@
+BL-EA86A7 arch 2244 of 20792 commits from 2026-06-05 | blobs fetched 6067 | culprit in pool False
+BL-5FFA43 drivers/thermal 428 of 428 commits from 2024-08-02 | blobs fetched 0 | culprit in pool True
+BL-0949D0 drivers/gpu/drm 1775 of 20076 commits from 2026-06-17 | blobs fetched 911 | culprit in pool False
+BL-25EA72 drivers 2101 of 45108 commits from 2025-10-09 | blobs fetched 4225 | culprit in pool False
+BL-071C2E mm 2349 of 2810 commits from 2024-11-05 | blobs fetched 3066 | culprit in pool True
+BL-DAFD4C io_uring 1026 of 1026 commits from 2024-08-07 | blobs fetched 0 | culprit in pool True

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patient Zero</title>
-<meta name="description" content="69 real Linux kernel regressions with answer keys from the kernel's regression tracker. SubQ Savant reads a subsystem's whole history, every diff, in one request and names the commit behind the report. Browse every case and compare with retrieval.">
+<meta name="description" content="69 real Linux kernel regressions with answer keys from the kernel's regression tracker. SubQ Savant reads a subsystem's whole history, every commit with its diff, in one request and names the commit behind the report. Browse every case and compare with retrieval.">
 <meta property="og:title" content="Patient Zero: which commit broke it?">
 <meta property="og:description" content="Savant reads a kernel subsystem's whole history in one request and names the commit behind a real regression report. 69 cases, external answer keys, every response published.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +91,26 @@ pre.q{font:12px/1.45 var(--mono);background:var(--panel);border-radius:8px;paddi
 .verdict b{display:block;font-size:14px;margin-bottom:3px}
 .verdict .mk{font:800 14px/1 var(--mono);margin-right:6px}
 .verdict.y .mk{color:var(--emd)}.verdict.x .mk{color:var(--pinkink)}
+.why-tag{display:inline-block;margin:0 0 4px;font:700 11px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:6px}
+.why-tag.right{background:var(--emlt);color:var(--emd)}.why-tag.missing{background:var(--panel);color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--soft)}.why-tag.reason{background:var(--amberlt);color:var(--amber)}.why-tag.failed,.why-tag.rank,.why-tag.control{background:var(--panel);color:var(--soft)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none;font-size:13px}
+.steps li{padding:5px 10px;border-radius:999px;background:var(--panel);color:var(--soft);font-weight:600}
+.steps li.on{background:var(--ink);color:var(--bg)}.steps li.done{background:var(--emlt);color:var(--emd)}
+.lineup{display:grid;gap:8px;margin-top:10px}
+.sus{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.sus:focus-visible,.item:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.sus[aria-checked=true]{border-color:#3d6bff;box-shadow:inset 0 0 0 1px #3d6bff}
+.sus .k{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--panel);font:800 13px/1 var(--mono)}
+.sus[aria-checked=true] .k{background:#3d6bff;color:#fff}
+.sus .s{font-weight:600;overflow-wrap:anywhere}.sus .m{color:var(--soft);font-size:12px;overflow-wrap:anywhere}
+.yourpick{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
+.tiers{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.tiers li{background:var(--card);color:var(--ink);border-radius:8px;padding:8px 10px}
+.tiers .mk{font:800 14px/1 var(--mono);margin-right:6px}
+pre.diff{max-height:460px;overflow:auto;font:12px/1.45 var(--mono);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 0;margin:10px 0 0;white-space:pre}
+pre.diff span{display:block;padding:0 12px}
+pre.diff .a{background:light-dark(#e7f7ee,#0c2a1c)}pre.diff .d{background:light-dark(#fdecef,#2a0f17)}pre.diff .h{background:#ffe066;color:#1a1200;box-shadow:inset 4px 0 0 #d81b52;font-weight:700}
+.playcap{min-height:1.5em;font-size:14px;font-weight:600;margin:6px 0 0}
 .filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 12px}
 .filters label{font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:center}
 select,input[type=search]{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 10px}
@@ -134,7 +154,7 @@ footer{background:#04140d;color:#cfe9dc}
  <div class="wrap">
   <p class="kicker">Patient Zero · built with SubQ Savant</p>
   <h1>A kernel user reports a regression. Which commit broke it?</h1>
-  <p class="lede">Each case is a real Linux regression, and the kernel's regression tracker recorded which commit caused it. Savant receives the user's report and the whole history of the affected code in one request: every commit with its full diff, <span id="tokline">often over a million tokens</span>. It names the commit. The recorded answer stays hidden until you reveal it.</p>
+  <p class="lede">Each case is a real Linux regression, and the kernel's regression tracker recorded which commit caused it. Savant receives the user's report and the whole history of the affected code in one request: every commit with its diff (each diff cut at 24,000 characters, which affects 1.8% of commits), <span id="tokline">often over a million tokens</span>. It names the commit. The recorded answer stays hidden until you reveal it.</p>
   <div class="story" aria-label="How a case works">
    <div><b>01 · REPORT</b>A real bug report from the kernel mailing lists</div>
    <div><b>02 · HISTORY</b>150 to 2,200 commits that could be the cause, each with its diff</div>
@@ -161,6 +181,7 @@ footer{background:#04140d;color:#cfe9dc}
     <div class="seg" role="group" aria-label="Benchmark">
      <button data-exp="dir" aria-pressed="true">Primary: subsystem history with diffs</button>
      <button data-exp="range" aria-pressed="false">Release range, one line per commit</button>
+     <button data-exp="blind" aria-pressed="false" hidden>Blind: scope from the report only</button>
     </div>
    </div>
    <div class="nav">
@@ -169,11 +190,12 @@ footer{background:#04140d;color:#cfe9dc}
     <button id="next">Next →</button>
    </div>
   </div>
-  <div class="seg" role="group" aria-label="Example cases" id="featured" style="margin:-4px 0 16px">
-   <button data-go="RG-9D30BF">Only full history right · 2,000 commits</button>
-   <button data-go="RG-FD8249">Only retrieval right</button>
-   <button data-go="RG-0ADEF9">Both right</button>
-   <button data-go="RG-EE851C">Both wrong</button>
+  <p class="note" style="margin:-6px 0 8px">Three guided cases, each a different scientific outcome. Every one is a real report and a real answer key.</p>
+  <div class="seg" role="group" aria-label="Guided cases" id="featured" style="margin:0 0 16px">
+   <button data-go="RG-9D30BF">1 · Retrieval never saw the culprit</button>
+   <button data-go="RG-7EC69E">2 · Retrieval saw it and missed it</button>
+   <button data-go="RG-9E5C0C">3 · Retrieval wins</button>
+   <button data-go="RG-EE851C">Everyone wrong</button>
   </div>
   <div id="case" aria-live="polite"><p class="note">Loading the case…</p></div>
 
@@ -182,14 +204,14 @@ footer{background:#04140d;color:#cfe9dc}
   <div class="filters">
    <label>Outcome <select id="fOut">
     <option value="">All cases</option>
-    <option value="full">Only full history right</option>
-    <option value="retrieval">Only BM25 64k right</option>
+    <option value="full">Only full history right (vs strongest BM25 run)</option>
+    <option value="retrieval">Only retrieval right (strongest BM25 run)</option>
     <option value="both">Both right</option>
     <option value="neither">Both wrong</option>
     <option value="incomplete">A request failed</option>
    </select></label>
    <label>Report <select id="fBis">
-    <option value="">Any</option><option value="1">Mentions an earlier bisection</option><option value="0">No bisection mentioned</option>
+    <option value="">Any</option><option value="1">Uses the word "bisect"</option><option value="0">Never says "bisect"</option>
    </select></label>
    <input type="search" id="fQ" placeholder="Search titles or paths" aria-label="Search case titles or paths">
    <span class="count" id="count"></span>
@@ -204,6 +226,8 @@ footer{background:#04140d;color:#cfe9dc}
   <p>Every number here is read from <a href="eval/metrics.json">metrics.json</a>, which <code>evaluate.py</code> computes from the saved responses. It needs no key and makes no model calls. In the totals, a failed request counts as a miss. The paired tests use only the cases where both methods answered.</p>
   <div class="seg" role="group" aria-label="Benchmark" id="rexp">
    <button data-r="dir" aria-pressed="true">Primary: subsystem history</button>
+   <button data-r="blind" aria-pressed="false" hidden>Blind: scope from the report</button>
+   <button data-r="control" aria-pressed="false" hidden>Negative control</button>
    <button data-r="range" aria-pressed="false">Release range</button>
    <button data-r="fix" aria-pressed="false">Fix → introducing commit</button>
   </div>
@@ -259,9 +283,10 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
 const pct = (k, n) => n ? Math.round(100 * k / n) + "%" : "–";
 const pts = d => `${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))}`;
-const LABEL = {whole:"Full history", bm25256k:"BM25 256k", bm2564k:"BM25 64k", recent64k:"Latest 64k", fixonly:"No history", "bm25-alone":"BM25 alone", filehist64k:"git log of fixed files", "blame-context":"git blame + context", "blame-bszz":"git blame (B-SZZ)"};
-const LONG = {whole:"Savant · whole history, one request", bm25256k:"Savant · BM25 top 256k tokens", bm2564k:"Savant · BM25 top 64k tokens", recent64k:"Savant · most recent 64k tokens", fixonly:"Savant · report only (memory check)", "bm25-alone":"BM25 ranking alone, no model"};
-let INDEX = [], METRICS = null, EXP = "dir", CUR = null, CASE = null, REVEALED = false, RIGHT = "bm2564k", VIEW = "whole", GEOM = null;
+const SHORT = {bm2564k:"BM25 64k", bm25256k:"BM25 256k", mq256k:"Multi-query", hyb256k:"Hybrid", iter256k:"Iterative", whole:"Full history", recent64k:"Latest 64k"};
+const LABEL = {iter256k:"Iterative 256k", hyb256k:"Hybrid BM25+dense 256k", mq256k:"Multi-query 256k", nocul:"Culprit removed", whole:"Full history", bm25256k:"BM25 256k", bm2564k:"BM25 64k", recent64k:"Latest 64k", fixonly:"No history", "bm25-alone":"BM25 alone", filehist64k:"git log of fixed files", "blame-context":"git blame + context", "blame-bszz":"git blame (B-SZZ)"};
+const LONG = {iter256k:"Savant · iterative: scan all subjects, read 256k it chose", hyb256k:"Savant · hybrid BM25 + embeddings, top 256k", mq256k:"Savant · multi-query BM25 + recency, top 256k", whole:"Savant · whole history, one request", bm25256k:"Savant · BM25 top 256k tokens", bm2564k:"Savant · BM25 top 64k tokens", recent64k:"Savant · most recent 64k tokens", fixonly:"Savant · report only (memory check)", "bm25-alone":"BM25 ranking alone, no model"};
+let INDEX = [], METRICS = null, EXP = "dir", CUR = null, CASE = null, REVEALED = false, RIGHT = "bm2564k", VIEW = "whole", GEOM = null, GUESS = null, LOCKED = false, PLAY = null;
 const getJSON = async u => { const r = await fetch(u); if(!r.ok) throw new Error(u + " " + r.status); return r.json(); };
 const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
@@ -271,12 +296,26 @@ function hero(){
   const M = METRICS.experiments.dir.strata["BM25-64k input missed the culprit"], mw = M.arms.find(x => x.arm === "whole");
   $("#tokline").textContent = `a median of ${fmt(Math.round(A.whole.median_input_tokens / 1000))}k tokens and up to ${(A.whole.max_input_tokens / 1e6).toFixed(1)}M`;
   $("#heroFigs").innerHTML = `
-   <div class="fig"><b>${A.whole.hit1}/${A.whole.scheduled}</b><span>regressions where the first pick from the full history is the recorded culprit (${pct(A.whole.hit1, A.whole.scheduled)}). BM25 top 64k + Savant: ${A.bm2564k.hit1}/${A.bm2564k.scheduled}</span></div>
-   <div class="fig"><b>${p.wins} to ${p.losses}</b><span>cases where only the full history was right, against cases where only retrieval was, over ${P.n} paired cases (exact McNemar p = ${p.mcnemar_p})</span></div>
-   <div class="fig"><b>${mw.hit1} of ${mw.completed}</b><span>cases solved by the full history after the 64k selection had dropped the culprit</span></div>
+   <div class="fig"><b>${A.whole.hit1}/${A.whole.scheduled}</b><span>regressions where the full history's first pick is the recorded culprit (${pct(A.whole.hit1, A.whole.scheduled)}); in ${A.whole.joint1} its quoted evidence is also located in the culprit's diff. BM25 top 64k + Savant: ${A.bm2564k.hit1}</span></div>
+   <div class="fig"><b>${p.wins} to ${p.losses}</b><span>cases only the full history got right, against cases only BM25 64k got right (${P.n} pairs, exact McNemar p = ${p.mcnemar_p})</span></div>
+   ${blindFig()}
    <div class="fig"><b>0/${S.cases}</b><span>named by Savant from the report alone, with no history: the answers come from reading, not memory</span></div>`;
   const B = A.bm25256k, PB = S.paired.find(x => x.b === "bm25256k");
-  if(B) $("#heroNote").innerHTML = `Honest limit: with four times the retrieval budget, BM25 top 256k plus Savant gets ${B.hit1}/${B.scheduled}, a statistical tie with the full history (paired ${PB.hit1.wins} to ${PB.hit1.losses}, p = ${PB.hit1.mcnemar_p}). Even then, the culprit was missing from its input in ${B.truth_missing_answered} of the ${B.completed} cases it answered. The full history needs no retriever or budget. Within the directory, which this benchmark takes from the culprit, it contains the answer by construction. <a href="#results">See the context-size results.</a>`;
+  const C = METRICS.experiments.control && METRICS.experiments.control.strata.all.arms[0];
+  let note = `Honest limits: BM25 top 256k plus Savant gets ${B.hit1}/${B.scheduled}, a statistical tie with the full history (${PB.hit1.wins} to ${PB.hit1.losses}, p = ${PB.hit1.mcnemar_p}), though the culprit was missing from its input ${B.truth_missing_answered} times. `;
+  if(C) note += `With the culprit removed from the history, Savant still named a suspect in ${C.completed - C.abstain} of ${C.completed} cases, so a pick is a lead to check. `;
+  const BL = METRICS.experiments.blind;
+  if(BL){ const ba = Object.fromEntries(BL.strata.all.arms.map(x => [x.arm, x])); note += `On ${BL.strata.all.cases} blind cases scoped from the report alone, the full history ties retrieval (${ba.whole.hit1} right first, BM25 256k ${ba.bm25256k.hit1}). `; }
+  $("#heroNote").innerHTML = note + `<a href="#results">All results, including the blind benchmark.</a>`;
+}
+
+function blindFig(){
+  const E = METRICS.experiments.blind;
+  if(!E) return `<div class="fig"><b>${METRICS.experiments.dir.strata["BM25-64k input missed the culprit"].arms.find(x => x.arm === "whole").hit1}</b><span>cases solved by the full history after the 64k selection had dropped the culprit</span></div>`;
+  const I = E.strata["culprit inside the blind history"], ai = Object.fromEntries(I.arms.map(x => [x.arm, x]));
+  const best = I.arms.filter(x => !["whole", "fixonly", "bm25-alone"].includes(x.arm) && x.calls_per_case).sort((a, b) => b.hit1 - a.hit1 || b.joint1 - a.joint1)[0];
+  const tie = ai.whole.hit1 === best.hit1 ? "A tie, reported as one." : ai.whole.hit1 > best.hit1 ? "" : "Retrieval ahead.";
+  return `<div class="fig"><b>${ai.whole.hit1} vs ${best.hit1}</b><span>right first on the blind benchmark, scoped from the report alone (${I.cases} cases with the culprit in the history): full history vs ${LABEL[best.arm]}. ${tie}</span></div>`;
 }
 
 function filtered(){
@@ -289,7 +328,7 @@ function dot(a, v){
   return `<span class="dot ${cls}" title="${esc(LABEL[a])}: ${what}">${esc(LABEL[a])} ${t}</span>`;
 }
 function renderList(){
-  const L = filtered(), arms = EXP === "dir" ? ["whole","bm2564k","bm25256k","recent64k"] : ["whole","bm2564k"];
+  const L = filtered(), arms = EXP === "dir" ? ["whole","bm2564k","bm25256k","recent64k"] : EXP === "blind" ? ["whole","iter256k","hyb256k","mq256k","bm25256k","bm2564k"] : ["whole","bm2564k"];
   $("#count").textContent = `${L.length} of ${INDEX.filter(c => c.exp === EXP).length} cases`;
   $("#list").innerHTML = L.map(c => `<button class="item" role="listitem" data-id="${c.id}" ${CUR === c.id ? 'aria-current="true"' : ""}>
      <span class="t">${esc(c.title)}</span>
@@ -299,11 +338,12 @@ function renderList(){
 }
 
 async function openCase(id, push = true){
-  CUR = id; REVEALED = false;
+  CUR = id; REVEALED = false; GUESS = null; LOCKED = false; if(PLAY){ clearTimeout(PLAY); PLAY = null; }
   $("#case").innerHTML = `<p class="note">Loading ${esc(id)}…</p>`;
   CASE = await getJSON(`data/case/${id}.json`);
   if(CASE.exp !== EXP){ EXP = CASE.exp; $$("[data-exp]").forEach(b => b.setAttribute("aria-pressed", b.dataset.exp === EXP)); }
-  RIGHT = CASE.methods.bm2564k ? "bm2564k" : Object.keys(CASE.methods).find(a => a !== "whole");
+  RIGHT = CASE.methods.bm25256k ? "bm25256k" : CASE.methods.bm2564k ? "bm2564k" : Object.keys(CASE.methods).find(a => a !== "whole");
+  if(!CASE.lineup) LOCKED = true;
   VIEW = "whole";
   if(push) history.replaceState(null, "", "#case=" + id);
   renderCase(); renderList();
@@ -318,9 +358,9 @@ function givenLine(a, m){
   const parts = [];
   if(a === "bm25-alone") parts.push(`ranks all <b>${fmt(CASE.n)}</b> commits by word overlap with the report`);
   else if(a === "fixonly") parts.push(`<b>the report only</b>, no history`);
-  else parts.push(`<b>${fmt(a === "whole" ? CASE.n : m.seen_n)}</b> of ${fmt(CASE.n)} commits${CASE.exp === "dir" ? ", with diffs" : ", one line each"}`);
+  else parts.push(`<b>${fmt(a === "whole" ? CASE.n : m.seen_n)}</b> of ${fmt(CASE.n)} commits${CASE.exp === "range" ? ", one line each" : a === "iter256k" ? ", with diffs, chosen after reading all " + fmt(CASE.n) + " subjects" : ", with diffs"}`);
   if(m.tokens) parts.push(`<b>${fmt(m.tokens)}</b> input tokens`);
-  if(a !== "bm25-alone") parts.push("1 request");
+  if(a !== "bm25-alone") parts.push(a === "iter256k" ? "2 requests" : "1 request");
   if(m.seconds) parts.push(`${Math.round(m.seconds)} s`);
   if(a !== "whole" && a !== "fixonly" && a !== "bm25-alone" && REVEALED) parts.push(m.truth_in_input ? "culprit was in its input" : "<b>culprit was not in its input</b>");
   return parts.join(" · ");
@@ -328,7 +368,7 @@ function givenLine(a, m){
 function pickHTML(p){
   if(p.invented) return `<div class="pick"><div class="row"><span class="n">${p.rank}</span><div class="s">${esc(p.id)}: an id that was not in its input</div></div></div>`;
   const isT = REVEALED && p.sha === CASE.truth.sha, first = p.rank === 1;
-  const qv = first && p.quote_ok != null ? ` · <span class="tag ${p.quote_ok ? "ok" : "warn"}">${p.quote_ok ? "quote found in this commit" : "quote not verbatim"}</span>` : "";
+  const qv = first && p.quote_ok != null ? ` · <span class="tag ${p.quote_ok ? "ok" : "warn"}">${p.quote_ok ? (p.evidence === "message" ? "quote found in its commit message" : "quoted lines found in its diff") : "quote not located in its diff"}</span>` : "";
   return `<div class="pick ${first ? "first" : ""} ${isT ? "istruth" : ""}"><div class="row"><span class="n">${p.rank}</span><div>
      <div class="s">${esc(p.subject)}${isT ? " · recorded culprit" : ""}</div>
      <div class="m">${esc(p.id)} · ${p.date} · commit #${fmt(p.i + 1)}${p.confidence != null ? " · confidence " + p.confidence : ""}${qv}</div>
@@ -350,49 +390,110 @@ function answerCard(a){
 }
 function verdict(a){
   const m = CASE.methods[a], t = CASE.truth;
-  let y = false, txt;
-  if(["error","missing","unparsed"].includes(m.status)) txt = "The request failed, so it counts as a miss.";
-  else if(a === "fixonly") txt = m.hit1 ? "It named the culprit from memory." : "With no history it could not name the commit, so the answer is not memorised.";
+  let kind = "reason", txt;
+  if(["error","missing","unparsed"].includes(m.status)){ kind = "failed"; txt = "The request failed, so it counts as a miss."; }
+  else if(a === "fixonly"){ kind = m.hit1 ? "right" : "control"; txt = m.hit1 ? "It named the culprit from memory." : "With no history it did not name the commit. This argues against memorisation but cannot rule it out."; }
   else {
     const r = m.picks.findIndex(p => p.sha === t.sha), br = CASE.methods["bm25-alone"]?.truth_rank;
-    if(m.hit1){ y = true; txt = "Accepted: its first pick is the recorded culprit." + (m.picks[0].quote_ok === true ? " The quote is found in that commit." : m.picks[0].quote_ok === false ? " The quote is not verbatim, so the citation is not verified." : ""); }
-    else if(a === "bm25-alone") txt = `Rejected: BM25 ranked the culprit #${fmt(m.truth_rank)} of ${fmt(CASE.n)}.`;
-    else if(m.truth_in_input === false) txt = `Rejected: the culprit was not among the ${fmt(m.seen_n)} commits it was given${br ? ` (BM25 ranked it #${fmt(br)})` : ""}, so it could not be found.`;
-    else if(!m.picks.length) txt = "Rejected: it abstained, although the culprit was in its input.";
-    else txt = r > 0 ? `Rejected: the culprit is its pick #${r + 1}, not its first.` : "Rejected: the culprit was in its input, but it named other commits.";
+    if(t.outside && a !== "bm25-alone"){
+      const c0 = m.picks[0]?.confidence;
+      if(!m.picks.length || m.abstain){ kind = "right"; txt = "The culprit is outside the history it was given (older, or in another directory), and it abstained: the right call."; }
+      else { kind = "missing"; txt = `The culprit is outside the history it was given (older, or in another directory). It still named a commit${c0 != null ? ` with confidence ${c0}` : ""}${c0 != null && c0 >= 0.7 ? ": a confident wrong answer" : ""}.`; }
+    }
+    else if(m.hit1){ kind = "right"; txt = "Its first pick is the recorded culprit." + (m.picks[0].quote_ok === true ? " Its quoted lines are in the culprit's diff." : m.picks[0].quote_ok === false ? " But its quote could not be located in the diff, so the citation is unverified." : ""); }
+    else if(a === "bm25-alone"){ kind = "rank"; txt = m.truth_rank == null ? `The culprit is not among the ${fmt(CASE.n)} candidates, so BM25 cannot rank it.` : `BM25 ranked the culprit #${fmt(m.truth_rank)} of ${fmt(CASE.n)}.`; }
+    else if(m.truth_in_input === false){ kind = "missing"; txt = `The culprit was not among the ${fmt(m.seen_n)} commits it was given${br ? ` (BM25 ranked it #${fmt(br)})` : ""}. No reasoning could have found it.`; }
+    else if(!m.picks.length) txt = "It abstained, although the culprit was in its input.";
+    else txt = r > 0 ? `The culprit was in its input; it ranked it #${r + 1}, not first.` : "The culprit was in its input, but it named other commits.";
   }
-  return `<div class="verdict ${y ? "y" : "x"}"><b><span class="mk">${y ? "✓" : "✗"}</span>${esc(LONG[a])}</b>${txt}</div>`;
+  const lab = {right: t.outside && a !== "fixonly" ? "Abstained" : "Right", missing: "Evidence missing", reason: "Reasoning miss", failed: "Request failed", rank: "Ranked too low", control: "Memory control"}[kind];
+  return `<div class="verdict ${kind === "right" ? "y" : "x"}"><span class="why-tag ${kind}">${lab}</span><b><span class="mk">${kind === "right" ? "✓" : "✗"}</span>${esc(LONG[a])}</b>${txt}</div>`;
+}
+const qnorm = l => l.replace(/\\t/g, "\t").replace(/^[+\- ]/, "").replace(/\s+/g, " ").trim();
+function diffHTML(){
+  const t = CASE.truth, marks = new Set();
+  for(const m of Object.values(CASE.methods)) for(const p of (m.picks || [])) if(p.sha === t.sha && p.quote)
+    for(const l of p.quote.replace(/\\n/g, "\n").split("\n")){ const q = qnorm(l); if(q.length > 2 && !/^(\.\.\.|…)$/.test(q)) marks.add(q); }
+  let hits = 0, first = -1;
+  const body = CASE.truth_diff.split("\n").map((l, j) => {
+    const sign = l[0], h = (sign === "+" || sign === "-" || sign === " ") && !/^(\+\+\+|---)/.test(l) && marks.has(qnorm(l));
+    if(h){ hits++; if(first < 0) first = j; }
+    const cls = h ? "h" : sign === "+" && !l.startsWith("+++") ? "a" : sign === "-" && !l.startsWith("---") ? "d" : "";
+    return `<span class="${cls}" ${h && first === j ? 'id="firsthl"' : ""}>${esc(l) || " "}</span>`;
+  }).join("");
+  return `<details open><summary><b>${CASE.truth.outside ? "The culprit, which no method was shown" : "The culprit exactly as every method saw it"}</b>: commit message and diff${hits ? `, with the ${hits} line${hits > 1 ? "s" : ""} quoted by methods that picked it highlighted` : ""}</summary><pre class="diff" id="diffbox">${body}</pre></details>`;
+}
+function tiersHTML(){
+  const c = CASE.confirm || {}, w = CASE.methods.whole, wp = w?.picks?.[0];
+  const L = [[true, "Recorded by regzbot, the kernel's regression tracker, typically after a developer bisected it"],
+    [!!c.confirmed_by, c.confirmed_by ? `Confirmed independently by the maintainers' fix (${esc(c.confirmed_by)})` : "The recorded fix commit does not name it (or is not in our clone)"],
+    [!!(w?.hit1 && wp?.quote_ok), w?.hit1 ? (wp?.quote_ok ? "Full history's quoted lines are located in this diff" : "Full history named it, but its quote is not located in the diff") : "Full history did not name it first"],
+    [false, "Behaviour not re-run here: this replays a historical diagnosis, it does not reproduce the bug"]];
+  return `<ul class="tiers">${L.map(([ok, x]) => `<li><span class="mk">${ok ? "✓" : "–"}</span>${x}</li>`).join("")}</ul>`;
+}
+function lineupHTML(){
+  const c = CASE;
+  return `<div class="card" style="border-color:#3d6bff"><h3>Your turn: which commit broke it?</h3>
+   <p class="note" style="margin:0">Read the report on the left. One of these ${c.lineup.length} commits is the recorded culprit; the others are the first picks of the methods and BM25's top hits. Hover the grid to browse all ${fmt(c.n)}.</p>
+   <div class="lineup" role="radiogroup" aria-label="Suspect commits">${c.lineup.map((i, k) => `<button class="sus" role="radio" aria-checked="${GUESS === i}" data-sus="${i}"><span class="k">${"ABCD"[k]}</span><span><span class="s">${esc(c.pool[i][1])}</span><br><span class="m">${c.pool[i][0]} · commit #${fmt(i + 1)} of ${fmt(c.n)}</span></span></button>`).join("")}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="lock" ${GUESS == null ? "disabled" : ""}>Lock in my pick</button><button class="btn ghost" id="skip">Skip, show the answers</button></div></div>`;
+}
+function yourPick(){
+  if(GUESS == null) return "";
+  const ok = REVEALED && GUESS === CASE.truth.i, s = CASE.pool[GUESS][1];
+  return `<p class="yourpick"><b>You picked</b> ${esc(s)}${REVEALED ? (ok ? " · <b>right</b>" : " · not the recorded culprit") : ""}</p>`;
 }
 function revealHTML(){
   const t = CASE.truth, order = ["whole","bm25256k","bm2564k","recent64k","bm25-alone","fixonly"].filter(a => CASE.methods[a]);
   return `<div class="reveal" id="revealbox" tabindex="-1"><h3>Recorded culprit: ${esc(t.subject)}</h3>
-    <div class="mono" style="font-size:13px">${esc(t.id)} · ${t.date} · commit #${fmt(t.i + 1)} of ${fmt(CASE.n)} · <a href="${esc(t.url)}" rel="noopener">${t.sha} on git.kernel.org</a>${CASE.report_url ? ` · <a href="${esc(CASE.report_url)}" rel="noopener">original report</a>` : ""}</div>
-    <p style="margin:8px 0 0;font-size:14px">regzbot, the kernel's regression tracker, recorded this commit as the cause, typically after a developer bisected it. Only an exact match counts. This identifies a historical culprit; it does not re-run the regression test.</p>
-    <div class="verdicts">${order.map(verdict).join("")}</div></div>`;
+    <div class="mono" style="font-size:13px">${t.outside ? `${t.date} · <b>outside the history every method was given</b> (it starts ${esc(CASE.window_start || CASE.first)})` : `${esc(t.id)} · ${t.date} · commit #${fmt(t.i + 1)} of ${fmt(CASE.n)}`} · <a href="${esc(t.url)}" rel="noopener">${t.sha} on git.kernel.org</a>${CASE.report_url ? ` · <a href="${esc(CASE.report_url)}" rel="noopener">original report</a>` : ""}</div>
+    ${yourPick()}${tiersHTML()}
+    <p style="margin:10px 0 0;font-size:14px">Only an exact match counts. <b>Evidence missing</b>: the method was never shown the culprit. <b>Reasoning miss</b>: it was shown the culprit and chose something else.</p>
+    <div class="verdicts">${order.map(verdict).join("")}</div>${CASE.truth_diff ? diffHTML() : ""}</div>`;
 }
 function renderCase(){
   const c = CASE;
   $("#case").innerHTML = `
+   ${c.lineup ? `<ol class="steps" aria-label="Steps"><li class="${!LOCKED ? "on" : "done"}">1 · Read the report and pick a suspect</li><li class="${LOCKED && !REVEALED ? "on" : REVEALED ? "done" : ""}">2 · Compare what each method saw and said</li><li class="${REVEALED ? "on" : ""}">3 · Reveal the culprit and inspect the evidence</li></ol>` : ""}
    <p class="case-title">${esc(c.title)}</p>
-   <div class="facts"><span>Case <b>${c.id}</b></span><span>Reported <b>${c.report_date}</b></span><span>${c.exp === "dir" ? "Directory" : "Range"} <b class="mono">${esc(c.scope)}</b></span><span><b>${fmt(c.n)}</b> candidate commits</span>${c.bisect ? "<span><b>Report mentions an earlier bisection</b></span>" : ""}${c.quotes_code ? `<span><b>Report quotes ${c.quotes_code} line${c.quotes_code > 1 ? "s" : ""} of the culprit's diff</b></span>` : ""}</div>
+   <div class="facts"><span>Case <b>${c.id}</b></span><span>Reported <b>${c.report_date}</b></span><span>${c.exp === "range" ? "Range" : "Directory"} <b class="mono">${esc(c.scope)}</b></span><span><b>${fmt(c.n)}</b> candidate commits</span>${c.scope_rule ? `<span>Scope from the report's ${c.scope_rule.rule === "A" ? `subject prefix <b class="mono">${esc(c.scope_rule.prefix)}:</b>` : `mailing list <b class="mono">${esc(c.scope_rule.mailing_list)}</b>`}</span>` : ""}${c.bisect ? "<span><b>Report uses the word “bisect”</b></span>" : ""}${c.quotes_code ? `<span><b>Report quotes ${c.quotes_code} line${c.quotes_code > 1 ? "s" : ""} of the culprit's diff</b></span>` : ""}</div>
    <div class="hist">
     <div class="hist-top"><span class="lbl">Each square is a commit, oldest first, from <b>${c.first}</b> to <b>${c.last}</b>. Green squares are what <b id="viewname">${esc(LABEL[VIEW])}</b> was given. Hover over a square to read it.</span>
+     <button class="btn ghost" id="play" style="min-height:38px">▶ Play: what each method could read</button>
      <div class="seg" role="group" aria-label="Show the input of">${Object.keys(c.methods).filter(a => a !== "fixonly" && a !== "bm25-alone").map(a => `<button data-view="${a}" aria-pressed="${a === VIEW}">${esc(LABEL[a])}</button>`).join("")}</div></div>
+    <p class="playcap" id="playcap" aria-live="polite"></p>
     <canvas class="grid" id="grid" role="img" aria-label="Grid of ${fmt(c.n)} candidate commits"></canvas>
     <div class="ticks"><span>↖ oldest: ${c.first}</span><span>rows read left to right</span><span>newest: ${c.last} ↘</span></div>
-    <div class="legend"><span><i style="background:#00a86b"></i>given to the method</span><span><i style="background:${dark() ? "#17382b" : "#d6d6cc"}"></i>not given</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink)"></i>full history's top 3</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px #e0a000"></i>compared method's top 3</span>${REVEALED ? `<span><i style="background:#d81b52"></i>recorded culprit</span>` : ""}</div>
+    <div class="legend"><span><i style="background:#00a86b"></i>given to the method</span><span><i style="background:${dark() ? "#17382b" : "#d6d6cc"}"></i>not given</span>${LOCKED ? `<span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink)"></i>full history's top 3</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px #e0a000"></i>compared method's top 3</span>` : `<span><i style="background:var(--card);box-shadow:inset 0 0 0 2.5px #3d6bff"></i>the four suspects</span>`}${REVEALED ? `<span><i style="background:#d81b52"></i>recorded culprit</span>` : ""}</div>
    </div>
    <div class="cols">
     <div class="card"><h3>The report</h3><div class="note">${esc(c.report_subject)}${c.report_url ? ` · <a href="${esc(c.report_url)}" rel="noopener">on lore.kernel.org</a>` : ""}</div><pre class="mail">${esc(c.report)}</pre></div>
     <div>
-     <div class="duel">${answerCard("whole")}${answerCard(RIGHT)}</div>
-     ${REVEALED ? revealHTML() : `<div class="revealbar"><button class="btn rev" id="reveal">Reveal the recorded culprit</button><p>Read the report and both answers first. The tracker's answer and each method's verdict stay hidden until you click.</p></div>`}
+     ${!LOCKED ? lineupHTML() : `${REVEALED ? "" : yourPick()}<div class="duel">${answerCard("whole")}${answerCard(RIGHT)}</div>
+     ${REVEALED ? revealHTML() : `<div class="revealbar"><button class="btn rev" id="reveal">Reveal the recorded culprit</button><p>Compare both answers first. The tracker's answer and each method's verdict stay hidden until you click.</p></div>`}`}
     </div>
    </div>`;
   $$("[data-view]").forEach(b => b.onclick = () => { VIEW = b.dataset.view; $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#viewname").textContent = LABEL[VIEW]; draw(); });
   const rs = $("#rightSel"); if(rs) rs.onchange = () => { RIGHT = rs.value; renderCase(); };
-  const rv = $("#reveal"); if(rv) rv.onclick = () => { REVEALED = true; renderCase(); $("#revealbox").focus({preventScroll:true}); $("#revealbox").scrollIntoView({behavior:"smooth", block:"nearest"}); };
+  const rv = $("#reveal"); if(rv) rv.onclick = () => { REVEALED = true; renderCase(); $("#revealbox").focus({preventScroll:true}); $("#revealbox").scrollIntoView({behavior:"smooth", block:"nearest"});
+    const hl = $("#firsthl"), db = $("#diffbox"); if(hl && db) db.scrollTop = Math.max(0, hl.offsetTop - db.offsetTop - 60); };
+  $$("[data-sus]").forEach(b => b.onclick = () => { GUESS = +b.dataset.sus; renderCase(); $(`[data-sus="${GUESS}"]`)?.focus(); });
+  const lk = $("#lock"); if(lk) lk.onclick = () => { LOCKED = true; renderCase(); };
+  const sk = $("#skip"); if(sk) sk.onclick = () => { LOCKED = true; GUESS = null; renderCase(); };
+  const pl = $("#play"); if(pl) pl.onclick = playCoverage;
   draw();
+}
+function playCoverage(){
+  if(PLAY){ clearTimeout(PLAY); PLAY = null; }
+  const seq = ["bm2564k", "bm25256k", "whole"].filter(a => CASE.methods[a]), cap = $("#playcap");
+  const say = a => { const m = CASE.methods[a], n = a === "whole" ? CASE.n : m.seen_n;
+    return `${LABEL[a]} read ${fmt(n)} of ${fmt(CASE.n)} commits (${fmt(m.tokens)} tokens)` + (REVEALED && a !== "whole" ? (m.truth_in_input ? ", and the culprit was among them." : ", and the culprit was not among them.") : "."); };
+  let k = 0;
+  const step = () => {
+    if(k < seq.length){ VIEW = seq[k]; $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === VIEW)); $("#viewname").textContent = LABEL[VIEW]; cap.textContent = say(VIEW); draw(); k++; PLAY = setTimeout(step, matchMedia("(prefers-reduced-motion: reduce)").matches ? 2600 : 1900); }
+    else { PLAY = null; cap.textContent += REVEALED ? " The pink square is the recorded culprit." : " Reveal the culprit to see where it sits."; }
+  };
+  step();
 }
 function draw(){
   const cv = $("#grid"); if(!cv || !CASE) return;
@@ -406,9 +507,13 @@ function draw(){
   for(let i = 0; i < n; i++){ g.fillStyle = (!seen || seen.has(i)) ? on : off; g.fillRect((i % cols) * cell, Math.floor(i / cols) * cell, cell - gap, cell - gap); }
   const ring = (i, color) => { const r = Math.max(cell + 4, 11), x = (i % cols) * cell + cell / 2, y = Math.floor(i / cols) * cell + cell / 2;
     g.strokeStyle = color; g.lineWidth = 2.5; g.strokeRect(x - r / 2, y - r / 2, r, r); };
-  (CASE.methods[RIGHT]?.picks || []).slice(0, 3).forEach(p => p.i != null && ring(p.i, "#e0a000"));
+  if(LOCKED) (CASE.methods[RIGHT]?.picks || []).slice(0, 3).forEach(p => p.i != null && ring(p.i, "#e0a000"));
+  if(!LOCKED){ (CASE.lineup || []).forEach(i => ring(i, "#3d6bff")); }
+  else {
   (CASE.methods.whole?.picks || []).slice(0, 3).forEach(p => p.i != null && ring(p.i, dark() ? "#eef7f2" : "#0b0b0b"));
-  if(REVEALED){ const i = CASE.truth.i, x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
+  }
+  if(GUESS != null) ring(GUESS, "#3d6bff");
+  if(REVEALED && CASE.truth.i != null){ const i = CASE.truth.i, x = (i % cols) * cell, y = Math.floor(i / cols) * cell;
     g.fillStyle = "#d81b52"; g.fillRect(x - 1, y - 1, cell + 1, cell + 1); g.strokeStyle = "#d81b52"; g.lineWidth = 3; g.beginPath(); g.arc(x + cell / 2, y + cell / 2, Math.max(cell * 1.4, 12), 0, 7); g.stroke(); }
   GEOM = {cols, cell, n};
 }
@@ -417,7 +522,7 @@ function hover(e){
   const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, cx = Math.floor(x / GEOM.cell);
   const i = Math.floor(y / GEOM.cell) * GEOM.cols + cx;
   if(x < 0 || y < 0 || cx >= GEOM.cols || i >= GEOM.n){ tip.hidden = true; return; }
-  const labels = ["whole", RIGHT].flatMap(a => (CASE.methods[a]?.picks || []).filter(p => p.i === i).map(p => `${LABEL[a]} pick #${p.rank}`));
+  const labels = !LOCKED ? ((CASE.lineup || []).includes(i) ? ["suspect " + "ABCD"[CASE.lineup.indexOf(i)]] : []) : ["whole", RIGHT].flatMap(a => (CASE.methods[a]?.picks || []).filter(p => p.i === i).map(p => `${LABEL[a]} pick #${p.rank}`));
   let info = CASE.pool ? `${CASE.pool[i][0]} · ${esc(CASE.pool[i][1])}` : "";
   if(!info){ const p = ["whole", RIGHT].flatMap(a => CASE.methods[a]?.picks || []).find(p => p.i === i); info = p ? `${p.date} · ${esc(p.subject)}` : "<i>one-line record (subjects are shown for picks only in this view)</i>"; }
   const s = seenSet(CASE.methods[VIEW]);
@@ -431,44 +536,49 @@ const ci = a => a ? `CI ${Math.round(a[0] * 100)}–${Math.round(a[1] * 100)}%` 
 function renderResults(){
   const E = METRICS.experiments[REXP], strata = Object.keys(E.strata).sort((a, b) => (a !== "all") - (b !== "all") || (a === "every method answered") - (b === "every method answered"));
   if(!strata.includes(RSTR)) RSTR = strata[0];
-  $("#rstrata").innerHTML = strata.map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s === RSTR}">${esc(s)} <small>${E.strata[s].cases}</small></button>`).join("");
+  const KEY = new Set(["all", "every method answered", "BM25-64k input missed the culprit", "BM25-256k input missed the culprit", "no bisect mentioned and no culprit code quoted", "culprit inside the blind history", "culprit outside the blind history", "maintainers' fix also names the culprit", "merge window", "decoys"]);
+  const chip = s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${s === RSTR}">${esc(s)} <small>${E.strata[s].cases}</small></button>`;
+  const more = strata.filter(s => !KEY.has(s));
+  $("#rstrata").innerHTML = strata.filter(s => KEY.has(s)).map(chip).join("") + (more.length ? `<details style="display:inline-block;vertical-align:top" ${more.includes(RSTR) ? "open" : ""}><summary class="chip" style="display:inline-flex;align-items:center">More subsets (${more.length})</summary>${more.map(chip).join("")}</details>` : "");
   $$("#rstrata [data-s]").forEach(b => b.onclick = () => { RSTR = b.dataset.s; renderResults(); });
   const S = E.strata[RSTR], ks = "hit5" in S.arms[0] ? [1,3,5] : [1,3];
   $("#rtable").innerHTML = `<caption>${esc(E.title)} · ${esc(RSTR)}: ${S.cases} cases${E.excluded.length ? ` · excluded by rule: ${E.excluded.join(", ")}, the tracker's housekeeping thread` : ""}</caption>
-   <thead><tr><th>Method</th><th class="num">Top 1</th>${ks.slice(1).map(k => `<th class="num">Top ${k}</th>`).join("")}<th class="num">Answered</th><th class="num">Abstained</th><th class="num">Culprit in input</th><th class="num">Quote verified</th><th class="num">Mean input tokens</th><th class="num">Mean s</th></tr></thead>
+   <thead><tr><th>Method</th><th class="num">Top 1</th>${ks.slice(1).map(k => `<th class="num">Top ${k}</th>`).join("")}<th class="num">Answered</th><th class="num">Abstained</th><th class="num">Culprit in input</th><th class="num">Right + quote verified</th><th class="num">Quote verified</th><th class="num">Mean input tokens</th><th class="num">Mean s</th></tr></thead>
    <tbody>${S.arms.map(a => `<tr class="${a.arm === "whole" ? "hl" : ""}"><td style="min-width:150px"><b>${esc(LABEL[a.arm])}</b><span class="ci">${esc(a.label)}</span></td>
      <td class="num"><b>${a.hit1}</b>/${a.scheduled}<span class="ci">${pct(a.hit1, a.scheduled)} · ${ci(a.hit1_ci95)}</span></td>
      ${ks.slice(1).map(k => `<td class="num">${a["hit" + k]}/${a.scheduled}</td>`).join("")}
      <td class="num">${a.completed}/${a.scheduled}${a.failed ? `<span class="ci">${a.failed} failed or pending</span>` : ""}</td>
      <td class="num">${a.calls_per_case ? a.abstain : "–"}</td>
      <td class="num">${a.arm.startsWith("blame") || a.arm === "fixonly" ? "–" : a.truth_in_input + "/" + a.scheduled}</td>
-     <td class="num">${a.quote_checked ? a.quote_verified + "/" + a.quote_checked : "–"}</td>
+     <td class="num">${a.quote_checked ? `<b>${a.joint1}</b>/${a.scheduled}<span class="ci">${pct(a.joint1, a.scheduled)}</span>` : "–"}</td>
+     <td class="num">${a.quote_checked ? a.quote_v2_verified + "/" + a.quote_checked : "–"}</td>
      <td class="num">${a.mean_input_tokens ? fmt(Math.round(a.mean_input_tokens)) : "0"}</td>
      <td class="num">${a.mean_seconds != null ? Math.round(a.mean_seconds) : "–"}</td></tr>`).join("")}</tbody>`;
-  $("#rpaired").innerHTML = `<h3 style="margin-top:18px">Paired with the full history: top-1, cases where both answered</h3><div class="tbl"><table><thead><tr><th>Full history vs</th><th class="num">Pairs</th><th class="num">Full</th><th class="num">Other</th><th class="num">Only full / only other / same</th><th class="num">Difference (95% CI)</th><th class="num">Exact McNemar p</th></tr></thead><tbody>
-   ${S.paired.map(p => `<tr><td>${esc(LABEL[p.b])}</td><td class="num">${p.n}</td><td class="num">${p.hit1.a}</td><td class="num">${p.hit1.b}</td><td class="num">${p.hit1.wins} / ${p.hit1.losses} / ${p.hit1.ties}</td><td class="num">${pts(p.hit1.diff)} pts<span class="ci">${pts(p.hit1.diff_ci95[0])} to ${pts(p.hit1.diff_ci95[1])}</span></td><td class="num">${p.hit1.mcnemar_p}</td></tr>`).join("")}</tbody></table></div>
+  $("#rpaired").innerHTML = !S.paired.length ? "" : `<h3 style="margin-top:18px">Paired with the full history: top-1, cases where both answered</h3><div class="tbl"><table><thead><tr><th>Full history vs</th><th class="num">Pairs</th><th class="num">Full</th><th class="num">Other</th><th class="num">Only full / only other / same</th><th class="num">Difference (95% CI)</th><th class="num">Exact McNemar p</th><th class="num">Right + verified quote: only full / only other, p</th></tr></thead><tbody>
+   ${S.paired.map(p => `<tr><td>${esc(LABEL[p.b])}</td><td class="num">${p.n}</td><td class="num">${p.hit1.a}</td><td class="num">${p.hit1.b}</td><td class="num">${p.hit1.wins} / ${p.hit1.losses} / ${p.hit1.ties}</td><td class="num">${pts(p.hit1.diff)} pts<span class="ci">${pts(p.hit1.diff_ci95[0])} to ${pts(p.hit1.diff_ci95[1])}</span></td><td class="num">${p.hit1.mcnemar_p}</td><td class="num">${p.joint1 ? `${p.joint1.wins} / ${p.joint1.losses}, p ${p.joint1.mcnemar_p}` : "–"}</td></tr>`).join("")}</tbody></table></div>
    <p class="note">Difference = full-history top-1 rate minus the other method's, on the same cases. Interval: 10,000 seeded paired bootstrap resamples.</p>`;
   $("#rside").innerHTML = sideFor(REXP, S);
 }
 function sideFor(x, S){
   const A = Object.fromEntries(S.arms.map(a => [a.arm, a]));
-  if(x === "dir"){
-    const C = METRICS.experiments.dir.strata["every method answered"] || S, CA = Object.fromEntries(C.arms.map(a => [a.arm, a]));
-    const order = ["recent64k","bm2564k","bm25256k","whole"].filter(a => CA[a]);
-    const W = 460, H = 270, L = 40, B = 58, T = 14, bw = 30, gw = (W - L - 10) / order.length;
+  if(x === "control"){ const a = S.arms[0]; return `<div class="card"><h3>Does it know when the answer is not there?</h3><p>The full-history request is repeated with one commit removed: the recorded culprit. Everything else is identical, so no commit in the history caused the regression and the right answer is to abstain.</p><p><b>${a.abstain}</b> of ${a.completed} answered requests abstained. The other ${a.completed - a.abstain} named some other commit; the manifest records each one's stated confidence.</p><p class="note">Cases: the ${S.cases} primary cases with the smallest histories, chosen by size before the run. Treat this as a calibration check, not a benchmark score.</p></div>`; }
+  if(x === "dir" || x === "blind"){
+    const C = METRICS.experiments[x].strata["every method answered"] || S, CA = Object.fromEntries(C.arms.map(a => [a.arm, a]));
+    const order = (x === "dir" ? ["recent64k","bm2564k","bm25256k","whole"] : ["bm2564k","bm25256k","mq256k","hyb256k","iter256k","whole"]).filter(a => CA[a]);
+    const W = x === "dir" ? 460 : 620, H = 270, L = 40, B = 58, T = 14, bw = 30, gw = (W - L - 10) / order.length;
     const Y = r => T + (1 - r) * (H - B - T);
     const bars = order.map((a, j) => { const m = CA[a], x = L + j * gw + gw / 2, r1 = m.hit1 / m.scheduled, r2 = m.truth_in_input / m.scheduled;
       return `<rect x="${x - bw - 2}" y="${Y(r2)}" width="${bw}" height="${Y(0) - Y(r2)}" rx="3" fill="#00a86b" opacity=".35"/>
        <rect x="${x + 2}" y="${Y(r1)}" width="${bw}" height="${Y(0) - Y(r1)}" rx="3" fill="${a === "whole" ? "#00a86b" : "currentColor"}"/>
        <text x="${x - bw / 2 - 2}" y="${Y(r2) - 5}" font-size="11" text-anchor="middle" fill="currentColor">${Math.round(r2 * 100)}%</text>
        <text x="${x + bw / 2 + 2}" y="${Y(r1) - 5}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${Math.round(r1 * 100)}%</text>
-       <text x="${x}" y="${H - B + 18}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${LABEL[a]}</text>
+       <text x="${x}" y="${H - B + 18}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${SHORT[a] || LABEL[a]}</text>
        <text x="${x}" y="${H - B + 34}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${fmt(Math.round(m.mean_input_tokens / 1000))}k tokens</text>
        <text x="${x}" y="${H - B + 48}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">${Math.round(m.mean_seconds)} s</text>`; }).join("");
-    return `<div class="card"><h3>More context, more found</h3><p class="note" style="margin-top:0">On the ${C.cases} cases where every method returned an answer: <span style="color:#00a86b;font-weight:600">light bar</span>, the culprit was in the method's input; <b>dark bar</b>, the first pick was right. Below each pair: mean input tokens and mean latency, one request per case.</p>
+    return `<div class="card"><h3>${x === "blind" ? "Coverage against accuracy: a tie at 256k" : "More context, more found"}</h3><p class="note" style="margin-top:0">On the ${C.cases} cases where every method returned an answer: <span style="color:#00a86b;font-weight:600">light bar</span>, the culprit was in the method's input; <b>dark bar</b>, the first pick was right. Below each pair: mean input tokens and mean latency, one request per case.</p>
      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence coverage and top-1 accuracy by input size">
       ${[0,.5,1].map(r => `<line x1="${L}" x2="${W-6}" y1="${Y(r)}" y2="${Y(r)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-6}" y="${Y(r)+4}" font-size="11" text-anchor="end" fill="currentColor" opacity=".7">${r*100}%</text>`).join("")}${bars}</svg>
-     <p class="note">The gap between the two bars is what the model missed when the evidence was in front of it. The gap between a light bar and 100% is what retrieval never showed it. BM25 uses the report as its query. "Latest 64k" is the most recent history.</p></div>`;
+     <p class="note">The gap between the two bars is what the model missed when the evidence was in front of it. The gap between a light bar and 100% is what retrieval never showed it.${x === "dir" ? ` BM25 uses the report as its query. "Latest 64k" is the most recent history.` : ` Iterative and hybrid make 2 and 1 requests; the iterative figure includes both. In the blind benchmark even the full history can miss the culprit, when it is older than the history that fits or in another directory.`}</p></div>`;
   }
   if(x === "range") return `<div class="card"><h3>What this benchmark shows</h3><p>Every commit in the release range, up to 16,418 of them, is reduced to one line: date, subject, files and the first sentence of the message. With the evidence that compressed, a 64k BM25 selection does as well as reading every line: ${A.whole.hit1} vs ${A.bm2564k.hit1} first picks, a statistical tie. Both are well ahead of BM25 alone (${A["bm25-alone"].hit1}).</p><p>Taken with the primary benchmark, this shows where the long context pays off. It helps when the evidence is in the code, which a one-line summary removes and a small budget cannot hold.</p></div>`;
   return `<div class="card"><h3>What this benchmark shows</h3><p>Given a fix with its <code>Fixes:</code> tag removed, the task is to name the commit that introduced the bug, from every commit to the subsystem since August 2024, with diffs. Full history and BM25 64k tie at ${A.whole?.hit1} each. Both beat git-blame heuristics (${A["blame-context"]?.hit1}) and the git log of the fixed files (${A.filehist64k?.hit1}). A fix shares vocabulary with its culprit, so search does well here. In the decoys the culprit is older than the history shown, so the right answer is to abstain.</p></div>`;
@@ -482,7 +592,7 @@ function renderAudit(){
     <tr><td>Report contains the culprit's SHA</td><td>0 of ${n}. Commit ids are stripped from reports, and candidates have random ids.</td></tr>
     <tr><td>Culprit committed before the report</td><td>${n} of ${n}, as required. The history ends at the report, so the fix is never a candidate.</td></tr>
     <tr><td>Report quotes a line of the culprit's diff (usually an error string or config option)</td><td>${E.strata[q]?.cases ?? 0} of ${n}. Full history ${g(q,"whole")?.hit1}/${E.strata[q]?.cases} on those and ${g(nq,"whole")?.hit1}/${E.strata[nq]?.cases} on the rest. BM25 64k ${g(q,"bm2564k")?.hit1} and ${g(nq,"bm2564k")?.hit1}. Both subsets are selectable in the results.</td></tr>
-    <tr><td>Report mentions an earlier bisection (bisect logs are removed)</td><td>${E.strata["bisect mentioned"]?.cases} of ${n}. Reported as its own subset.</td></tr>
+    <tr><td>Report uses the word "bisect", including "I have not bisected" (bisect logs are removed)</td><td>${E.strata["bisect mentioned"]?.cases} of ${n}. Reported as its own subset.</td></tr>
     <tr><td>Memorisation: same prompt with no history</td><td>${g("all","fixonly").hit1} of ${n} named.</td></tr>
     <tr><td>Excluded after building, by rule</td><td>${E.excluded.join(", ")}. Its "report" is regzbot's own housekeeping thread, so it is excluded from every benchmark and every method.</td></tr>
     <tr><td>Dropped while building, by rule, before any model run</td><td>126 patches rather than reports, 55 that named the culprit, 41 directories with over 2,200 commits, 10 culprits committed after the report, 5 reports too short, 2 not fetchable or empty.</td></tr>
@@ -503,6 +613,8 @@ document.addEventListener("click", e => { if(e.target.id === "grid") hover(e); }
 (async () => {
   try {
     [INDEX, METRICS] = await Promise.all([getJSON("data/index.json"), getJSON("eval/metrics.json")]);
+    if(INDEX.some(c => c.exp === "blind")) $('[data-exp="blind"]').hidden = false;
+    for(const k of ["blind", "control"]) if(METRICS.experiments[k]) $(`#rexp [data-r="${k}"]`).hidden = false;
     hero(); renderResults(); renderAudit(); renderList();
     $("#modelinfo").textContent = `Model ${METRICS.model}, reasoning effort ${METRICS.request.reasoning_effort}, temperature ${METRICS.request.temperature}, ${METRICS.request.response_format} output, at most ${fmt(METRICS.request.max_tokens)} output tokens. One request per case and method. A retry after a rate limit or network error resends the identical request, and the request hash is in the manifest.`;
     const h = location.hash.match(/case=([\w-]+)/);

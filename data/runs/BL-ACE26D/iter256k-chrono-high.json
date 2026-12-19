@@ -1,0 +1,27 @@
+{
+ "case": "BL-ACE26D",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"The clocksource watchdog re-arms the timer with `expires += WATCHDOG_INTERVAL`, so a run that is more than one interval late leaves the next expiry in the past; the watchdog then runs again ~75 us later and marks the TSC unstable on a tiny measurement interval. The rewrite also dropped the 'Long readout interval' skip and the fixed 2 * WATCHDOG_MAX_SKEW margin.\", \"abstain\": true, \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:14:16.049195+00:00",
+  "seconds": 6.5,
+  "prompt_tokens": 4410,
+  "completion_tokens": 323,
+  "reasoning_tokens": 212,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "1392de30648c292bc2a8c073136c26f33eaa24f682226a122f491d3191a4204f"
+ },
+ "shown": [
+  "C7352",
+  "C6000",
+  "C4030",
+  "C6589"
+ ],
+ "est_tokens": 3998,
+ "n_commits": 4
+}

@@ -25,7 +25,7 @@ from score import parse
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 OUT = DATA / "evidence"
-EXPERIMENTS = {"fix": "cases.json", "dir": "regz_cases.json", "range": "release_cases.json"}
+EXPERIMENTS = {"fix": "cases.json", "dir": "regz_cases.json", "range": "release_cases.json", "blind": "blind_cases.json"}
 
 
 def named_shas(case, idmap):
@@ -57,7 +57,8 @@ def code_lines(block):
 def leak_audit(case, blk):
     rep = re.sub(r"\s+", " ", case["report_subject"] + " " + case["report"])
     t = case["truth"][0]
-    quoted = sorted(l for l in code_lines(blk[t]) if l in rep)
+    tb = blk[t] if t in blk else pack.commit_block(t, "C0", [case["path"]])
+    quoted = sorted(l for l in code_lines(tb) if l in rep)
     pool = case["pool"]
     return dict(
         subject_in_report=case["truth_subject"].lower() in rep.lower(),
@@ -66,7 +67,7 @@ def leak_audit(case, blk):
         quoted_lines=quoted[:3],
         bisect_mentioned=bool(case.get("bisect_mentioned")),
         culprit_before_report=datetime.fromisoformat(case["truth_date"]) < datetime.fromisoformat(case["report_date"]),
-        pool_position=round(pool.index(t) / max(1, len(pool) - 1), 3),
+        pool_position=round(pool.index(t) / max(1, len(pool) - 1), 3) if t in pool else None,
     )
 
 
@@ -74,6 +75,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     blocks, truth, bm25, leaks = {}, {}, {}, {}
     for exp, fname in EXPERIMENTS.items():
+        if not (DATA / fname).exists():
+            continue
         cases = json.loads((DATA / fname).read_text("utf8"))["cases"]
         for i, c in enumerate(cases):
             idmap, blk = pack.blocks(c)
@@ -81,12 +84,15 @@ def main():
                 if s in blk:
                     blocks[f"{c['id']}|{s}"] = blk[s]
             truth[c["id"]] = [dict(sha=t, subject=gitx.meta(t)["subject"]) for t in c["truth"]]
-            if exp in ("dir", "range"):
+            if exp in ("dir", "range", "blind"):
                 pool = c["pool"]
-                order = pack.bm25_rank(pack.fix_block(c), [blk[s] for s in pool])
-                bm25[c["id"]] = dict(top=[pool[j] for j in order[:10]], truth_rank=[pool[j] for j in order].index(c["truth"][0]) + 1)
+                order = [pool[j] for j in pack.bm25_rank(pack.fix_block(c), [blk[s] for s in pool])]
+                t0 = c["truth"][0]
+                bm25[c["id"]] = dict(top=order[:10], truth_rank=order.index(t0) + 1 if t0 in order else None)
                 if exp == "dir":
                     leaks[c["id"]] = leaks["RB-" + c["id"][3:]] = leak_audit(c, blk)
+                if exp == "blind":
+                    leaks[c["id"]] = leak_audit(c, blk)
             if i % 20 == 0:
                 print(exp, i, len(cases), flush=True)
     with gzip.open(OUT / "blocks.jsonl.gz", "wt", encoding="utf8") as f:

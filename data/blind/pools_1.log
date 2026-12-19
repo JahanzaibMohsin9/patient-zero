@@ -1,0 +1,6 @@
+BL-7A378E drivers/gpio 1185 of 1185 commits from 2024-08-05 | blobs fetched 2183 | culprit in pool False
+BL-CB0CC4 net/vmw_vsock 104 of 104 commits from 2024-08-02 | blobs fetched 157 | culprit in pool True
+BL-CB9F7F fs 2164 of 11490 commits from 2026-01-07 | blobs fetched 3636 | culprit in pool True
+BL-F77F88 drivers/staging 2019 of 2019 commits from 2024-08-03 | blobs fetched 5937 | culprit in pool True
+BL-304214 net/unix 42 of 42 commits from 2024-08-20 | blobs fetched 65 | culprit in pool True
+BL-1C0C32 drivers 2028 of 25472 commits from 2025-03-30 | blobs fetched 4751 | culprit in pool False

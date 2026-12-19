@@ -1,0 +1,24 @@
+{
+ "case": "BL-3E812B",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"Since linux-next from Oct 4th, a BT speaker switched on no longer auto-connects (the attempt just hangs), though a manual bluetoothctl connect still works; reverting the suspect patch restores auto-connect.\", \"abstain\": false, \"candidates\": [{\"id\": \"C8613\", \"quote\": \"- if (hci_conn_count(data->hdev))\\n+ if (PMSG_IS_AUTO(message) && hci_conn_count(data->hdev))\\n  return -EBUSY;\\n...\\n+ err = hci_suspend_dev(data->hdev);\\n+ if (err) {\\n+  data->suspend_count--;\\n+  return err;\\n+ }\", \"reason\": \"The commit is dated 2024-10-04, matching the report's 'since linux-next from Oct 4th', and the reporter states the problem disappears with this patch reverted. By no longer refusing external suspend when connections exist, and by now calling hci_suspend_dev() to put the host stack to sleep on suspend, the controller/host is suspended exactly when the speaker powers on and tries to establish a connection, so the automatic connection attempt hangs; an explicit bluetoothctl connect still works because it is user-initiated traffic that resumes/activates the device. This is the only commit in the provided history, and it directly touches the suspend path implicated by the symptom and the Oct 4 date.\"\n\n, \"confidence\": 0.7}]\n\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T22:46:59.801181+00:00",
+  "seconds": 7.1,
+  "prompt_tokens": 1455,
+  "completion_tokens": 481,
+  "reasoning_tokens": 149,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "16bf4d0731b7dd949a6069ce36139a72c41cef29d07f33904dee97661346782a"
+ },
+ "shown": [
+  "C8613"
+ ],
+ "est_tokens": 1309,
+ "n_commits": 1
+}

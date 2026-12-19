@@ -1,0 +1,11 @@
+3 jobs
+BL-EA86A7 whole chrono 2770251 tok, 487.8s
+BL-4AAB02 whole chrono 2737063 tok, 248.7s
+BL-97068F whole chrono 270925 tok, 228.0s
+Traceback (most recent call last):
+  File "D:\Projects\Contextmaxxing\patient-zero\run.py", line 75, in <module>
+    main()
+  File "D:\Projects\Contextmaxxing\patient-zero\run.py", line 53, in main
+    cases = [c for c in cases if c["id"] in keep]
+                                 ~^^^^^^
+TypeError: string indices must be integers, not 'str'

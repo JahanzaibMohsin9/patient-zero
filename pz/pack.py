@@ -124,11 +124,58 @@ def blocks(case):
     return idmap, {sha: commit_block(sha, idmap[sha], paths) for sha in case["pool"]}
 
 
+LOGLINE = re.compile(r"(\[\s*\d+\.\d+\]|warning|error|fail|bug:|oops|call trace|rip:|timeout|stall|hang|panic|-\d+\b)", re.I)
+IDENT = re.compile(r"\b([A-Za-z_]\w*_\w+|\w+\(\)|CONFIG_\w+|[A-Z][a-z]+[A-Z]\w+|[0-9a-f]{4}:[0-9a-f]{4})")
+
+
+def report_queries(case):
+    """Four views of the report for multi-query retrieval: all of it, its subject, its identifiers, its log lines."""
+    rep = case.get("report", "")
+    logs = "\n".join(l for l in rep.splitlines() if LOGLINE.search(l))
+    idents = " ".join(IDENT.findall(case.get("report_subject", "") + "\n" + rep))
+    qs = [fix_block(case), case.get("report_subject", ""), idents, logs]
+    return [q for q in qs if q.strip()]
+
+
+def rrf(rankings, k=60):
+    score = Counter()
+    for r in rankings:
+        for pos, x in enumerate(r):
+            score[x] += 1.0 / (k + pos + 1)
+    return sorted(score, key=lambda x: -score[x])
+
+
+def header(block):
+    """id | date | subject | files, from a commit block as shown in the full-history prompt."""
+    lines = block.split("\n")
+    cid = re.search(r'id="(C\d+)"', lines[0]).group(1)
+    date = lines[1][6:16] if lines[1].startswith("Date: ") else ""
+    subj = lines[2] if len(lines) > 2 else ""
+    files = sorted({m.group(1) for m in re.finditer(r"^diff --git a/\S+ b/(\S+)", block, re.M)})
+    return f"{cid} | {date} | {subj} | {' '.join(files)[:300]}\n"
+
+
+def iter_picks(case):
+    """Commit ids the model asked to open in the scan round (data/runs/<id>/scan-chrono-high.json)."""
+    p = CACHE.parent / "runs" / case["id"] / "scan-chrono-high.json"
+    rec = json.loads(p.read_text("utf8"))
+    try:
+        ans = json.loads(rec["content"])
+    except Exception:
+        m = re.search(r"\{.*\}", rec.get("content") or "", re.S)
+        ans = json.loads(m.group(0)) if m else {}
+    return [x.strip() for x in ans.get("open", []) if isinstance(x, str)]
+
+
 def select(case, arm, budget, order="chrono"):
     """Return the list of pool shas shown to the model for this arm."""
     idmap, blk = blocks(case)
     pool = case["pool"]
     if arm == "whole":
+        chosen = list(pool)
+    elif arm == "nocul":  # negative control: the full history with the recorded culprit removed
+        chosen = [x for x in pool if x not in set(case["truth"])]
+    elif arm == "scan":  # one line per commit; the model chooses which diffs to open
         chosen = list(pool)
     elif arm == "fixonly":
         chosen = []
@@ -136,6 +183,17 @@ def select(case, arm, budget, order="chrono"):
         if arm == "bm25":
             q = fix_block(case)
             ranked = [pool[i] for i in bm25_rank(q, [blk[s] for s in pool])]
+        elif arm == "mq":  # multi-query BM25 fused with a recency ranking (reciprocal rank fusion)
+            docs = [blk[x] for x in pool]
+            ranks = [[pool[i] for i in bm25_rank(q, docs)] for q in report_queries(case)]
+            ranked = rrf(ranks + [list(reversed(pool))])
+        elif arm == "hyb":  # hybrid: BM25 fused with dense embedding similarity (embed_rank.py)
+            docs = [blk[x] for x in pool]
+            dense = json.loads((CACHE.parent / "embed" / f"{case['id']}.json").read_text("utf8"))["ranked"]
+            ranked = rrf([[pool[i] for i in bm25_rank(fix_block(case), docs)], dense])
+        elif arm == "iter":  # the commits the model chose in the scan round, in its order
+            rev = {v: k for k, v in idmap.items()}
+            ranked = [rev[i] for i in dict.fromkeys(iter_picks(case)) if i in rev]
         elif arm == "recent":
             ranked = list(reversed(pool))  # the latest changes first: "what changed lately?"
         elif arm == "filehist":
@@ -233,6 +291,22 @@ Rules:
 - Use every clue in the report: the symptom, hardware, driver and subsystem names, versions, configuration, log lines and call traces.
 - If no commit in <history> plausibly caused the regression, set "abstain" to true."""
 
+SCAN_TASK = """A user reported the regression in <report>. No fix exists yet. <history> lists EVERY one of the {n} commits that touched {path} from {start} until the report, one line each: id | date | subject | files touched. You cannot see the diffs yet.
+
+Choose the commits whose full diffs you want to read in order to find the commit that INTRODUCED the regression (the commit `git bisect` would end on). In the next step you will see the diffs of the commits you choose, in your order, up to about 256,000 tokens (typically 40-100 commits), and you will name the culprit.
+
+Rules:
+- Answer only with ids that appear in <history>. Never invent an id.
+- List up to 100 ids in "open", most promising first.
+- Use every clue in the report: the symptom, versions that worked and failed, hardware, driver and function names, configuration, log lines and call traces."""
+
+SCAN_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["open", "reason"],
+    "properties": {"open": {"type": "array", "items": {"type": "string"}}, "reason": {"type": "string"}},
+}
+
 REPORT_ONLY_TASK = """A user reported the regression in <report>. Which upstream Linux commit introduced it?
 You have no repository access. If you genuinely know the commit, give its 12-character SHA and exact subject line; otherwise abstain. Do not guess."""
 
@@ -260,8 +334,19 @@ def build(case, arm, budget=64000, order="chrono"):
             user = REPORT_ONLY_TASK + "\n\n" + fb
             schema = FIXONLY_SCHEMA
         else:
-            if arm == "whole":
+            if arm == "scan":
+                task = SCAN_TASK.format(n=len(chosen), path=case["path"], start=case["window_start"])
+                hist = "".join(header(blk[x]) for x in chosen)
+                user = f"{task}\n\n{fb}\n<history>\n{hist}</history>\n\nReminder of the task:\n{task}\n\n{fb}"
+                body = dict(
+                    messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+                    response_format={"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": SCAN_SCHEMA}},
+                )
+                return body, dict(shown=[idmap[x] for x in chosen], est_tokens=ntok(user), n_commits=len(chosen))
+            if arm in ("whole", "nocul"):
                 note = f"<history> contains EVERY commit that touched {case['path']} from {case['window_start']} until the report: {len(chosen)} commits, limited to files under {case['path']}."
+            elif arm == "iter":
+                note = f"<history> contains the {len(chosen)} commits you chose to open after reading a one-line list of all {len(case['pool'])} commits that touched {case['path']} from {case['window_start']} until the report, limited to files under {case['path']}."
             elif arm == "recent":
                 note = f"<history> contains the {len(chosen)} most recent commits that touched {case['path']} before the report, limited to files under {case['path']}."
             else:

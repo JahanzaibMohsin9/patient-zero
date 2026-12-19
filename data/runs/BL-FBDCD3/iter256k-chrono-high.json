@@ -1,0 +1,22 @@
+{
+ "case": "BL-FBDCD3",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"MPLS routes with multiple nexthops are created dead/linkdown because mpls_nx_build_multi zeroes rt->rt_nhn before the change_nexthops loop (so no nexthop is built) and then increments rt->rt_nhn at the end of the loop (so the loop errors out trying to build more nexthops than were provided).\",\n  \"abstain\": true,\n  \"candidates\": []\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T22:27:49.572675+00:00",
+  "seconds": 3.4,
+  "prompt_tokens": 1980,
+  "completion_tokens": 145,
+  "reasoning_tokens": 39,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "989f9377df28a2072eb4d599529c7cada2afab8581185456886d084c1ab3ab4a"
+ },
+ "shown": [],
+ "est_tokens": 1885,
+ "n_commits": 0
+}

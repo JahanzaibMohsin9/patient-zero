@@ -1308,5 +1308,349 @@
   "bisect_mentioned": true,
   "culprit_before_report": true,
   "pool_position": 0.626
+ },
+ "BL-C0F770": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.529
+ },
+ "BL-7A378E": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-5A6150": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-EA86A7": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-6B5A0D": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-EC1F11": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 3,
+  "quoted_lines": [
+   "#include <linux/pagemap.h>",
+   "cluster_length = exfat_cluster_to_bytes(sbi, num_clusters);",
+   "cluster_offset = exfat_cluster_offset(sbi, offset);"
+  ],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.824
+ },
+ "BL-7677B2": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 2,
+  "quoted_lines": [
+   "hrtimer_set_expires(&link_data->beacon_timer,",
+   "mac80211_hwsim_tsf_to_boottime(data, tbtt));"
+  ],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.166
+ },
+ "BL-CB0CC4": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.845
+ },
+ "BL-FD4E68": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.326
+ },
+ "BL-5FFA43": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.707
+ },
+ "BL-B889F3": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.622
+ },
+ "BL-ACE26D": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-9DBF60": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-CB9F7F": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.325
+ },
+ "BL-EDB34A": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.708
+ },
+ "BL-0949D0": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-BDB757": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.175
+ },
+ "BL-479768": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-E2B00E": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.978
+ },
+ "BL-F77F88": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.527
+ },
+ "BL-FBDCD3": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-25EA72": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-4B0F45": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 3,
+  "quoted_lines": [
+   "XMDIO_WRITE(pdata, MDIO_MMD_VEND2, MDIO_PCS_DIG_CTRL, reg);",
+   "reg = XMDIO_READ(pdata, MDIO_MMD_VEND2, MDIO_PCS_DIG_CTRL);",
+   "reg |= XGBE_VEND2_MAC_AUTO_SW;"
+  ],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-1B5799": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.445
+ },
+ "BL-DEFE06": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-304214": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.976
+ },
+ "BL-A13A1E": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-071C2E": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.277
+ },
+ "BL-BAD796": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.232
+ },
+ "BL-155296": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-4AAB02": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.249
+ },
+ "BL-1C0C32": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": null
+ },
+ "BL-97068F": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.774
+ },
+ "BL-DAFD4C": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.105
+ },
+ "BL-3E812B": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 1.0
+ },
+ "BL-6CC84F": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": false,
+  "culprit_before_report": true,
+  "pool_position": 0.857
+ },
+ "BL-B471C3": {
+  "subject_in_report": false,
+  "sha_in_report": false,
+  "quotes_culprit_code": 0,
+  "quoted_lines": [],
+  "bisect_mentioned": true,
+  "culprit_before_report": true,
+  "pool_position": 0.652
  }
 }

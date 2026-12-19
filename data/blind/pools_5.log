@@ -1,0 +1,6 @@
+BL-EC1F11 fs/exfat 137 of 137 commits from 2024-08-07 | blobs fetched 255 | culprit in pool True
+BL-ACE26D kernel 2124 of 7389 commits from 2026-04-11 | blobs fetched 2486 | culprit in pool False
+BL-479768 drivers 1988 of 66990 commits from 2026-05-06 | blobs fetched 3729 | culprit in pool False
+BL-1B5799 drivers/usb 1769 of 1769 commits from 2024-08-07 | blobs fetched 2768 | culprit in pool True
+BL-155296 scripts 860 of 860 commits from 2024-08-02 | blobs fetched 0 | culprit in pool False
+BL-6CC84F fs 1278 of 1278 commits from 2024-08-01 | blobs fetched 1957 | culprit in pool True

@@ -1,0 +1,6 @@
+BL-6B5A0D drivers/gpu/drm 1720 of 21118 commits from 2026-07-15 | blobs fetched 2520 | culprit in pool False
+BL-B889F3 drivers/platform/x86 1534 of 1534 commits from 2024-08-05 | blobs fetched 0 | culprit in pool True
+BL-BDB757 arch 2098 of 15965 commits from 2025-12-24 | blobs fetched 6437 | culprit in pool True
+BL-4B0F45 drivers 2230 of 63410 commits from 2026-03-30 | blobs fetched 3717 | culprit in pool False
+BL-BAD796 drivers/pci 1562 of 1562 commits from 2024-08-01 | blobs fetched 511 | culprit in pool True
+BL-3E812B drivers/bluetooth 27 of 27 commits from 2024-08-07 | blobs fetched 0 | culprit in pool True

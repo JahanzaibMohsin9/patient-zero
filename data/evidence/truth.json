@@ -1363,5 +1363,227 @@
 "sha": "9b8b84879d4adc506b0d3944e20b28d9f3f6994b",
 "subject": "block: Increase BLK_DEF_MAX_SECTORS_CAP"
 }
+],
+"BL-C0F770": [
+{
+"sha": "7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2",
+"subject": "wifi: brcmfmac: map msgbuf RX packet IDs bidirectional"
+}
+],
+"BL-7A378E": [
+{
+"sha": "f918e380449880824c415a39214b553aa7f64d5d",
+"subject": "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+}
+],
+"BL-5A6150": [
+{
+"sha": "447cbe95ebb95392b5d8f6a01c0556826919ce23",
+"subject": "vlan: fix skb_under_panic and races when toggling HW VLAN offload"
+}
+],
+"BL-EA86A7": [
+{
+"sha": "97d65b544f48b2ee49f6aea32145e3e7969955dc",
+"subject": "KVM: Check for duplicate vcpu_id as early as possible"
+}
+],
+"BL-6B5A0D": [
+{
+"sha": "9813e158d13d51d20d9257879bf79da7abcc9107",
+"subject": "drm/drm_blend: allow blend mode property without PREMULTI"
+}
+],
+"BL-EC1F11": [
+{
+"sha": "82a81a7352bcf5f2756ac33d47ee0582737e9a85",
+"subject": "exfat: add iomap buffered I/O support"
+}
+],
+"BL-7677B2": [
+{
+"sha": "933f5bec98a123be286825e27e1186f829883519",
+"subject": "wifi: mac80211_hwsim: register beacon timer by calculating TBTT"
+}
+],
+"BL-CB0CC4": [
+{
+"sha": "059b7dbd20a6f0c539a45ddff1573cb8946685b5",
+"subject": "vsock/virtio: fix potential unbounded skb queue"
+}
+],
+"BL-FD4E68": [
+{
+"sha": "f304652609eae3814b0e9d11c75c0e0cb62da31f",
+"subject": "mm: vmscan: prepare for reparenting MGLRU folios"
+}
+],
+"BL-5FFA43": [
+{
+"sha": "d33e89d12295087afd108a42f5e240ff53820461",
+"subject": "thermal: core: Suspend thermal zones later and resume them earlier"
+}
+],
+"BL-B889F3": [
+{
+"sha": "dc1ec4fa86b2b8bba2b6122f2b4420217b5bae9e",
+"subject": "platform/x86: bitland-mifs-wmi: Add new Bitland MIFS WMI driver"
+}
+],
+"BL-ACE26D": [
+{
+"sha": "763aacf86f1baefb134c70813aa8c72d1675d738",
+"subject": "clocksource: Rewrite watchdog code completely"
+}
+],
+"BL-9DBF60": [
+{
+"sha": "a536be923191e2662369ee87e5d7beb50946c71c",
+"subject": "wifi: mac80211: Fix AAD/Nonce computation for management frames with MLO"
+}
+],
+"BL-CB9F7F": [
+{
+"sha": "f77f281b61183a5c0b87e6a4d101c70bd32c1c79",
+"subject": "fsverity: use a hashtable to find the fsverity_info"
+}
+],
+"BL-EDB34A": [
+{
+"sha": "94bd01253c3d5b1cd8955bdadeed24af02088094",
+"subject": "fsnotify: Track inode connectors for a superblock"
+}
+],
+"BL-0949D0": [
+{
+"sha": "cc6ed470caa201b25e9e7e1ca21144e17914644c",
+"subject": "drm/i915/vga: Avoid VGA arbiter during intel_vga_disable() for iGPUs"
+}
+],
+"BL-BDB757": [
+{
+"sha": "1471c517cf7dae1a6342fb821d8ed501af956dd0",
+"subject": "powerpc/iommu: bypass DMA APIs for coherent allocations for pre-mapped memory"
+}
+],
+"BL-479768": [
+{
+"sha": "cb3de96eea66f5e4a580086c6a1be46e765f97f4",
+"subject": "ipv6: preserve insertion order for same-scope addresses"
+}
+],
+"BL-E2B00E": [
+{
+"sha": "47c9214dcbea9043ac20441a285c7bb5486b8b2d",
+"subject": "bpf: fix the usage of BPF_TRAMP_F_SKIP_FRAME"
+}
+],
+"BL-F77F88": [
+{
+"sha": "aa125180c673881f88b528600b57865dc158b3a7",
+"subject": "platform/raspberrypi: Destage VCHIQ interface"
+}
+],
+"BL-FBDCD3": [
+{
+"sha": "f0914b8436c589b7ab32c614d8d7868eb4ebd5bf",
+"subject": "mpls: Hold dev refcnt for mpls_nh."
+}
+],
+"BL-25EA72": [
+{
+"sha": "56a06bd40fab64448aa6b84aa06b3dc470c1254a",
+"subject": "virtio_net: enable gso over UDP tunnel support."
+}
+],
+"BL-4B0F45": [
+{
+"sha": "42fd432fe6d320323215ebdf4de4d0d7e56e6792",
+"subject": "amd-xgbe: align CL37 AN sequence as per databook"
+}
+],
+"BL-1B5799": [
+{
+"sha": "8f5b7e2bec1c36578fdaa74a6951833541103e27",
+"subject": "usb: hub: fix detection of high tier USB3 devices behind suspended hubs"
+}
+],
+"BL-DEFE06": [
+{
+"sha": "c0f691388992c708436ab5f6e810865be6ddf5c6",
+"subject": "intel_idle: Use subsys_initcall_sync() for initialization"
+}
+],
+"BL-304214": [
+{
+"sha": "3f84d577b79d2fce8221244f2509734940609ca6",
+"subject": "af_unix: Inherit sk_flags at connect()."
+}
+],
+"BL-A13A1E": [
+{
+"sha": "9c03e30e3ade32136fed5a4ab7872dcb205687d3",
+"subject": "PCI: imx6: Skip link up workaround for newer platforms"
+}
+],
+"BL-071C2E": [
+{
+"sha": "0ff67f990bd45726e0d9e91111d998e7a3595b32",
+"subject": "mm, swap: remove swap slot cache"
+}
+],
+"BL-BAD796": [
+{
+"sha": "1f340724419eda8ab07a20edcaf5ec8f70134231",
+"subject": "PCI: of: Create device tree PCI host bridge node"
+}
+],
+"BL-155296": [
+{
+"sha": "d1d0963121769d8d16150b913fe886e48efefa51",
+"subject": "tools: fix annoying \"mkdir -p ...\" logs when building tools in parallel"
+}
+],
+"BL-4AAB02": [
+{
+"sha": "52fbe173baa4df9d14bd733f42ee6b9ceab8299b",
+"subject": "media: uvcvideo: Invert default value for nodrop module param"
+}
+],
+"BL-1C0C32": [
+{
+"sha": "6561f0e547be221f411fda5eddfcc5bd8bb058a5",
+"subject": "net: pcs: pcs-lynx: implement pcs_inband_caps() method"
+}
+],
+"BL-97068F": [
+{
+"sha": "665745f274870c921020f610e2c99a3b1613519b",
+"subject": "PCI/bwctrl: Re-add BW notification portdrv as PCIe BW controller"
+}
+],
+"BL-DAFD4C": [
+{
+"sha": "7029acd8a950393ee3a3d8e1a7ee1a9b77808a3b",
+"subject": "io_uring/rsrc: get rid of per-ring io_rsrc_node list"
+}
+],
+"BL-3E812B": [
+{
+"sha": "610712298b11b2914be00b35abe9326b5dbb62c8",
+"subject": "Bluetooth: btusb: Don't fail external suspend requests"
+}
+],
+"BL-6CC84F": [
+{
+"sha": "fa4983862e506d395acc1b8d14dbebf63acc2e82",
+"subject": "nfsd: add LOCALIO support"
+}
+],
+"BL-B471C3": [
+{
+"sha": "ee4cdf7ba857a894ad1650d6ab77669cbbfa329e",
+"subject": "netfs: Speed up buffered reading"
+}
 ]
 }

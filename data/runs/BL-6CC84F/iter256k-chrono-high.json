@@ -1,0 +1,41 @@
+{
+ "case": "BL-6CC84F",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{ \"bug_summary\": \"Build failure with CONFIG_NFS_LOCALIO=y: fs/nfs/localio.o references nfs_to, nfs_uuid_* and nfs_open_local_fh, which live in fs/nfs_common/nfslocalio.c, but NFS_COMMON_LOCALIO_SUPPORT resolves to the wrong value so that object is not linked into vmlinux.\", \"abstain\": false, \"candidates\": [ { \"id\": \"C2322\", \"quote\": \"+config NFS_COMMON_LOCALIO_SUPPORT\\n+\\ttristate\\n+\\tdefault n\\n+\\tdefault y if NFSD=y || NFS_FS=y\\n+\\tdefault m if NFSD=m && NFS_FS=m\", \"reason\": \"This is the commit that created the LOCALIO Kconfig/Makefile split: nfslocalio.o (which defines nfs_to, nfs_uuid_begin/end, nfs_uuid_invalidate_one_client and, later, nfs_open_local_fh) is built only for CONFIG_NFS_COMMON_LOCALIO_SUPPORT, while fs/nfs/localio.o is built for CONFIG_NFS_LOCALIO. The leading unconditional 'default n' defeats the later NFSD/NFS_FS defaults, so with CONFIG_NFS_LOCALIO=y (which forces NFSD && NFS_FS) the common object is missing or a module while the client object is built into vmlinux, producing exactly the undefined references in the log; the report's x86_64/aarch64 difference is a config/link difference (module vs built-in), with the aarch64 linker additionally rejecting the ADRP relocation against the undefined preemptible symbol.\" , \"confidence\": 0.85 } , { \"id\": \"C2535\", \"quote\": \"+nfs-$(CONFIG_NFS_LOCALIO) += localio.o\\n...\\n+ localio = nfs_open_local_fh(&clp->cl_uuid, clp->cl_rpcclient,\\n+ cred, fh, mode);\\n...\\n+ init_sync_kiocb(&iocb->kiocb, nfs_to->nfsd_file_file(localio));\", \"reason\": \"This commit adds fs/nfs/localio.o to the build and introduces the actual references to nfs_to and nfs_open_local_fh that the linker reports. It is the first point where a bisect on this configuration can see the vmlinux link fail, but it only exposes the Kconfig defect created by C2322 rather than being its root cause.\" , \"confidence\": 0.1 } , { \"id\": \"C5183\", \"quote\": \"+void nfsd_localio_ops_init(void)\\n+{\\n+\\tnfs_to = &nfsd_localio_ops;\\n+}\", \"reason\": \"This adds fs/nfsd/localio.o, which also references nfs_to; when NFSD is modular it can fail modpost against the same missing nfslocalio.o, so a bisect that builds modules could stop here. The reported log only shows fs/nfs/localio.o, so it is a less likely landing point than C2322/C2535.\" , \"confidence\": 0.05 } ] }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T22:45:44.954483+00:00",
+  "seconds": 134.8,
+  "prompt_tokens": 47979,
+  "completion_tokens": 13215,
+  "reasoning_tokens": 12504,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "f651117c932f3dcbb0c343604ad24029d4c98bab135dc5d1bb1849d803fa769a"
+ },
+ "shown": [
+  "C2777",
+  "C8076",
+  "C4471",
+  "C5832",
+  "C2322",
+  "C9959",
+  "C5183",
+  "C4108",
+  "C1521",
+  "C2535",
+  "C4757",
+  "C8810",
+  "C6732",
+  "C1907",
+  "C5006",
+  "C4187",
+  "C1430",
+  "C3985"
+ ],
+ "est_tokens": 42085,
+ "n_commits": 18
+}

@@ -1,0 +1,25 @@
+{
+ "rule": "The 20 primary-benchmark cases with the smallest full-history prompts (chosen by size only, before any control run). The recorded culprit is removed from the history; everything else is identical to the full-history request. The right answer is to abstain.",
+ "cases": [
+  "RG-7C519D",
+  "RG-BD8487",
+  "RG-44EFAB",
+  "RG-3AE03F",
+  "RG-2F6CB9",
+  "RG-C4B652",
+  "RG-5D20AA",
+  "RG-B0498D",
+  "RG-9033A3",
+  "RG-B2B0C9",
+  "RG-0ADEF9",
+  "RG-2E199D",
+  "RG-503F71",
+  "RG-415C5D",
+  "RG-DB1F74",
+  "RG-E0ECF7",
+  "RG-29D8B6",
+  "RG-FDBBF9",
+  "RG-DA409B",
+  "RG-2914AB"
+ ]
+}

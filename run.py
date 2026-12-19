@@ -16,7 +16,7 @@ RUNS = ROOT / "data" / "runs"
 
 
 def out_path(case, arm, budget, order, effort):
-    tag = f"{arm}" if arm in ("whole", "fixonly") else f"{arm}{budget // 1000}k"
+    tag = f"{arm}" if arm in ("whole", "fixonly", "scan", "nocul") else f"{arm}{budget // 1000}k"
     return RUNS / case["id"] / f"{tag}-{order}-{effort}.json"
 
 

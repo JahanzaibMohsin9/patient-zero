@@ -1,0 +1,32 @@
+{
+ "case": "BL-304214",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"AF_UNIX socket option change (SO_PASSRIGHTS) broke Xorg/OpenGL fd-passing over AF_UNIX sockets, producing permission errors (-13 / EPERM) and a modeset failure when the power chord is re-plugged; reverting the patch on 6.16-rc1 fixes it.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C9236\",\n      \"quote\": \"+\\tif (UNIXCB(skb).fp && !other->sk_scm_rights) {\\n+\\t\\terr = -EPERM;\\n+\\t\\tgoto out_unlock;\\n+\\t}\",\n      \"reason\": \"This is the SO_PASSRIGHTS commit the reporter bisected to and reverted. It makes sendmsg()/queue_oob() fail with -EPERM whenever an skb carries passed file descriptors and the peer's sk_scm_rights flag is not set, which breaks Xorg's SCM_RIGHTS fd passing (DRI/DRM, Present flip) and surfaces as the -13/permission-denied errors. The new sk_scm_rights state (defaulted only in unix_create1) is not consistently propagated, so legitimate fd-passing peers are refused.\"\n    ,\n      \"confidence\": 0.8\n    },\n    {\n      \"id\": \"C5903\",\n      \"quote\": \"+\\tnewsk->sk_scm_recv_flags = other->sk_scm_recv_flags;\",\n      \"reason\": \"This commit changes where the PASS* flags are inherited (at connect() instead of accept()). Any error in that inheritance path leaves embryo/accepted sockets with the wrong SCM flags, which feeds directly into the SO_PASSRIGHTS checks added by C9236 and can make fd reception/sending fail.\",\n      \"confidence\": 0.1\n    },\n    {\n      \"id\": \"C1232\",\n      \"quote\": \"-\\treturn test_bit(SOCK_PASSCRED, &sock->flags) ||\\n-\\t\\ttest_bit(SOCK_PASSPIDFD, &sock->flags);\\n+\\treturn sk->sk_scm_credentials || sk->sk_scm_pidfd;\",\n      \"reason\": \"Moving SOCK_PASS{CRED,PIDFD,SEC} from struct socket to struct sock changed when and how these bits are visible (e.g. during accept()), which is the semantic groundwork for the SO_PASSRIGHTS regression and could cause credential/fd handling differences on inherited sockets.\",\n      \"confidence\": 0.1\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:19:08.749672+00:00",
+  "seconds": 22.5,
+  "prompt_tokens": 13370,
+  "completion_tokens": 1365,
+  "reasoning_tokens": 793,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "3567cb1be624481ad7a5514f3b07e846ce77505f090bf30ea03a7211152ae32b"
+ },
+ "shown": [
+  "C6546",
+  "C8782",
+  "C6315",
+  "C6112",
+  "C1499",
+  "C7579",
+  "C1232",
+  "C5903",
+  "C9236"
+ ],
+ "est_tokens": 12024,
+ "n_commits": 9
+}

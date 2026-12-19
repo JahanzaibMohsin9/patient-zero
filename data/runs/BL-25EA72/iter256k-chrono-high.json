@@ -1,0 +1,24 @@
+{
+ "case": "BL-25EA72",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"virtio_net checksum offload regression with Cloud Hypervisor: hdr->hdr.flags loses VIRTIO_NET_HDR_F_NEEDS_CSUM\", \"abstain\": true, \"candidates\": []}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T22:28:06.634100+00:00",
+  "seconds": 4.5,
+  "prompt_tokens": 1498,
+  "completion_tokens": 205,
+  "reasoning_tokens": 147,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "54cae6c2f6f83380a568796799a0a2c1c6aadc27293f2b149b0e75ac6e92c947"
+ },
+ "shown": [
+  "C3114"
+ ],
+ "est_tokens": 1350,
+ "n_commits": 1
+}

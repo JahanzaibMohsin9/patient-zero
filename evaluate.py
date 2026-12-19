@@ -49,10 +49,14 @@ MODEL = "subq-savant-1.4"
 HOUSEKEEPING = "Thread for updating minor properties of tracked regressions"
 
 EXPERIMENTS = [
-    dict(key="dir", file="regz_cases.json", title="Report to culprit, subsystem history with full diffs", k=(1, 3, 5),
+    dict(key="dir", file="regz_cases.json", title="Report to culprit, subsystem history, every commit with its diff", k=(1, 3, 5),
          arms=["whole", "bm25256k", "bm2564k", "recent64k", "fixonly", "bm25-alone"]),
     dict(key="range", file="release_cases.json", title="Report to culprit, every commit in the release range (one line each)", k=(1, 3, 5),
          arms=["whole", "bm2564k", "bm25-alone"]),
+    dict(key="blind", file="blind_cases.json", title="Blind: report to culprit, search scope taken from the report, not the culprit", k=(1, 3, 5),
+         arms=["whole", "iter256k", "hyb256k", "mq256k", "bm25256k", "bm2564k", "fixonly", "bm25-alone"], optional=True),
+    dict(key="control", file="regz_cases.json", subset="control_cases.json", title="Negative control: full history with the recorded culprit removed", k=(1,),
+         arms=["nocul"], optional=True),
     dict(key="fix", file="cases.json", title="Fix to the commit that introduced the bug (Fixes: tag hidden)", k=(1, 3),
          arms=["whole", "bm2564k", "filehist64k", "fixonly", "blame-context", "blame-bszz"]),
 ]
@@ -60,6 +64,10 @@ ARM_LABEL = {
     "whole": "Savant, full history (one request)",
     "bm25256k": "Savant, BM25 top 256k tokens",
     "bm2564k": "Savant, BM25 top 64k tokens",
+    "iter256k": "Savant, iterative: one line per commit, then 256k of the diffs it chose (2 requests)",
+    "mq256k": "Savant, multi-query BM25 fused with recency, top 256k tokens",
+    "hyb256k": "Savant, hybrid BM25 + dense embeddings (bge-small), top 256k tokens",
+    "nocul": "Savant, full history with the culprit removed (right answer: abstain)",
     "recent64k": "Savant, most recent 64k tokens",
     "filehist64k": "Savant, git log of the fixed files (64k)",
     "fixonly": "Savant, no history (memory check)",
@@ -82,6 +90,61 @@ def norm(line):
 
 
 ELISION = re.compile(r"^[+\- ]?\s*(\.\.\.|\u2026|\[\.\.\.\])\s*$")
+
+
+def split_block(block):
+    """(message lines, [(file, sign, text)] diff lines) of a commit as it was shown."""
+    i = block.find("\ndiff --git ")
+    msg, diff = (block, "") if i < 0 else (block[:i], block[i:])
+    out, f = [], None
+    for ln in diff.splitlines():
+        if ln.startswith("diff --git "):
+            f = ln.split(" b/")[-1]
+            continue
+        if ln.startswith(("+++", "---", "@@", "index ", "new file", "deleted file", "similarity", "rename ", "old mode", "new mode", "[diff truncated")):
+            continue
+        if ln[:1] in "+- ":
+            out.append((f, ln[:1], norm(ln[1:])))
+    return [norm(l) for l in msg.splitlines() if norm(l)], out
+
+
+def quote_v2(quote, block):
+    """Scoring v2 (stricter than v1). Each quoted line is located: a line that starts with + or - must match a line
+    the diff ADDS or REMOVES with that sign; any other line must match a diff line or a commit-message line.
+    "code" evidence needs every line located and at least one changed line; "message" evidence means every line
+    came from the commit message. Lines may come from several files. A line that is only "+" or "-" (a blank added
+    or removed line) is skipped. A quote with no real line breaks but literal "\\n" separators is read both ways and
+    passes if either reading passes. Returns (verified, evidence)."""
+    quote = quote.replace("\\t", "\t")
+    if "\n" not in quote.strip() and "\\n" in quote:
+        alt = quote_v2(quote.replace("\\n", "\n"), block)
+        if alt[0]:
+            return alt
+    lines = [l for l in quote.splitlines() if norm(l) and not ELISION.match(l) and norm(l) not in ("+", "-")]
+    if not lines:
+        return False, "none"
+    msg, diff = split_block(block)
+    msgset = set(msg)
+    signed = {(sg, t) for _, sg, t in diff}
+    anyline = {t for _, _, t in diff}
+    changed, inmsg = 0, 0
+    for l in lines:
+        sg = l[:1]
+        if sg in "+-" and norm(l[1:]):
+            if (sg, norm(l[1:])) in signed:
+                changed += 1
+                continue
+            return False, "none"
+        t = norm(l)
+        if t in anyline:
+            continue
+        if t in msgset:
+            inmsg += 1
+            continue
+        return False, "none"
+    if inmsg == len(lines):
+        return True, "message"
+    return (True, "code") if changed else (False, "none")
 
 
 def quote_ok(quote, block):
@@ -173,8 +236,14 @@ def score_run(exp, case, arm, idmap, rev, blocks, truth):
     base.update(request_sha256=meta.get("request_sha256"), prompt_tokens=meta.get("prompt_tokens"), completion_tokens=meta.get("completion_tokens"),
                 reasoning_tokens=meta.get("reasoning_tokens"), seconds=meta.get("seconds"), finish_reason=meta.get("finish_reason"),
                 n_commits=rec.get("n_commits"), est_tokens=rec.get("est_tokens"), started=meta.get("started"))
+    if arm == "iter256k":
+        sf = run_file(case["id"], "scan")
+        srec = json.loads(sf.read_text("utf8")) if sf.exists() else {}
+        sm = srec.get("meta") or {}
+        base.update(calls=2, scan_tokens=sm.get("prompt_tokens"), prompt_tokens=(base["prompt_tokens"] or 0) + (sm.get("prompt_tokens") or 0),
+                    seconds=round((base["seconds"] or 0) + (sm.get("seconds") or 0), 1), scan_sha256=sm.get("request_sha256"))
     shown = set(rec.get("shown") or [])
-    base["truth_in_input"] = (arm != "fixonly") and bool({idmap[t] for t in truth_set} & shown)
+    base["truth_in_input"] = (arm not in ("fixonly", "nocul")) and bool({idmap[t] for t in truth_set if t in idmap} & shown)
     if meta.get("error") or not rec.get("content"):
         return dict(base, status="error", error=str(meta.get("error") or "empty response")[:200], hit1=False, hit3=False, hit5=False, abstain=False)
     ans = parse(rec["content"])
@@ -192,17 +261,22 @@ def score_run(exp, case, arm, idmap, rev, blocks, truth):
     ids = [str(c.get("id", "")).strip() for c in cands]
     picks = [rev.get(i) for i in ids]
     abstain = bool(ans.get("abstain")) or not cands
-    qv = None
+    if arm == "nocul":  # the culprit is not in the input: the right answer is to abstain
+        conf = cands[0].get("confidence") if cands else None
+        return dict(base, status="ok", hit1=abstain, hit3=abstain, hit5=abstain, abstain=abstain, confidence=conf,
+                    confident_wrong=(not abstain) and conf is not None and conf >= 0.7, picks=[x for x in picks if x][:3], invented=sum(1 for i in ids if i not in shown))
+    qv, q2, ev = None, None, None
     if cands and picks[0]:
         blk = blocks.get(f"{case['id']}|{picks[0]}")
         if blk is not None:
             q = cands[0].get("quote", "")
             qv = (bool(norm(q)) and norm(q) in norm(blk)) if exp["key"] == "range" else quote_ok(q, blk)
+            q2, ev = (qv, "subject" if qv else "none") if exp["key"] == "range" else quote_v2(q, blk)
     hits = [any(p in truth_set for p in picks[:k]) for k in (1, 3, 5)]
     if case.get("decoy"):
         hits = [abstain] * 3
     return dict(base, status="ok", hit1=hits[0], hit3=hits[1], hit5=hits[2], abstain=abstain, picks=[p or ("invented:" + i) for p, i in zip(picks, ids)],
-                quote_verified=qv, invented=sum(1 for i in ids if i not in shown), confidence=cands[0].get("confidence") if cands else None)
+                quote_verified=qv, quote_v2=q2, evidence=ev, joint1=bool(hits[0] and q2), joint1_v1=bool(hits[0] and qv), invented=sum(1 for i in ids if i not in shown), confidence=cands[0].get("confidence") if cands else None)
 
 
 def score_offline(exp, case, arm, bm25, blame):
@@ -222,9 +296,40 @@ def score_offline(exp, case, arm, bm25, blame):
                 abstain=not ranked, picks=ranked[:3])
 
 
+def paraphrases(case, subject):
+    """The report contains 75% or more of the words of the culprit subject (after its "prefix: ")."""
+    tail = subject.lower().split(": ")[-1]
+    words = re.findall(r"[a-z0-9_]{3,}", tail)
+    have = set(re.findall(r"[a-z0-9_]{3,}", (case.get("report_subject", "") + " " + case.get("report", "")).lower()))
+    return len(words) >= 4 and sum(w in have for w in words) / len(words) >= 0.75
+
+
+def size_band(n):
+    return "history under 500 commits" if n < 500 else "history 500-1,499 commits" if n < 1500 else "history 1,500+ commits"
+
+
+def calibration(rows, arms):
+    """Answer only when the top pick's stated confidence is at least t: coverage = answered / scheduled,
+    accuracy = right first / answered. Abstentions and failures never count as answered."""
+    out = {}
+    for arm in arms:
+        rs = [r for r in rows if r["arm"] == arm]
+        if not rs or not any(r.get("confidence") is not None for r in rs):
+            continue
+        pts = []
+        for t in (0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
+            ans = [r for r in rs if r["status"] == "ok" and not r.get("abstain") and r.get("confidence") is not None and r["confidence"] >= t]
+            ok = sum(bool(r["hit1"]) for r in ans)
+            pts.append(dict(t=t, answered=len(ans), right=ok, coverage=round(len(ans) / len(rs), 3), accuracy=round(ok / len(ans), 3) if ans else None))
+        out[arm] = pts
+    return out
+
+
 def strata_for(exp, case, leak, search_row):
     if exp["key"] == "fix":
         return ["decoys"] if case.get("decoy") else ["all", case["fix_kind"]]
+    if exp["key"] == "control":
+        return ["all"]
     out = ["all", "bisect mentioned" if case.get("bisect_mentioned") else "no bisect mentioned"]
     if leak and leak.get("quotes_culprit_code"):
         out.append("report quotes culprit code")
@@ -232,6 +337,15 @@ def strata_for(exp, case, leak, search_row):
         out.append("report does not quote culprit code")
     if exp["key"] == "range":
         out.append("merge window" if len(case["pool"]) > 3000 else "rc to rc")
+    else:
+        out.append(size_band(len(case["pool"])))
+    if exp["key"] == "blind":
+        out.append("culprit inside the blind history" if case["truth"][0] in set(case["pool"]) else "culprit outside the blind history")
+        out.append("scoped by subject prefix" if case["scope_rule"]["rule"] == "A" else "scoped by mailing list")
+    if not case.get("bisect_mentioned") and not (leak and leak.get("quotes_culprit_code")):
+        out.append("no bisect mentioned and no culprit code quoted")
+    if paraphrases(case, case.get("truth_subject") or ""):
+        out.append("report paraphrases the culprit subject")
     if search_row is not None and search_row.get("status") == "ok":
         out.append("BM25-64k input had the culprit" if search_row.get("truth_in_input") else "BM25-64k input missed the culprit")
     return out
@@ -253,6 +367,17 @@ def summarize(rows, arms, ks):
                  truth_missing_answered=sum(1 for r in done if r.get("calls") and r["arm"] != "fixonly" and not r.get("truth_in_input")),
                  quote_verified=sum(r.get("quote_verified") is True for r in done),
                  quote_checked=sum(r.get("quote_verified") is not None for r in done),
+                 quote_v2_verified=sum(r.get("quote_v2") is True for r in done),
+                 evidence_code=sum(r.get("evidence") == "code" for r in done),
+                 evidence_message=sum(r.get("evidence") == "message" for r in done),
+                 joint1=sum(bool(r.get("joint1")) for r in rs),
+                 joint1_v1=sum(bool(r.get("joint1_v1")) for r in rs),
+                 joint1_ci95=wilson(sum(bool(r.get("joint1")) for r in rs), n),
+                 hit1_unverified=sum(1 for r in done if r["hit1"] and r.get("quote_v2") is False),
+                 no_evidence_answered=sum(1 for r in done if r.get("calls") and r["arm"] not in ("fixonly",) and not r.get("truth_in_input")),
+                 no_evidence_abstained=sum(1 for r in done if r.get("calls") and r["arm"] not in ("fixonly",) and not r.get("truth_in_input") and r.get("abstain")),
+                 no_evidence_confident=sum(1 for r in done if r.get("calls") and r["arm"] not in ("fixonly",) and not r.get("truth_in_input") and not r.get("abstain") and (r.get("confidence") or 0) >= 0.7),
+                 no_evidence_conf90=sum(1 for r in done if r.get("calls") and r["arm"] not in ("fixonly",) and not r.get("truth_in_input") and not r.get("abstain") and (r.get("confidence") or 0) >= 0.9),
                  invented_ids=sum(r.get("invented") or 0 for r in done),
                  calls_per_case=1 if model else 0,
                  mean_input_tokens=mean([r["prompt_tokens"] for r in model if r.get("prompt_tokens")]),
@@ -275,12 +400,15 @@ def paired(rows, a, b, ks):
     rb = {r["case"]: r for r in rows if r["arm"] == b and r["status"] in ("ok", "no-model")}
     common = sorted(set(ra) & set(rb))
     out = dict(a=a, b=b, n=len(common))
-    for k in ks:
-        x = [int(bool(ra[c][f"hit{k}"])) for c in common]
-        y = [int(bool(rb[c][f"hit{k}"])) for c in common]
+    for k in list(ks) + ["joint1"]:
+        key = k if k == "joint1" else f"hit{k}"
+        if k == "joint1" and not any("joint1" in ra[c] for c in common):
+            continue
+        x = [int(bool(ra[c].get(key))) for c in common]
+        y = [int(bool(rb[c].get(key))) for c in common]
         win = sum(1 for i, j in zip(x, y) if i and not j)
         loss = sum(1 for i, j in zip(x, y) if j and not i)
-        out[f"hit{k}"] = dict(a=sum(x), b=sum(y), wins=win, losses=loss, ties=len(common) - win - loss,
+        out[key] = dict(a=sum(x), b=sum(y), wins=win, losses=loss, ties=len(common) - win - loss,
                               mcnemar_p=mcnemar_exact(win, loss), diff=round((sum(x) - sum(y)) / len(common), 3) if common else 0,
                               diff_ci95=boot_diff(x, y))
     return out
@@ -292,10 +420,28 @@ def evaluate():
     bm25 = json.loads((EV / "bm25_alone.json").read_text("utf8"))
     leaks = json.loads((EV / "leak_audit.json").read_text("utf8"))
     blame = json.loads((DATA / "blame.json").read_text("utf8"))
-    manifest, metrics = [], dict(model=MODEL, request=dict(reasoning_effort="high", max_tokens=48000, temperature="fixed by the API at 1",
+    trunc = json.loads((EV / "truncation.json").read_text("utf8")) if (EV / "truncation.json").exists() else {}
+    fixc = json.loads((EV / "fix_confirmation.json").read_text("utf8")) if (EV / "fix_confirmation.json").exists() else {}
+    manifest, metrics = [], dict(scoring=dict(
+        version=2,
+        hit="a pick is right when its SHA is the culprit regzbot recorded; failures count as misses in 'scheduled' rates",
+        quote_v1="every quoted line appears somewhere in the picked commit as shown (literal \\t = tab, '...' lines skipped); kept for comparison",
+        quote_v2="lines quoted with + or - must be lines that commit adds or removes, with that sign; other lines must be diff context or commit-message lines; at least one changed line for 'code' evidence; blank sign-only lines skipped; literal \\n separators read as line breaks if that verifies",
+        joint1="right first AND the top pick's quote verifies under v2 (joint1_v1 uses v1)",
+        changes="v1 (published 2026-12-18, metrics hash c150c85904ff33c9) had no v2 quotes, joint metric, size, paraphrase, truncation or calibration fields; hit counts are unchanged"),
+        model=MODEL, request=dict(reasoning_effort="high", max_tokens=48000, temperature="fixed by the API at 1",
                                                            response_format="json_schema"), experiments={})
     for exp in EXPERIMENTS:
+        if exp.get("optional") and not (DATA / exp["file"]).exists():
+            continue
         cases = json.loads((DATA / exp["file"]).read_text("utf8"))["cases"]
+        if exp.get("subset"):
+            if not (DATA / exp["subset"]).exists():
+                continue
+            keep = json.loads((DATA / exp["subset"]).read_text("utf8"))["cases"]
+            cases = [c for c in cases if c["id"] in set(keep)]
+        if exp["key"] == "blind" and not any(run_file(c["id"], "whole").exists() for c in cases):
+            continue
         excluded = [c["id"] for c in cases if HOUSEKEEPING in c.get("report_subject", "")]
         cases = [c for c in cases if c["id"] not in excluded]
         rows, case_strata = [], {}
@@ -313,6 +459,10 @@ def evaluate():
             big = next((r for r in crow if r["arm"] == "bm25256k"), None)
             if big is not None and big.get("status") == "ok":
                 st.append("BM25-256k input had the culprit" if big.get("truth_in_input") else "BM25-256k input missed the culprit")
+            if exp["key"] in ("dir", "blind") and c["id"] in fixc:
+                st.append("maintainers' fix also names the culprit" if fixc[c["id"]]["confirmed_by"] else "only the tracker names the culprit")
+            if exp["key"] == "dir" and c["id"] in trunc:
+                st.append("culprit diff truncated" if trunc[c["id"]]["culprit_truncated"] else "culprit diff complete")
             if not c.get("decoy") and all(r["status"] in ("ok", "no-model") for r in crow):
                 st.append("every method answered")
             for r in crow:
@@ -329,8 +479,18 @@ def evaluate():
             e["strata"][s] = dict(
                 cases=len({r["case"] for r in rs}),
                 arms=summarize(rs, arms, exp["k"]),
-                paired=[paired(rs, "whole", b, exp["k"]) for b in arms if b != "whole"],
+                paired=[paired(rs, "whole", b, exp["k"]) for b in arms if b != "whole" and "whole" in arms],
             )
+        e["calibration"] = calibration([r for r in rows if "all" in r["strata"]], exp["arms"])
+        if exp["key"] == "dir" and trunc:
+            tc = [trunc[c["id"]] for c in cases if c["id"] in trunc]
+            e["truncation"] = dict(
+                rule="each commit's diff is cut at 24,000 characters (pz/pack.py MAX_COMMIT_CHARS); the cut is marked in the prompt",
+                cases=len(tc), cases_with_a_cut=sum(1 for t in tc if t["pool_truncated"]),
+                pool_commits=sum(t["pool"] for t in tc), pool_commits_cut=sum(t["pool_truncated"] for t in tc),
+                culprits_cut=sorted(c["id"] for c in cases if trunc.get(c["id"], {}).get("culprit_truncated")),
+                shown={a: dict(shown=sum(t["arms"].get(a, {}).get("shown", 0) for t in tc), cut=sum(t["arms"].get(a, {}).get("truncated", 0) for t in tc))
+                       for a in ("whole", "bm25256k", "bm2564k", "recent64k")})
         metrics["experiments"][exp["key"]] = e
         manifest += rows
     return metrics, manifest
@@ -370,7 +530,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "metrics.json").write_text(blob, "utf8")
         (d / "manifest.json").write_text(json.dumps(manifest, indent=0, sort_keys=True), "utf8")
-        cols = ["experiment", "case", "arm", "status", "hit1", "hit3", "hit5", "abstain", "truth_in_input", "quote_verified", "invented",
+        cols = ["experiment", "case", "arm", "status", "hit1", "hit3", "hit5", "abstain", "truth_in_input", "quote_verified", "quote_v2", "evidence", "joint1", "confidence", "invented",
                 "prompt_tokens", "completion_tokens", "seconds", "calls", "pool_size", "n_commits", "request_sha256", "model", "truth", "picks", "strata", "error"]
         with open(d / "manifest.csv", "w", newline="", encoding="utf8") as f:
             w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")

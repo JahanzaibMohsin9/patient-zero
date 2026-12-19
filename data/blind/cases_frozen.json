@@ -1,0 +1,1341 @@
+{
+ "created": "2026-12-18T18:14:57.484891+00:00",
+ "rules": "Blind benchmark: report -> culprit, where the search scope comes from the report, never from the culprit.\n\npython regz/build_blind.py select --n 30     # choose and freeze the cases (data/blind/cases_frozen.json)\npython regz/build_blind.py pools            # build each case's candidate pool under the token cap (needs blobs)\n\nSelection, decided before any model run and applied in a fixed order (newest culprit first, the same order\nbuild_regz.py used), over regzbot regressions that are NOT among the 70 cases of the primary benchmark:\n  * the same report rules as the primary benchmark: the first linked message is a report, not a patch; it has a\n    date; after cleaning it is at least 200 characters; it does not contain the culprit's subject; the culprit was\n    committed before the report and is not a merge;\n  * non-security: the title and report do not mention CVE, security, exploit, vulnerability or privilege;\n  * the first message is not an [RFC] posting either, and the report does not contain 75% or more of the\n    culprit subject's words (a fuzzier version of the subject check, which catches near-verbatim quotes);\n  * the report can be scoped blind by rule A or rule B below; otherwise it is skipped.\n\nScope, from the report only:\n  * rule A, the subject prefix: the first \"name:\" token of the cleaned subject (\"r8169\", \"io_uring/futex\",\n    \"platform/x86\"); the reference commits are those from the 365 days before the report whose subject starts with it;\n  * rule B, the mailing list (only if rule A gives nothing): the lore list the report was sent to, if it is a\n    subsystem list (not lkml, stable, regressions or all); the reference commits are those from the 365 days before\n    the report that touch a path listed (F:) under a MAINTAINERS entry for that list (L:). MAINTAINERS is read at\n    the clone's HEAD; it records who maintains what, not which commit broke anything;\n  * at least 5 reference commits are required. The scope is the deepest directory that 80% of the reference commits\n    touch (commits that only touch Documentation/, include/ or MAINTAINERS are not counted); if no directory below the\n    top level reaches 80%, the top-level directory they touch most;\n  * the pool is every non-merge commit touching the scope, newest first back from the report date, added until\n    the history reaches the token cap (2.5M tokens, the largest size that has answered reliably), then shown oldest\n    first. Diffs are limited to the scope.\nThe culprit is NOT used for any of this. Whether it falls inside the pool is an outcome we report (\"coverage\").\n",
+ "skipped": {
+  "culprit committed after report": 16,
+  "report names the culprit": 86,
+  "first message is a patch": 163,
+  "cannot be scoped from the subject prefix or mailing list": 27,
+  "report not fetched": 1,
+  "culprit is a merge or empty": 1,
+  "security-related": 1,
+  "report too short": 5
+ },
+ "cases": [
+  {
+   "id": "BL-C0F770",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-wireless",
+    "reference_commits": 2939,
+    "dir_share": {
+     "drivers": 0.8,
+     "drivers/net": 0.8,
+     "drivers/net/wireless": 0.8,
+     "drivers/net/wireless/realtek": 0.21,
+     "net": 0.21,
+     "drivers/net/wireless/mediatek": 0.19
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-wireless/b010a7fa-73ea-43fa-a020-c2ea706295dd@itsolution.at/",
+   "report_subject": "[REGRESSION] brcmfmac BCM43602: DMAR read faults and firmware timeouts on 7.3.3 with intel_iommu=on, works on 7.2.14 / with iommu=pt",
+   "report": "Hi,\n\nsince updating from 7.2.14 to 7.3.3 (Fedora 44 kernels), the\nBCM43602 Wi-Fi in my Dell XPS 15 9550 is unusable when the Intel\nIOMMU is in translation mode. Booting with iommu=pt fixes it.\n\nHardware: Dell XPS 15 9550, BIOS 1.14.0 02/13/2020\nDevice:\u00a0 \u00a0Broadcom BCM43602 [14e4:43ba], PCIe, brcmfmac (msgbuf)\nFirmware: BCM43602/1 wl0: Nov 10 2015 06:38:10 version 7.35.177.61\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 (r598657) FWID 01-ea662a8c (linux-firmware)\nCmdline:\u00a0 ... intel_iommu=on\n\nResults:\n- 7.2.14-200.fc44.x86_64:\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 works\n- 7.3.3-200.fc44.x86_64:\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0broken\n- 7.3.3-200.fc44.x86_64 + iommu=pt:\u00a0 works\n\nUserspace and firmware are identical in all three cases.\n\nThe firmware loads fine, then a few seconds later the IOMMU\nrejects DMA reads from the card:\n\n \u00a0 brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43602/1 wl0: Nov 10 \n2015 06:38:10 version 7.35.177.61 (r598657) FWID 01-ea662a8c\n \u00a0 brcmfmac 0000:02:00.0 wlp2s0: renamed from wlan0\n \u00a0 DMAR: DRHD: handling fault status reg 2\n \u00a0 DMAR: [DMA Read NO_PASID] Request device [0000:02:00.0] fault addr \n0xfff83000 [fault reason 0x06] PTE Read access is not set\n \u00a0 DMAR: [DMA Read NO_PASID] Request device [0000:02:00.0] fault addr \n0xfff80000 [fault reason 0x06] PTE Read access is not set\n \u00a0 DMAR: [DMA Read NO_PASID] Request device [0000:02:00.0] fault addr \n0xfff7e000 [fault reason 0x06] PTE Read access is not set\n\nAfter that, every firmware command times out:\n\n \u00a0 ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for \nquery command\n \u00a0 ieee80211 phy0: brcmf_cfg80211_get_channel: chanspec failed (-5)\n \u00a0 ieee80211 phy0: brcmf_run_escan: error (-5)\n \u00a0 ieee80211 phy0: brcmf_set_wsec: failed to change PSK in firmware (len=0)\n\nand after about two minutes the command ring is full:\n\n \u00a0 ieee80211 phy0: brcmf_msgbuf_tx_ioctl: Failed to reserve space in \ncommonring\n \u00a0 ieee80211 phy0: brcmf_run_escan: error (-12)\n\nUnloading and reloading brcmfmac reproduces the same DMAR faults\nright after the firmware loads again.\n\nUser-visible effect: networks show up briefly, connecting never\ncompletes, then the scan list goes empty. Boot is noticeably slower.\n\nI can provide the full kernel log, test patches or bisect between\nv7.2 and v7.3 if that helps.\n\nThanks,\nArgishti",
+   "report_date": "2026-11-13T08:39:23+00:00",
+   "title": "[REGRESSION] brcmfmac BCM43602: DMAR read faults and firmware timeouts on 7.3.3 with intel_iommu=on, works on 7.2.14 / with iommu=pt",
+   "truth": [
+    "7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2"
+   ],
+   "truth_subject": "wifi: brcmfmac: map msgbuf RX packet IDs bidirectional",
+   "truth_date": "2026-10-22T11:59:42+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-7A378E",
+   "kind": "report",
+   "path": "drivers/gpio",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "gpio",
+    "mailing_list": "regressions",
+    "reference_commits": 386,
+    "dir_share": {
+     "drivers": 1.0,
+     "drivers/gpio": 1.0,
+     "arch": 0.01,
+     "drivers/pinctrl": 0.01,
+     "arch/powerpc/platforms": 0.0,
+     "arch/powerpc/platforms/44x": 0.0
+    }
+   },
+   "report_url": "https://lore.kernel.org/regressions/20261115-hc4-gpio-shared-od-1@iav.lv/",
+   "report_subject": "[REGRESSION] gpio: shared-proxy: open-drain regulators on ODROID-HC4 fail with -EPERM",
+   "report": "Since <a commit>, two of the three fixed regulators sharing GPIOH_8\n(GPIO_OPEN_DRAIN) on ODROID-HC4 fail on every boot:\n\n  reg-fixed-voltage regulator-p12v-0: setup of GPIO (default) failed: -1\n  reg-fixed-voltage regulator-p12v-0: error -EPERM: can't get GPIO\n\nThe first user (vcc_5v) sets the line to output high in\ngpiod_configure_flags(). Its enable then goes through\ngpio_set_open_drain_value_commit(), which emulates high by calling\ndirection_input on the proxy, and the proxy switches the shared line to\ninput. The next users hit \"Shared GPIO's direction already set to input,\nrefusing to change\" in gpio_shared_proxy_direction_output(). Stack from\ntrace_trigger=gpio_direction.stacktrace:\n\n  gpiod_direction_input <- gpio_shared_proxy_direction_input\n  <- gpio_set_open_drain_value_commit <- gpiod_set_value_cansleep\n  <- _regulator_do_enable <- set_machine_constraints <- regulator_register\n\nArmbian v7.4-rc2 (its patches don't touch gpiolib or these nodes); same\nwith the five shared-proxy fixes from the v7.4-rc3 pull. The winner\ndepends on probe order: without the fixes vcc_5v lost in 2 of 4 boots,\nleaving the SD card unpowered and no rootfs.",
+   "report_date": "2026-11-15T02:55:00+00:00",
+   "title": "[REGRESSION] gpio: shared-proxy: open-drain regulators on ODROID-HC4 fail with -EPERM",
+   "truth": [
+    "f918e380449880824c415a39214b553aa7f64d5d"
+   ],
+   "truth_subject": "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms",
+   "truth_date": "2026-10-13T16:37:14+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "31678e68f826"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-5A6150",
+   "kind": "report",
+   "path": "drivers/net/ethernet/realtek",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "r8169",
+    "mailing_list": "netdev",
+    "reference_commits": 25,
+    "dir_share": {
+     "drivers/net": 1.0,
+     "drivers/net/ethernet/realtek": 1.0,
+     "drivers/net/ethernet": 1.0,
+     "drivers": 1.0,
+     "drivers/net/phy": 0.04,
+     "drivers/net/phy/realtek": 0.04
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/CAPa5EdCj3v17tB-SF2JNecq5Q8s1Pranr-XzAFWNpNTBPgPG7w@mail.gmail.com/",
+   "report_subject": "[REGRESSION][BISECTED] r8169: TX stall with checksum offload on VLAN frames with inline tag (REORDER_HDR off) since <a commit>",
+   "report": "Hi,\n\nthe Home Assistant OS recently shipped kernel update from 6.18.39 to\n6.18.52 which was followed by a bunch of community reports about fatal\nnetwork breakages [1] which had one thing in common - r8169 driver and\nconfigured VLANs. This manifested as network stall early in the setup\nof the system with dmesg events like this:\n\nAs there was no change in the r8169 driver itself, I focused on the\nvlan subsystem, where AI pointed me shortly to this suspect commit in\nthe range: <a commit>, added in\n6.18.51. I'm not referring to the mainline counterpart below for\nregzbot (<a commit>) as I can't confirm whether it triggers the bug\nthere as well. FWIW there was another issue [2] with a similar\ncombination recently in the regressions ML but that one seems\nunrelated, as disabling EEE fixed that issue, and it doesn't fix it\nhere.\n\nI don't have the hardware myself, I asked for testing with this commit\nreverted, which confirmed that this change indeed started to cause\ntrouble. However, it's obvious that the change itself is not bad, as\nit fixes another issue and the regression is scoped to very specific\nhardware/setup combo.\n\nBesides the revert, following workarounds were reported to fix the\nissue as well:\n- Disabling TX checksum offload with `ethtool.feature-tx off` in\nNetworkManager for the connection (HAOS doesn't have ethtool binary,\nhence this option instead of direct ethtool command)\n- Enabling REORDER_HDR with `ip link set enp1s0.100 type vlan reorder_hdr on`\n\nClearly, this needs rather esoteric setup to trigger the bug - I guess\nmost systems set the REORDER_HDR flag by default, however, due to some\nlegacy in the DBus interface that HAOS stack uses to configure the\nnetwork [3], it was disabled. Anyway, I think that disabling it should\nnot lead to driver breakage as we're seeing.\n\nSo far it appears that this only affects RTL8168h/8111h, XID 541 -\nthere isn't any report of another chip/XID combination yet.\nUnfortunately, as I said above, I don't have the hardware available\nfor testing but I believe I'll find some community members who'll be\nwilling to test a proposed fix for the issue if needed.\n\n[1] https://github.com/home-assistant/operating-system/issues/5019\n[2] https://lore.kernel.org/regressions/353419280.954808.1790290283530@mail.yahoo.com/\n[3] https://github.com/home-assistant/supervisor/issues/7248\n\nCheers,\nJan",
+   "report_date": "2026-10-06T11:45:03+00:00",
+   "title": "[REGRESSION][BISECTED] r8169: TX stall with checksum offload on VLAN frames with inline tag (REORDER_HDR off) since <a commit>",
+   "truth": [
+    "447cbe95ebb95392b5d8f6a01c0556826919ce23"
+   ],
+   "truth_subject": "vlan: fix skb_under_panic and races when toggling HW VLAN offload",
+   "truth_date": "2026-08-20T13:05:43-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "c2124f80be4c",
+    "c2124f80be4c"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-EA86A7",
+   "kind": "report",
+   "path": "arch",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "kvm",
+    "reference_commits": 2022,
+    "dir_share": {
+     "arch": 0.66,
+     "arch/x86": 0.44,
+     "arch/x86/kvm": 0.42,
+     "tools": 0.21,
+     "tools/testing": 0.2,
+     "tools/testing/selftests": 0.2
+    }
+   },
+   "report_url": "https://lore.kernel.org/kvm/56a4bc35ee605588b7cc36c8e45c12b5f3b506cb.camel@guillain.net/",
+   "report_subject": "BUILD_BUG_ON failed for kvm_vmx struct size sanity check in vmx.c",
+   "report": "Hello,\n\nSince yesterday, my daily compilation of Linus tree fails with this\nerror:\n\n  CC [M]  arch/x86/kvm/vmx/vmx.o\nIn file included from <command-line>:\narch/x86/kvm/vmx/vmx.c: In function \u2018vmx_init\u2019:\n././include/linux/compiler_types.h:702:45: error: call to\n\u2018__compiletime_assert_1411\u2019 declared with attribute error: BUILD_BUG_ON\nfailed: get_order(sizeof(struct kvm_vmx) - SIZE_OF_MEMSLOTS_HASHTABLE)\n&& !IS_ENABLED(CONFIG_DEBUG_KERNEL) && !IS_ENABLED(CONFIG_KASAN)\n  702 |         _compiletime_assert(condition, msg,\n__compiletime_assert_, __COUNTER__)\n      |                                             ^\n././include/linux/compiler_types.h:683:25: note: in definition of macro\n\u2018__compiletime_assert\u2019\n  683 |                         prefix ## suffix();                   \n\\\n      |                         ^~~~~~\n././include/linux/compiler_types.h:702:9: note: in expansion of macro\n\u2018_compiletime_assert\u2019\n  702 |         _compiletime_assert(condition, msg,\n__compiletime_assert_, __COUNTER__)\n      |         ^~~~~~~~~~~~~~~~~~~\n./include/linux/build_bug.h:40:37: note: in expansion of macro\n\u2018compiletime_assert\u2019\n   40 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond),\nmsg)\n      |                                     ^~~~~~~~~~~~~~~~~~\n./include/linux/build_bug.h:51:9: note: in expansion of macro\n\u2018BUILD_BUG_ON_MSG\u2019\n   51 |         BUILD_BUG_ON_MSG(condition, \"BUILD_BUG_ON failed: \"\n#condition)\n      |         ^~~~~~~~~~~~~~~~\narch/x86/kvm/vmx/../x86.h:38:9: note: in expansion of macro\n\u2018BUILD_BUG_ON\u2019\n   38 |         BUILD_BUG_ON(get_order(sizeof(struct x) -\nSIZE_OF_MEMSLOTS_HASHTABLE) &&        \\\n      |         ^~~~~~~~~~~~\narch/x86/kvm/vmx/vmx.c:8874:9: note: in expansion of macro\n\u2018KVM_SANITY_CHECK_VM_STRUCT_SIZE\u2019\n 8874 |         KVM_SANITY_CHECK_VM_STRUCT_SIZE(kvm_vmx);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nmake[7]: *** [scripts/Makefile.build:290: arch/x86/kvm/vmx/vmx.o] Error\n1\n\ngcc version 12.2.0 (Debian 12.2.0-14+deb12u1)\n\nMy build machine is not very powerfull, so I didn't try a bisect for\nthe moment in case the issue is obvious...\nTell me if I could help.\n\nCheers !\nJean-Christophe Guillain",
+   "report_date": "2026-08-27T08:52:47+00:00",
+   "title": "BUILD_BUG_ON failed for kvm_vmx struct size sanity check in vmx.c",
+   "truth": [
+    "97d65b544f48b2ee49f6aea32145e3e7969955dc"
+   ],
+   "truth_subject": "KVM: Check for duplicate vcpu_id as early as possible",
+   "truth_date": "2026-07-31T15:13:30-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "700f8d24436c",
+    "700f8d24436c"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-6B5A0D",
+   "kind": "report",
+   "path": "drivers/gpu/drm",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "amdgpu",
+    "mailing_list": "dri-devel",
+    "reference_commits": 12332,
+    "dir_share": {
+     "drivers": 0.99,
+     "drivers/gpu": 0.94,
+     "drivers/gpu/drm": 0.91,
+     "drivers/gpu/drm/amd": 0.37,
+     "drivers/gpu/drm/amd/amdgpu": 0.17,
+     "drivers/gpu/drm/xe": 0.16
+    }
+   },
+   "report_url": "https://lore.kernel.org/dri-devel/CANkdJ2VvJQSBzyOq=LgSW1=Z8-YiN_r9Py2iJ0UJDo55%2BdbfuA@mail.gmail.com/",
+   "report_subject": "[REGRESSION] amdgpu: \"pixel format with alpha exposed but blend mode not setup\" warnings introduced in v7.3-rc1",
+   "report": "mode not setup\" warnings on Renoir/Barcelo\n\nHi,\n\nAfter updating from kernel v7.2.2 to v7.3-rc1, several DRM plane\nwarnings regarding unset blend modes for pixel formats with alpha\nchannels started appearing in dmesg during initialization.\n\nGood Version:\n- Kernel: 7.2.2-070202-generic\n- Display Core: v3.2.384\n- Result: Driver initializes cleanly without plane/blend mode warnings.\n\nBad Version:\n- Kernel: 7.3.0-070300rc1-generic\n- Display Core: v3.2.392\n- Result: Driver emits the following warnings in dmesg:\n\n[drm] [PLANE:44:plane-0] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:51:plane-1] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:58:plane-2] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:65:plane-3] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:99:plane-7] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:104:plane-8] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:109:plane-9] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n[drm] [PLANE:114:plane-10] pixel format with alpha exposed but blend\nmode not setup. Please fix.\n\nHardware / Environment:\n- Hardware: AMD Renoir / Barcelo APU (DCN 2.1)\n- CPU Scaling Driver: amd-pstate-epp\n- Kernel cmdline: BOOT_IMAGE=/boot/vmlinuz-...\nroot=UUID=87f96fe9-4a93-4725-95bb-<a commit> ro quiet splash\ncrashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M\n\nLet me know if further logs or tests are needed.\n\nBest regards,\nRobson",
+   "report_date": "2026-08-31T13:46:50+00:00",
+   "title": "[REGRESSION] amdgpu: \"pixel format with alpha exposed but blend mode not setup\" warnings introduced in v7.3-rc1",
+   "truth": [
+    "9813e158d13d51d20d9257879bf79da7abcc9107"
+   ],
+   "truth_subject": "drm/drm_blend: allow blend mode property without PREMULTI",
+   "truth_date": "2026-07-14T19:22:48+01:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-EC1F11",
+   "kind": "report",
+   "path": "fs/exfat",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "exfat",
+    "mailing_list": "lkml",
+    "reference_commits": 72,
+    "dir_share": {
+     "fs/exfat": 1.0,
+     "fs": 1.0
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/010001a1222f66ba-0c745f29-d4fe-4862-93ff-1db2055b05fc-000000@email.amazonses.com/",
+   "report_subject": "[REGRESSION 7.2] exfat: stale dentry buffer of a deleted directory overwrites new file data",
+   "report": "Resent as plain text from a different address: the earlier copies\nfrom my Gmail were rejected by the lists for containing HTML.\nSorry to the maintainers for the duplicates.\n\nHi,\n\nSince v7.2, exfat can silently corrupt a newly written file: if a\ndirectory with entries is deleted and its cluster is then reused for\nfile data, the deleted directory's dirty dentry buffer_head is still\nin the block device mapping, and a later flush of the bdev (fsync,\nsyncfs, umount) writes it over the new data. The file reads back with\none 512-byte sector replaced by the deleted directory's (now\n\"not in use\") directory entries. No error is reported.\n\nIt reproduces 100% of the time on v7.2.x and v7.3-rc6, and not at all\non v7.1.11 or v6.18.55. It happens with buffered writes (with or\nwithout fsync) and with O_DIRECT. A syncfs() between the delete and\nthe new write avoids it.\n\nReproducer (run as root; any non-exFAT working directory):\n\n---8<---\n#!/bin/sh\nset -e\nW=${1:-/tmp/exfat-repro}\nmkdir -p \"$W/mnt\"; cd \"$W\"\ntruncate -s 0 img; truncate -s 256M img\nmkfs.exfat img >/dev/null\nDEV=$(losetup -f --show img)\nmount -t exfat \"$DEV\" mnt\n# A pushes the next allocation to ~188 MiB, where D's cluster goes.\ndd if=/dev/zero of=mnt/A bs=1M count=188 status=none\nmkdir mnt/D\ntouch mnt/D/f0 mnt/D/f1 mnt/D/f2\numount mnt; mount -t exfat \"$DEV\" mnt       # start with clean buffers\nrm mnt/D/f0 mnt/D/f1 mnt/D/f2               # dirties D's dentry buffer\nrmdir mnt/D                                 # frees D's cluster\nrm mnt/A\n# B reuses A's clusters, then D's freed cluster (file offset 188M).\nhead -c 200M /dev/urandom > ref\ncp ref mnt/B\numount mnt; mount -t exfat \"$DEV\" mnt\nif cmp ref mnt/B; then R=PASS; else R=FAIL; fi\numount mnt; losetup -d \"$DEV\"; rm -f img ref\necho \"$R: exfat stale dentry repro on $(uname -r)\"\n[ \"$R\" = PASS ]\n---8<---\n\nOn an affected kernel it prints, every time:\n\n  ref mnt/B differ: char 197132289, line ...\n  FAIL: exfat stale dentry repro on 7.3.0-rc6\n\nResults\n\nAll runs in a KVM guest (4 vCPU, 4 GiB), image on tmpfs behind a\nloop device, mkfs.exfat from exfatprogs 1.4.3 with default options\n(256 MiB volume, 4 KiB clusters, 512-byte sectors).\n\n\"nofsync/fsync/O_DIRECT\" is a harness equivalent to the script above\nthat writes B (filling the volume minus 1 MiB) with a per-4KiB-block\npattern and checks it with O_DIRECT reads after a remount; \"syncfs\"\nadds a syncfs() on the mount between the deletes and writing B.\n\n  kernel                     nofsync  fsync  O_DIRECT  syncfs  script\n  6.18.55 (Arch linux-lts)    0/20    0/10    0/10     0/10    0/5\n  7.1.11  (Arch linux)        0/20    0/10    0/10     0/10    0/5\n  7.2.5   (distro build)     20/20   10/10   10/10     0/10    5/5\n  7.2.9   (Arch linux)       20/20   10/10   10/10     0/10    5/5\n  7.3-rc6 (defconfig +\n           kvm_guest +\n           EXFAT_FS/LOOP)    20/20   10/10   10/10     0/10    5/5\n\n(n/N = corrupted runs / runs.) Every corrupted run had exactly one\nbad 512-byte sector, always at file offset 197132288 (188 MiB), which\nis the disk location of the deleted directory's cluster\n(volume offset 199249920).\n\nObserved bytes\n\nFirst 64 bytes of the bad sector (7.3-rc6, buffered, no fsync; the\nsame layout on every kernel, only timestamps/checksum vary):\n\n  05 02 e3 79 20 00 00 00 38 98 49 5d 38 98 49 5d\n  38 98 49 5d ac ac 80 80 80 00 00 00 00 00 00 00\n  40 03 00 07 13 c2 00 00 00 10 00 00 00 00 00 00\n  00 00 00 00 08 bc 00 00 00 10 00 00 00 00 00 00\n\ni.e. a File entry (0x85) and Stream Extension entry (0xC0) with the\nInUse bit cleared: the deleted entries of a file inside the removed\ndirectory (this harness used 4 KiB files named \"zqfile0\"..\"zqfile2\";\nfirst cluster 0xbc08, length 0x1000). The rest of the 4 KiB cluster\nholds B's correct data; only the one sector whose buffer was dirtied\nby the deletes is overwritten.\n\nAnalysis (hypothesis, from reading v7.3-rc6 fs/exfat)\n\nexfat accesses directory entries through buffer_heads of the block\ndevice (sb_bread() on s_bdev). Deleting the files in D marks their\nentries free in D's cluster and dirties that buffer\n(exfat_remove_entries() -> exfat_put_dentry_set() ->\nexfat_update_bhs(), fs/exfat/dir.c). After exfat_rmdir(), D's\ncluster is freed when the inode is evicted (exfat_evict_inode() ->\n__exfat_truncate() -> exfat_free_cluster()), but nothing cleans or\nforgets the dirty buffer, so it stays dirty in the bdev mapping.\n\nUp to v7.1 this was harmless: file data went through\nexfat_get_block() and __block_write_begin_int() /\ndo_direct_IO(), which call clean_bdev_bh_alias()/clean_bdev_aliases()\nfor newly allocated (buffer_new) blocks, dropping any stale bdev\nbuffer for the reused blocks.\n\nIn v7.2, <a commit> and <a commit>\nmoved data I/O to iomap. __exfat_iomap_begin() (fs/exfat/iomap.c)\nallocates clusters via exfat_map_cluster() and sets IOMAP_F_NEW, but\nnothing calls clean_bdev_aliases() for the new clusters any more. The\nfile data is written through the inode's mapping, and the later\nsync_blockdev() (exfat_file_fsync(), or sync_filesystem() at syncfs /\numount) writes the stale dentry buffer over it. That fits all of the\nabove: always exactly one sector, at the freed directory cluster;\nfixed by syncfs() between delete and write (the buffer is written\nback to its old, still-free place first); FAT/vfat, still on\nbuffer_heads for data, did not show it (0/60 with an equivalent\nharness on 7.2.5).\n\nA candidate fix (not a formal patch; tested only with this\nreproducer, all cases above 0/N on v7.3-rc6 with it applied):\n\n--- a/fs/exfat/iomap.c\n+++ b/fs/exfat/iomap.c\n@@ -7,6 +7,7 @@\n \n #include <linux/iomap.h>\n #include <linux/pagemap.h>\n+#include <linux/buffer_head.h>\n \n #include \"exfat_raw.h\"\n #include \"exfat_fs.h\"\n@@ -77,6 +78,21 @@\n \tif (err)\n \t\tgoto out;\n \n+\t/*\n+\t * New clusters may still have dirty buffer_heads in the bdev\n+\t * mapping (e.g. dentries of a just-removed directory).  Drop\n+\t * them, as __block_write_begin_int() did for buffer_new\n+\t * blocks, so a later bdev flush cannot write stale metadata\n+\t * over the new file data.\n+\t */\n+\tif (balloc) {\n+\t\tsector_t first = exfat_cluster_to_sector(sbi, cluster);\n+\t\tsector_t nr = (sector_t)num_clusters <<\n+\t\t\t      sbi->sect_per_clus_bits;\n+\n+\t\tclean_bdev_aliases(sb->s_bdev, first, nr);\n+\t}\n+\n \tcluster_offset = exfat_cluster_offset(sbi, offset);\n \tcluster_length = exfat_cluster_to_bytes(sbi, num_clusters);\n \n\nAn alternative would be to bforget()/clean the directory's buffers\nwhen its clusters are freed (exfat_free_cluster(),\nfs/exfat/fatent.c), but other freed metadata clusters could have the\nsame problem, so cleaning aliases on allocation (as the buffer_head\npath did) seems the more complete fix. I have not checked whether\nother iomap paths (e.g. page_mkwrite / fallocate) also allocate\nclusters without it.\n\nWorkaround\n\nCall syncfs() (or sync) on the exFAT mount after deleting\ndirectories and before writing new data, or avoid v7.2+ for exFAT\nvolumes until fixed.\n\nDisclosure: I found this while building a tool with an AI coding\nassistant (Claude), which also helped with the analysis and the\ncandidate fix. The reproducer and every result above were run on the\nkernels listed.\n\nThanks,\nNicolas Falesy",
+   "report_date": "2026-10-09T19:41:34+00:00",
+   "title": "[REGRESSION 7.2] exfat: stale dentry buffer of a deleted directory overwrites new file data",
+   "truth": [
+    "82a81a7352bcf5f2756ac33d47ee0582737e9a85"
+   ],
+   "truth_subject": "exfat: add iomap buffered I/O support",
+   "truth_date": "2026-06-15T20:00:23+09:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "0550ac7f5f57",
+    "0550ac7f5f57",
+    "1cae92a58966"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-7677B2",
+   "kind": "report",
+   "path": "drivers/net/wireless",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "mac80211_hwsim",
+    "mailing_list": "linux-wireless",
+    "reference_commits": 3080,
+    "dir_share": {
+     "drivers": 0.81,
+     "drivers/net": 0.8,
+     "drivers/net/wireless": 0.8,
+     "drivers/net/wireless/realtek": 0.22,
+     "net": 0.2,
+     "drivers/net/wireless/mediatek": 0.18
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-wireless/CAAzpgGdksHZjx4jc20zqnAG_PQ2e1ggANQjt2eiycUiWc%2BvPHg@mail.gmail.com/",
+   "report_subject": "[REGRESSION] mac80211_hwsim: beacons stop after host suspend (beacon_timer is CLOCK_MONOTONIC, expiry computed in boottime)",
+   "report": "Hi,\n\nSince 7.2, mac80211_hwsim radios in AP mode stop sending beacons\nafter the host has been suspended once. A single beacon goes out\nroughly every <time spent in suspend> instead of every beacon\ninterval, so stations see massive beacon loss, scans come back empty\nand APs without associated stations become invisible.\n\nEnvironment: Fedora 44, kernel 7.2.11-200.fc44.x86_64, hostapd 2.10\n(Alpine), radios created with \"modprobe mac80211_hwsim radios=N\",\nwmediumd in use. I have not tested a vanilla build, but the code\nbelow is identical in current mainline and wireless.git.\n\nSymptoms (station side, after one ~5 min suspend of the host):\n\n  $ iw dev wlan0 station dump\n          beacon loss:    480\n          beacon rx:      1\n\nThe station stays associated (unicast data still flows, the timer is\nonly used for beacons), but a second AP on another channel is never\nfound by scans, so roaming cannot happen. Nothing is logged in dmesg.\n\nAt that point CLOCK_BOOTTIME - CLOCK_MONOTONIC was ~302 s on the host.\nAfter a reboot (gap = 0) everything works again, including roaming,\nuntil the next suspend.\n\nAnalysis:\n\nThe beacon hrtimer is still set up on CLOCK_MONOTONIC:\n\n  hrtimer_setup(&data->link_data[i].beacon_timer, mac80211_hwsim_beacon,\n                CLOCK_MONOTONIC, HRTIMER_MODE_ABS_SOFT);\n\nbut since <a commit> the callback re-arms it with an absolute\nexpiry derived from the TSF:\n\n  hrtimer_set_expires(&link_data->beacon_timer,\n                      mac80211_hwsim_tsf_to_boottime(data, tbtt));\n\nand the simulated TSF is based on boottime since <a commit>. So an\nabsolute boottime value is used as a CLOCK_MONOTONIC expiry. Once the\nsystem has been suspended, boottime is ahead of monotonic by the total\nsuspend time, and every re-armed beacon lands that far in the future.\nThe first beacon after enabling still works because it is started\nwith HRTIMER_MODE_REL_SOFT.\n\nBefore <a commit> the callback used hrtimer_forward_now(), which is\nclock-agnostic, so 6.12 and 6.18 are not affected.\n\nPossible fix (untested): set the timer up on CLOCK_BOOTTIME, like the\nNAN timers in the same driver already are:\n\n  -      CLOCK_MONOTONIC, HRTIMER_MODE_ABS_SOFT);\n  +      CLOCK_BOOTTIME, HRTIMER_MODE_ABS_SOFT);\n\n(in mac80211_hwsim_new_radio(), for link_data[i].beacon_timer)\n\nReproducer (wmediumd not required as far as I can tell, the timer\npath does not depend on it):\n\n  1. modprobe mac80211_hwsim radios=2\n  2. start hostapd (any open or WPA2 config) on the first radio,\n     scan from the second one: the AP is found\n  3. suspend the host for a while, e.g. \"rtcwake -m mem -s 60\"\n  4. scan again from the second radio: the AP is no longer found;\n     \"iw dev <sta> station dump\" on an associated station shows\n     beacon loss increasing\n\nI found this while building a containerlab-based Wi-Fi lab (hwsim\nradios moved into container netns, wmediumd on the host).\n\nFull disclosure: I am not a kernel developer and not very technical.\nThe symptoms above are real and were observed on my machine, but the\ndebugging, the code analysis and this email were done with the help of\nan AI assistant (Claude). The analysis may therefore contain mistakes.\nI am happy to test a patch or run any commands you send me.\n\nThanks,\nLo\u00efc Kassel",
+   "report_date": "2026-10-17T23:12:38+00:00",
+   "title": "[REGRESSION] mac80211_hwsim: beacons stop after host suspend (beacon_timer is CLOCK_MONOTONIC, expiry computed in boottime)",
+   "truth": [
+    "933f5bec98a123be286825e27e1186f829883519"
+   ],
+   "truth_subject": "wifi: mac80211_hwsim: register beacon timer by calculating TBTT",
+   "truth_date": "2026-05-05T12:10:16+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "0da2be70425b",
+    "0da2be70425b"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-CB0CC4",
+   "kind": "report",
+   "path": "net/vmw_vsock",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "vsock/virtio",
+    "mailing_list": "netdev",
+    "reference_commits": 26,
+    "dir_share": {
+     "net": 0.96,
+     "net/vmw_vsock": 0.96,
+     "drivers/vhost": 0.15,
+     "drivers": 0.15
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/618701dd023e%24063de350%2412b9a9f0%24@gmail.com/",
+   "report_subject": "RE: [REGRESSION 6.12.90 -> 6.12.94] vsock/virtio: large AF_VSOCK transfers reset under backpressure",
+   "report": "Hi Stefano,\n\nThanks, that matches what I'm seeing: large transfers reset mid-stream\ninstead of the sender being throttled (reliable above ~1.5 MB, fine below\n~90 KB).\n\nThe bind for me: it's not just this mail bridge -- I use AF_VSOCK for a few\nhost/guest services, some of which open their own sockets, so the per-socket\nbuffer workaround can't cover them all. That leaves pinning 6.12.90 (losing\nthe DoS fix and further kernel updates) as the only blanket option.\n\nA few quick questions:\n\n1. Is a -stable backport of the merging fix likely, and roughly when?\n2. Could a smaller interim land in -stable sooner (e.g. more default\n   headroom) without reopening the DoS?\n3. Will the fix guarantee backpressure for any packet size, or just widen\n   the margin?\n\nHappy to test any patch -- I have a solid reproducer and can turn it around\nin a day. I'll also file this as a tracked regression so it's not lost.\n\nThanks again,\nBrien\n\n-----Original Message-----\nFrom: Stefano Garzarella <sgarzare@redhat.com> \nSent: Monday, June 22, 2026 6:08 AM\nTo: Brien Oberstein <brienpub@gmail.com>\nSubject: Re: [REGRESSION 6.12.90 -> 6.12.94] vsock/virtio: large AF_VSOCK transfers reset under backpressure\n\nOn Sun, Jun 21, 2026 at 08:42:41AM -0400, Brien Oberstein wrote:\n\nHi Brien,\n\nYep, I'm working on a followup to improve the status.\n\nBasically, the memory management in AF_VSOCK has always been broken. The \npatches you mentioned are designed to prevent one peer from consuming \nall of the other peer\u2019s memory.\nInstead of counting only the payload bytes, we now also take the packet \nmetadata into account, using a socket buffer that is double the size set \n(default 256 KB).\n\nSo if your system is sending small packets, then this is likely hitting \nthis issue.\n\nMy advice for now is to increase the socket buffer size. Thanks to \nVMware, AF_VSOCK have specific sockopts :-(:\n- SO_VM_SOCKETS_BUFFER_SIZE (0)\n- SO_VM_SOCKETS_BUFFER_MAX_SIZE (2)\n\nI suggest to set both to 16 MB (MAX should be set first).\nI tried this with socat and seems to work:\n   socat VSOCK-LISTEN:4242,setsockopt=40:2:x0000000001000000,setsockopt=40:0:x0000000001000000\n\nHope this helps.\n\nIn the mean time, I'm working on a follow-up for net-next to ensure that \npackets are merged when we exceed a threshold; we might be able to \nbackport this to stable, but I'm not sure.\n\nThanks,\nStefano",
+   "report_date": "2026-06-22T11:55:30+00:00",
+   "title": "RE: [REGRESSION 6.12.90 -> 6.12.94] vsock/virtio: large AF_VSOCK transfers reset under backpressure",
+   "truth": [
+    "059b7dbd20a6f0c539a45ddff1573cb8946685b5"
+   ],
+   "truth_subject": "vsock/virtio: fix potential unbounded skb queue",
+   "truth_date": "2026-05-04T19:12:37-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "2a12c05aef21",
+    "2a12c05aef21"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-FD4E68",
+   "kind": "report",
+   "path": "mm",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "mm/memcg",
+    "mailing_list": "linux-mm",
+    "reference_commits": 3587,
+    "dir_share": {
+     "mm": 0.74,
+     "tools": 0.15,
+     "tools/testing": 0.14,
+     "mm/damon": 0.13,
+     "tools/testing/selftests": 0.1,
+     "tools/testing/selftests/mm": 0.07
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-mm/20261110132853.71228-1-noah@feldt.systems/",
+   "report_subject": "[REGRESSION] mm/memcg: list_del corruption on memcg LRU on 7.2.11 despite <a commit> (single NUMA node machines)",
+   "report": "Hi,\n\nwe are hitting list_del corruption on memcg LRU lists on 7.2.11. The\nsignature is the same as in Karl's report [1], but 7.2.11 already\ncontains both fixes from that thread:\n\n  <a commit>\n               -> 7.2.y as <a commit>, in v7.2.5\n  <a commit>\n               -> 7.2.y as <a commit>, in v7.2.6\n\nAll three affected machines are single-socket with a single NUMA node\n(AMD EPYC 9655 and EPYC 7702P, \"NUMA node(s): 1\"). So cross-node\nmigration, the trigger fixed by <a commit> and a requirement for\nKarl's reproducer, cannot be involved. This looks like a different race\nin the reparenting/LRU code.\n\nWe saw three panics in eight days on one cluster, on hardware from two\nvendors. Nothing in v7.2.12..v7.2.15, v7.3.3, v7.4-rc2 or the\nmm-unstable/mm-hotfixes-unstable branches looks like it addresses this.\n\nKernel:   Debian 7.2.11-\n1 (7.2.11+deb14+1-amd64), PREEMPT(lazy), MGLRU on,\n          cgroup v2\nWorkload: Kubernetes nodes (CRI-O) with high pod and cgroup churn:\n          constant pod start/stop, frequent XFS mount/umount of zvols,\n          memcg OOM kills with memory.oom.group, and memory.high\n          reclaim. Every crash was preceded by memcg OOM kills and/or\n          heavy mount/umount churn minutes to hours before.\n\nIn all three cases the corrupted pointer is an LRU list head inside a\nmem_cgroup_per_node (slab start + offset == the bad pointer):\n\n  #1: next == head, but head->prev == head (head list is empty)\n  #2: prev == head, but head->next == head (head list is empty)\n  #3: prev == head (different list, offset 368), but head->next points\n      to another folio\n\nSo in #1 and #2 a folio still points at a lruvec list head that is\nalready empty, which looks like a folio stranded on the LRU of a memcg\nwhose lists have already been spliced to the parent. #3 may or may not\nbe the same\n event.\n\nThe entry paths differ (memory.high reclaim via lru_gen_look_around,\nand compaction from an XFS mount), which suggests that the list is\nalready corrupted and the next LRU operation trips over it. Both\nsignatures match Karl's in-vivo cases #1 (lru_activate) and #2\n(isolate_migratepages_block) in [1].\n\n#1: 2026-11-02 08:19:59 UTC, Giga Computing R163-ZG2 (1 socket, 1 NUMA node)\n-------------------------------------------------------------------------------\n[1165000.986266]  slab mem_cgroup_per_node start <a commit> pointer offset 528 size 1920\n[1165000.995872] list_del corruption. next->prev should be <a commit>, but was <a commit>. (next=<a commit>)\n[1165001.014102] kernel BUG at lib/list_debug.c:65!\n[1165001.019464] Oops: invalid opcode: 0000 [#1] SMP NOPTI\n[1165001.048442] Hardware name: Giga Computing R163-ZG2-AAJ2-000/MZG3-GU0-000, BIOS R20_F18 10/23/2025\n[1165001.058744] RIP: 0010:__list_del_entry_valid_or_report+0xd2/0xf0\nCall Trace\n:\n lru_gen_del_folio.constprop.0+0x194/0x390\n lru_activate+0x80/0x380\n folio_batch_move_lru+0xb5/0x280\n __folio_batch_add_and_move+0x7c/0x100\n lru_gen_look_around+0x3ea/0x6b0\n folio_referenced_one+0x262/0x4e0\n __rmap_walk_file+0xb4/0x1a0\n folio_referenced+0x109/0x130\n shrink_folio_list+0x910/0xfd0\n evict_folios+0x126/0x5b0\n try_to_shrink_lruvec+0xb4/0x200\n shrink_lruvec+0x119/0xfe0\n shrink_node+0x22f/0xd00\n do_try_to_free_pages+0xb3/0x4d0\n try_to_free_mem_cgroup_pages+0xf0/0x210\n reclaim_high+0x83/0xd0\n __mem_cgroup_handle_over_high+0xf1/0x2c0\n exit_to_user_mode_loop+0x1c4/0x560\n do_syscall_64+0x263/0x640\n[1165001.906773] Kernel panic - not syncing: Fatal exception\n\n#2: 2026-11-08 ~04:58 UTC, Giga Computing R163-ZG2 (1 socket, 1 NUMA node)\n-------------------------------------------------------------------------------\n[1670289.398643]  slab mem_cgroup_per_node start <a commit> pointer offset 528 size 1920\n[1670289.408376] list_del corruption. prev->next s\nhould be <a commit>, but was <a commit>. (prev=<a commit>)\n[1670289.426642] kernel BUG at lib/list_debug.c:62!\n[1670289.431977] Oops: invalid opcode: 0000 [#1] SMP NOPTI\n[1670289.461060] Hardware name: Giga Computing R163-ZG2-AAJ2-000/MZG3-GU0-000, BIOS R20_F18 10/23/2025\n[1670289.471224] RIP: 0010:__list_del_entry_valid_or_report+0xb2/0xf0\nCall Trace:\n isolate_migratepages_block+0x9d1/0x1720\n compact_zone+0x6da/0x10f0\n compact_zone_order+0xa1/0xd0\n try_to_compact_pages+0x124/0x290\n __alloc_pages_slowpath.constprop.0+0x70b/0x1400\n __alloc_frozen_pages_noprof+0x2e9/0x330\n alloc_pages_mpol+0xa6/0x180\n ___kmalloc_large_node+0xbc/0xf0\n __kvmalloc_node_noprof+0x4b5/0x730\n xlog_find_verify_log_record+0x43/0x210 [xfs]\n xlog_find_zeroed+0x19c/0x1f0 [xfs]\n xlog_find_head+0x52/0x370 [xfs]\n xlog_find_tail+0x53/0x380 [xfs]\n xlog_recover+0x3d/0x190 [xfs]\n xfs_log_mount+0xb5/0x1f0 [xfs]\n xfs_mountfs+0x439/0xad0 [xfs]\n xfs_fs_fill_super+0x756/0xa00 [xfs]\n get_\ntree_bdev_flags+0x132/0x1d0\n vfs_get_tree+0x29/0xd0\n fc_mount+0x13/0x90\n path_mount+0x34a/0xc40\n __x64_sys_mount+0x121/0x150\n do_syscall_64+0xea/0x640\n[1670290.504046] Kernel panic - not syncing: Fatal exception\n\n#3: 2026-11-10 09:53:55 UTC, Supermicro H11SSL-i (1 socket, 1 NUMA node)\n-------------------------------------------------------------------------------\n[585952.686020]  slab mem_cgroup_per_node start <a commit> pointer offset 368 size 1920\n[585952.695593] list_del corruption. prev->next should be <a commit>, but was <a commit>. (prev=<a commit>)\n[585952.713751] kernel BUG at lib/list_debug.c:62!\n[585952.719475] Oops: invalid opcode: 0000 [#1] SMP NOPTI\n[585952.748716] Hardware name: Supermicro Super Server/H11SSL-i, BIOS 3.2 01/24/2025\n[585952.757460] RIP: 0010:__list_del_entry_valid_or_report+0xb2/0xf0\nCall Trace:\n lru_gen_del_folio.constprop.0+0x194/0x390\n lru_activate+0x80/0x380\n folio_batch_move_lru+0xb5/0x280\n __folio_batch_add\n_and_move+0x7c/0x100\n lru_gen_look_around+0x3ea/0x6b0\n folio_referenced_one+0x262/0x4e0\n __rmap_walk_file+0xb4/0x1a0\n folio_referenced+0x109/0x130\n shrink_folio_list+0x910/0xfd0\n evict_folios+0x126/0x5b0\n try_to_shrink_lruvec+0xb4/0x200\n shrink_lruvec+0x119/0xfe0\n shrink_node+0x22f/0xd00\n do_try_to_free_pages+0xb3/0x4d0\n try_to_free_mem_cgroup_pages+0xf0/0x210\n reclaim_high+0x83/0xd0\n __mem_cgroup_handle_over_high+0xf1/0x2c0\n try_charge_memcg+0x4e3/0x650\n charge_memcg+0x55/0xc0\n __mem_cgroup_charge+0x2c/0x80\n filemap_add_folio+0x61/0x210\n page_cache_ra_unbounded+0x13e/0x250\n do_page_cache_ra+0x5e/0x80\n filemap_fault+0x7e0/0x12b0\n ...\n asm_exc_page_fault+0x26/0x30\n[585953.604861] Kernel panic - not syncing: Fatal exception\n\nWe are happy to test patches or debug options on affected nodes.\n\n[1] https://lore.kernel.org/all/anMmd1ADrDVwMO6v@work/\n\nThanks,\nNoah Feldt\nmittwald",
+   "report_date": "2026-11-10T13:29:02+00:00",
+   "title": "[REGRESSION] mm/memcg: list_del corruption on memcg LRU on 7.2.11 despite <a commit> (single NUMA node machines)",
+   "truth": [
+    "f304652609eae3814b0e9d11c75c0e0cb62da31f"
+   ],
+   "truth_subject": "mm: vmscan: prepare for reparenting MGLRU folios",
+   "truth_date": "2026-04-18T00:10:47-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "9436a736a148",
+    "9436a736a148",
+    "8e027c8fce39",
+    "e825930f2c7e",
+    "9eeeeeb711f7",
+    "56e4db920099",
+    "5dadacedd0ab",
+    "084f441a519a",
+    "45aa47900b98"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-5FFA43",
+   "kind": "report",
+   "path": "drivers/thermal",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "thermal",
+    "mailing_list": "stable",
+    "reference_commits": 90,
+    "dir_share": {
+     "drivers/thermal": 0.99,
+     "drivers": 0.99,
+     "drivers/thermal/intel": 0.49,
+     "drivers/thermal/intel/int340x_thermal": 0.23,
+     "drivers/thermal/renesas": 0.06,
+     "drivers/thermal/testing": 0.03
+    }
+   },
+   "report_url": "https://lore.kernel.org/stable/37N_jFulf7n-Z55NfKfE71C_wVPxYvZ0xD_iRUg2fXu7TypDiF5PStQ6siSfVBih6fThg5WoPes8U5ZQpfVm_teMFcUGXFxz2DdMbfSWuws=@proton.me/",
+   "report_subject": "[REGRESSION] thermal: core: battery data corrupted after resume on ThinkPad P1 Gen2 since <a commit>",
+   "report": "On my ThinkPad P1 Gen2 with Fedora 44 I've noticed that the battery\u00a0percentage started showing garbage values, mainly showing less, while the battery was fully charged.\n\nI enlisted the help of Claude to help me debug this so I am providing the results here. All the testing was done on my laptop and no vanilla kernel was installed. Started with Fedora's build of 7.1.6 and currently I'm on 7.2.8 with the same results.\n\nSince v7.1, _BIX and _BST data read after resume from S3 on my Lenovo ThinkPad P1 Gen2 (latest BIOS 1.57) is often garbage, energy_full 327.97 Wh (design 78 Wh), voltage_min_design 32.8 V, serial changes, or energy_now ~328 Wh giving 424%, reported percentage wrong until the next re-read. Same symptom as https://bugzilla.kernel.org/show_bug.cgi?id=218881, fixed in <a commit>.\n\nOut of the suspend/resume cycles I logged on this machine, the battery data came back corrupted in 0 of 39 on 7.0.11-7.0.14, 14 of 22 on 7.1.6-7.1.13 and 5 of 12 on 7.2.5. 7.2.8 and mainline still carry the same code.\n\n<a commit> dropped the INT_MIN-priority PM notifier and starts thermal zone resume from dpm_complete(), so INT3403 _TMP now runs concurrently with the ACPI battery driver's _BIX refresh in battery_notify().\n\nClaude provided this explanation for the \"firmware confusion\" left unexplained in <a commit>:\n\nthe DSDT method \\GTST, called by every INT3403 _TMP, writes the EC page selector (HIID = 0x60) without taking the BATM\nmutex that the battery methods hold while paging through the same EC window. EC register trace (ec.c dyndbg) at resume:\n\n\u00a0 \u00a0 WR 81=02 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0<- GBIX (_BIX) selects battery page 2\n\u00a0 \u00a0 WR 81=60 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0<- GTST from a concurrent _TMP\n\u00a0 \u00a0 RD a2->3a a3->80 \u00a0 \u00a0<- _BIX reads \"design voltage\" = 0x803A\n\nTest: 3 suspend/resume cycles (rtcwake + systemctl suspend), checking /sys/class/power_supply/BAT0/{energy_full,voltage_min_design,serial_number} after each. int3403_thermal loaded: 3/3 corrupted. Unloaded: 3/3 correct.\n\nI did not bisect though, the analysis of the responsible commit was performed statically, happy to test patches, and can provide the DSDT/SSDT dump and full EC trace.\n\nThis issue seems also similar to https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2070441\n\nRegards,\nCharalampos Stratakis",
+   "report_date": "2026-10-04T00:51:40+00:00",
+   "title": "[REGRESSION] thermal: core: battery data corrupted after resume on ThinkPad P1 Gen2 since <a commit>",
+   "truth": [
+    "d33e89d12295087afd108a42f5e240ff53820461"
+   ],
+   "truth_subject": "thermal: core: Suspend thermal zones later and resume them earlier",
+   "truth_date": "2026-04-08T12:30:31+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "c4aae727beb2",
+    "645f370c932d",
+    "c4aae727beb2",
+    "645f370c932d"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-B889F3",
+   "kind": "report",
+   "path": "drivers/platform/x86",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "platform/x86",
+    "mailing_list": "platform-driver-x86",
+    "reference_commits": 613,
+    "dir_share": {
+     "drivers/platform/x86": 1.0,
+     "drivers/platform": 1.0,
+     "drivers": 1.0,
+     "drivers/platform/x86/hp": 0.15,
+     "drivers/platform/x86/lenovo": 0.12,
+     "drivers/platform/x86/intel": 0.12
+    }
+   },
+   "report_url": "https://lore.kernel.org/platform-driver-x86/CADGd8gGYm5QmnDrjBzfWsWcKg9_ULAAV7o8RzDxi1p9doN5gCw@mail.gmail.com/",
+   "report_subject": "[REGRESSION] platform/x86: bitland-mifs-wmi: platform profiles cannot be changed on USB-C-only RedmiBook Pro 15 (TM2017)",
+   "report": "Hi Mingyou,\n\nOn my RedmiBook Pro 15 (2021) none of the platform profiles exposed\nby bitland-mifs-wmi can actually be selected. \"performance\" and\n\"balanced-performance\" are always rejected with -EOPNOTSUPP, even\nwhile the laptop is charging, and \"low-power\" is accepted but has no\neffect. As a result power-profiles-daemon can only stay in Balanced.\n\nThis is a regression. With Ubuntu kernel 7.0.0-38-generic the\nPerformance and Power Saver profiles could be selected via\npower-profiles-daemon without errors (only the intel_pstate CPU\ndriver was used, as no platform_profile handler was bound on this\nmachine). After upgrading to 7.3.0-9-generic (Ubuntu 26.10),\nbitland-mifs-wmi binds on this laptop, power-profiles-daemon also\nuses the platform_profile driver, and profile switching no longer\nworks.\n\nLast good: 7.0.0-38-generic (Ubuntu)\nFirst bad: 7.3.0-9-generic (Ubuntu)\n\nHardware / software:\n  DMI: TIMI RedmiBook Pro 15/TM2017, BIOS RMATG5B0P0909 03/31/2021\n  Kernel: 7.3.0-9-generic (Ubuntu 26.10)\n\n1) DC-only modes are never available\n\nThis model charges exclusively over USB-C; it has no dedicated DC\nbarrel jack. The driver's DC power check (as documented in\nDocumentation/wmi/devices/bitland-mifs-wmi.rst, \"Performance\" and\n\"Full-speed\" require a DC power source, not USB-C/PD) can therefore\nnever be satisfied on this machine.\n\nPlatform profile handler:\n  $ cat /sys/class/platform-profile/platform-profile-0/name\n  bitland-mifs-wmi\n  $ cat /sys/firmware/acpi/platform_profile_choices\n  low-power balanced balanced-performance performance\n\nPower supplies while the charger is connected (no ACPI AC device):\n  $ ls /sys/class/power_supply/\n  BAT0  ucsi-source-psy-USBC000:001  ucsi-source-psy-USBC000:002\n  $ cat /sys/class/power_supply/ucsi-source-psy-USBC000:002/online\n  1\n\n  $ echo performance | sudo tee /sys/firmware/acpi/platform_profile\n  tee: /sys/firmware/acpi/platform_profile: Operation not supported\n\n  $ powerprofilesctl set performance\n  Failed to activate platform driver 'platform_profile': Failed to\n  write to acpi_platform_profile: Error writing\n  '/sys/firmware/acpi/platform_profile': Operation not supported (15)\n\nI have not been able to verify the behaviour under Windows.\n\n2) \"low-power\" is silently ignored\n\nWriting \"low-power\" is accepted without error, but reading the\nattribute back immediately returns \"balanced\":\n\n  $ echo low-power | sudo tee /sys/firmware/acpi/platform_profile\n  low-power\n  $ cat /sys/firmware/acpi/platform_profile\n  balanced\n\npower-profiles-daemon then sees \"balanced\" and reverts its own\nprofile, so Power Saver cannot be selected either. It looks like on\nthis firmware the mode writes are either ignored or the current mode\nis read back incorrectly.\n\nSummary of all writable modes on this machine (charger connected):\n  low-power             -> accepted, reads back \"balanced\"\n  balanced-performance  -> -EOPNOTSUPP\n  performance           -> -EOPNOTSUPP\n\nI am ready to provide acpidump or any other information you need.\n\nThanks,\nSerhiy Shliapuhin",
+   "report_date": "2026-10-20T05:12:10+00:00",
+   "title": "[REGRESSION] platform/x86: bitland-mifs-wmi: platform profiles cannot be changed on USB-C-only RedmiBook Pro 15 (TM2017)",
+   "truth": [
+    "dc1ec4fa86b2b8bba2b6122f2b4420217b5bae9e"
+   ],
+   "truth_subject": "platform/x86: bitland-mifs-wmi: Add new Bitland MIFS WMI driver",
+   "truth_date": "2026-03-24T15:03:09+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-ACE26D",
+   "kind": "report",
+   "path": "kernel",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "clocksource",
+    "mailing_list": "lkml",
+    "reference_commits": 13,
+    "dir_share": {
+     "kernel": 0.69,
+     "kernel/time": 0.69,
+     "drivers/clocksource": 0.38,
+     "drivers": 0.38,
+     "arch": 0.23,
+     "arch/x86/kernel": 0.15
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/20261010065509.72916-1-kmehltretter@gmail.com/",
+   "report_subject": "[REGRESSION] clocksource: delayed watchdog can mark TSC unstable",
+   "report": "Since the watchdog rewrite in v7.1, the TSC can be marked unstable\nafter a delayed watchdog run under QEMU TCG. Without injected stalls,\nthis happened on 5 of 12 boots on a loaded host and 0 of 6 on an idle\nhost.\n\nThe delayed run re-arms the timer with an expiry already in the past.\nThe watchdog then runs again almost immediately and rejects the TSC\nbased on a roughly 75 us measurement interval.\n\nv7.3-rc5, 4 vCPUs, after vCPU 0 was stopped for 0.8 s:\n\n  clocksource: Marking clocksource tsc unstable due to frequency skew\n  clocksource: Watchdog                    hpet interval:            74940ns\n  clocksource: Clocksource                  tsc interval:            74251ns\n  clocksource: Switched to clocksource hpet\n\nThe intervals are 75 us, not the 500 ms watchdog period. A function\ntrace of clocksource_watchdog() from the same boot:\n\n  busybox-79 [000] ..s1. 15.168486: clocksource_watchdog <-call_timer_fn\n  busybox-79 [000] .Ns.. 16.269726: clocksource_watchdog <-call_timer_fn\n  busybox-79 [000] .Ns.. 16.269820: clocksource_watchdog <-call_timer_fn\n\nThe second call came 1.10 s after the first, the third 94 us after the\nsecond. Re-arming with expires += WATCHDOG_INTERVAL leaves the next\nexpiry in the past when a run is more than one interval late.\n\nFor a 75 us interval, the 500 ppm allowance is only about 37 ns, plus\nthe readout time. The measured difference was 689 ns.\n\nBefore <a commit> an interval above WATCHDOG_INTERVAL_MAX_NS was\nskipped with \"Long readout interval, skipping watchdog check\" and the\ntimer re-armed from jiffies, so there was no immediate second run, and\nthe skew was compared against a fixed margin of at least\n2 * WATCHDOG_MAX_SKEW. The rewrite dropped both.\n\nReproducer: a v7.3-rc5 guest with allnoconfig plus the fragment below,\n4 vCPUs, qemu-system-x86_64 -accel tcg, the HPET as watchdog.\nPTRACE_ATTACH on the \"CPU 0/TCG\" thread for 0.8 s, detach, six times\n12 s apart. The TSC was marked unstable on the first stall in 2 of 2\nruns. Stopping the whole QEMU process did not reproduce it. The guest\nclocks stopped with it.\n\nThe same stall against other kernels, same config:\n\n                                        TSC marked unstable\n  v7.3-rc5                                   2 of 2 runs\n  v7.3-rc5 + the check below                 0 of 2\n  <a commit> (the rewrite)                 3 of 4\n  <a commit>^                              0 of 2\n  v7.0                                       0 of 2\n\n<a commit>^ and v7.0 print the \"Long readout interval\" line for the\nsame stalls and keep the TSC. <a commit> marked it unstable on a\n170 us window, hpet 169720 ns against tsc 168974 ns.\n\nThe added check in watchdog_check_freq() skips the frequency check and\nresets the watchdog when the measured interval is shorter than a quarter\nof the period:\n\n\tif (max_delta < WATCHDOG_INTERVAL * TICK_NSEC / 4)\n\t\tgoto reset;\n\nRe-arming from jiffies instead of from the previous expiry would avoid\nthe second run altogether.\n\nAn LLM agent helped me with the test setup and the trace analysis. I ran\nthe tests and checked the results.\n\nThe relevant part of the config fragment on top of allnoconfig:\n  CONFIG_64BIT=y\n  CONFIG_EXPERT=y\n  CONFIG_SMP=y\n  CONFIG_NR_CPUS=4\n  CONFIG_PREEMPT=y\n  CONFIG_HIGH_RES_TIMERS=y\n  CONFIG_NO_HZ_FULL=y\n  CONFIG_HZ_250=y\n  CONFIG_ACPI=y\n  CONFIG_PCI=y\n  CONFIG_VIRTIO_PCI=y\n  CONFIG_VIRTIO_CONSOLE=y\n  CONFIG_BLK_DEV_INITRD=y\n  CONFIG_SERIAL_8250=y\n  CONFIG_SERIAL_8250_CONSOLE=y\n  CONFIG_FTRACE=y\n  CONFIG_FUNCTION_TRACER=y\n  CONFIG_IRQ_TIME_ACCOUNTING=y\n  CONFIG_PROVE_LOCKING=y\n  CONFIG_DEBUG_PREEMPT=y\n\nThanks,\nKarl",
+   "report_date": "2026-10-10T06:55:09+00:00",
+   "title": "[REGRESSION] clocksource: delayed watchdog can mark TSC unstable",
+   "truth": [
+    "763aacf86f1baefb134c70813aa8c72d1675d738"
+   ],
+   "truth_subject": "clocksource: Rewrite watchdog code completely",
+   "truth_date": "2026-03-20T13:36:32+01:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "f322d7f7ae56bce"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-9DBF60",
+   "kind": "report",
+   "path": "drivers/net/wireless",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "mac80211_hwsim",
+    "mailing_list": "linux-wireless",
+    "reference_commits": 3080,
+    "dir_share": {
+     "drivers": 0.81,
+     "drivers/net": 0.8,
+     "drivers/net/wireless": 0.8,
+     "drivers/net/wireless/realtek": 0.22,
+     "net": 0.2,
+     "drivers/net/wireless/mediatek": 0.18
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-wireless/CAAzpgGfrHpQZQ8iaH5fqZHzk5tTx39%2BjGvGkVXxhYFkp-A_bQg@mail.gmail.com/",
+   "report_subject": "[REGRESSION] mac80211_hwsim: CCMP frames dropped on fast-xmit (WARNING in ccmp_encrypt_skb, net/mac80211/wpa.c:462)",
+   "report": "Hi,\n\nSince 7.1, with mac80211_hwsim in AP mode and WPA2-CCMP, frames that\nthe AP forwards from another interface (bridge) to an associated\nstation are dropped, with a WARNING per frame:\n\n  WARNING: net/mac80211/wpa.c:462 at\nccmp_encrypt_skb.isra.0+0x240/0x260 [mac80211]\n  Call Trace:\n   ieee80211_crypto_ccmp_encrypt+0x40/0x70 [mac80211]\n   ieee80211_encrypt_tx_skb+0xcf/0x180 [mac80211]\n   mac80211_hwsim_tx+0x678/0xa50 [mac80211_hwsim]\n   ieee80211_hwsim_wake_tx_queue+0x47/0x90 [mac80211_hwsim]\n   ieee80211_queue_skb+0x227/0x420 [mac80211]\n   __ieee80211_xmit_fast+0x24f/0x370 [mac80211]\n   ieee80211_xmit_fast+0x149/0x230 [mac80211]\n   __ieee80211_subif_start_xmit+0x15a/0x2e0 [mac80211]\n   ieee80211_subif_start_xmit+0x49/0x1a0 [mac80211]\n\nEnvironment: Fedora 44, kernel 7.2.11-200.fc44.x86_64, hostapd 2.10\nand wpa_supplicant 2.10 (Alpine), radios created with\n\"modprobe mac80211_hwsim radios=N\", wmediumd in use. Not tested on a\nvanilla build, but the relevant code is unchanged in current mainline.\n\nSetup: the AP's wlan0 and a veth (eth1) are in a bridge (hostapd\nbridge=br0); the station is in another netns. Association and the\n4-way handshake complete fine, and so does uplink traffic.\n\n  - ping from the AP netns itself (IP on br0) to the station: OK\n  - ping from the other end of the veth, i.e. traffic forwarded\n    eth1 -> br0 -> wlan0: 100% loss, one WARNING per packet, and the\n    station never receives anything (DHCP offers are lost the same way)\n\nChanging MTU or veth offloads (gro/sg/tso/gso) makes no difference.\n\nAnalysis (as far as I understand it):\n\n<a commit> added mac80211_hwsim_set_key(), which\naccepts CCMP/GCMP keys with only IEEE80211_KEY_FLAG_RESERVE_TAILROOM,\nand makes mac80211_hwsim_tx() encrypt in software via\nieee80211_encrypt_tx_skb().\n\nthe fast-xmit path is used. ieee80211_xmit_fast() resizes the skb with\nENCRYPT_NO (\"will not be crypto-handled beyond what we do here\"), so\nno IEEE80211_ENCRYPT_TAILROOM is reserved, and the extra_head does not\ninclude the CCMP header either (no PUT_IV_SPACE / GENERATE_IV). When\nhwsim then calls ieee80211_encrypt_tx_skb(), ccmp_encrypt_skb() hits\n\n  if (WARN_ON(skb_tailroom(skb) < tail ||\n              skb_headroom(skb) < IEEE80211_CCMP_HDR_LEN))\n          return -1;\n\nand the frame is freed. Locally generated skbs usually happen to have\nenough slack, which is why traffic originating on the AP works and\nforwarded skbs (from the veth) do not.\n\nWorkaround confirming the analysis: setting a fragmentation threshold\non the AP radio (\"iw phy <phy> set frag 2346\") disables fast-xmit in\nieee80211_check_fast_xmit(); the slow path (ieee80211_xmit ->\nieee80211_skb_resize with ENCRYPT_DATA) reserves the tailroom, and\nforwarded traffic then works with no WARNING.\n\nI am not sure what the right fix is: either fast-xmit should take\nRESERVE_TAILROOM (and the IV headroom) into account for such keys, or\nhwsim should make room itself (e.g. skb_cow / pskb_expand_head) before\ncalling ieee80211_encrypt_tx_skb(), or set PUT_IV_SPACE.\n\nReproducer:\n\n  1. modprobe mac80211_hwsim radios=2\n  2. netns \"ap\": first radio + one end of a veth pair, both in br0;\n     hostapd with wpa=2, rsn_pairwise=CCMP, bridge=br0\n  3. netns \"sta\": second radio, wpa_supplicant, static IP\n  4. netns \"peer\": other end of the veth, IP in the same subnet\n  5. ping from \"peer\" to \"sta\": 100% loss + WARNING at wpa.c:462;\n     ping from \"ap\" (IP on br0) to \"sta\": OK\n\nFound while building a containerlab-based Wi-Fi lab (hwsim radios\nmoved into container netns, wmediumd on the host).\n\nFull disclosure: I am not a kernel developer and not very technical.\nThe symptoms above are real and were observed on my machine, but the\ndebugging, the code analysis and this email were done with the help of\nan AI assistant (Claude). The analysis may therefore contain mistakes.\nI am happy to test a patch or run any commands you send me.\n\nThanks,\nLo\u00efc Kassel",
+   "report_date": "2026-10-17T23:14:50+00:00",
+   "title": "[REGRESSION] mac80211_hwsim: CCMP frames dropped on fast-xmit (WARNING in ccmp_encrypt_skb, net/mac80211/wpa.c:462)",
+   "truth": [
+    "a536be923191e2662369ee87e5d7beb50946c71c"
+   ],
+   "truth_subject": "wifi: mac80211: Fix AAD/Nonce computation for management frames with MLO",
+   "truth_date": "2026-03-02T09:53:19+01:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "6832075ed4ef"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-CB9F7F",
+   "kind": "report",
+   "path": "fs",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "overlayfs",
+    "mailing_list": "linux-fsdevel",
+    "reference_commits": 6672,
+    "dir_share": {
+     "fs": 0.97,
+     "fs/btrfs": 0.18,
+     "fs/smb": 0.15,
+     "fs/smb/client": 0.09,
+     "fs/xfs": 0.06,
+     "fs/bcachefs": 0.06
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-fsdevel/bf0ba588-002b-4860-848e-e806b193840a@app.fastmail.com/",
+   "report_subject": "overlayfs: verity validation broken since <a commit>",
+   "report": "Hi Christoph & Eric,\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=<a commit> broke composefs's usage of overlayfs verity=require, this was reported originally in https://github.com/bootc-dev/bootc/issues/2174\n\nThere's some output from an agent run I had in the <details> there, but here's an xfstests patch that passes on without that commit and fails with it.\n\nFrom: Colin Walters <walters@verbum.org>\nDate: Fri, 1 May 2026 09:45:58 -0400\nSubject: [PATCH] overlay/118: test fsverity lazy load through metacopy overlay\n\nReproduces the regression reported at:\nhttps://github.com/bootc-dev/bootc/issues/2174\n\nA recent change in how fsverity state was cached in memory\nI think caused inodes not in cache to appear to have\nmissing verity=require for overlayfs.\n\nThis test catches that.\n\nGenerated-by: OpenCode (Claude Sonnet 4.5)\n---\n tests/overlay/118     | 62 +++++++++++++++++++++++++++++++++++++++++++\n tests/overlay/118.out |  1 +\n 2 files changed, 63 insertions(+)\n create mode 100755 tests/overlay/118\n create mode 100644 tests/overlay/118.out\n\ndiff --git a/tests/overlay/118 b/tests/overlay/118\nnew file mode 100755\nindex 00000000..ca21e076\n--- /dev/null\n+++ b/tests/overlay/118\n@@ -0,0 +1,62 @@\n+#! /bin/bash\n+# SPDX-License-Identifier: GPL-2.0\n+# Copyright (C) 2026 Red Hat, Inc. All Rights Reserved.\n+#\n+# FS QA Test No. 118\n+#\n+# Regression test for the overlayfs lazy fsverity load path.\n+#\n+# See also overlay/080 which builds a metacopy midlayer over a\n+# verity-enabled data lower layer (the composefs architecture).\n+#\n+. ./common/preamble\n+_begin_fstest auto quick metacopy redirect verity\n+\n+# Import common functions.\n+. ./common/filter\n+. ./common/verity\n+\n+# We use non-default scratch underlying overlay dirs, we need to check\n+# them explicitly after the test.\n+_require_scratch_nocheck\n+_require_scratch_overlay_features redirect_dir metacopy\n+_require_scratch_overlay_verity\n+\n+# remove all files from previous tests\n+_scratch_mkfs\n+\n+testfile=\"verityfile\"\n+lowerdir=$OVL_BASE_SCRATCH_MNT/lower\n+midlayer=$OVL_BASE_SCRATCH_MNT/midlayer\n+upperdir=$OVL_BASE_SCRATCH_MNT/upper\n+workdir=$OVL_BASE_SCRATCH_MNT/workdir\n+workdir2=$OVL_BASE_SCRATCH_MNT/workdir2\n+\n+mkdir -p $lowerdir $midlayer $upperdir $workdir $workdir2\n+\n+# Create a verity-enabled file on the lower (data) layer.\n+echo -n \"overlay verity lazy load test\" > $lowerdir/$testfile\n+chmod 600 $lowerdir/$testfile\n+_fsv_enable $lowerdir/$testfile >> $seqres.full 2>&1 \\\n+\t|| _fail \"failed to enable fsverity on $lowerdir/$testfile\"\n+\n+# This is the same structure composefs creates at install time.\n+_overlay_scratch_mount_dirs $lowerdir $midlayer $workdir2 \\\n+\t-o redirect_dir=on,index=on,metacopy=on,verity=on\n+chmod 400 $SCRATCH_MNT/$testfile\n+$UMOUNT_PROG $SCRATCH_MNT\n+\n+# Drop all caches to reproduce the bug.\n+echo 3 > /proc/sys/vm/drop_caches\n+\n+# Remount and verify we can read.\n+_overlay_scratch_mount_dirs \"$midlayer:$lowerdir\" $upperdir $workdir \\\n+\t-o redirect_dir=on,index=on,metacopy=on,verity=require\n+cat $SCRATCH_MNT/$testfile > /dev/null 2>>$seqres.full \\\n+\t|| echo \"verity file read failed through overlay (regression)\"\n+\n+$UMOUNT_PROG $SCRATCH_MNT\n+\n+# success, all done\n+status=0\n+exit\ndiff --git a/tests/overlay/118.out b/tests/overlay/118.out\nnew file mode 100644\nindex 00000000..881d8dcd\n--- /dev/null\n+++ b/tests/overlay/118.out\n@@ -0,0 +1 @@\n+QA output created by 118\n-- \n2.52.0",
+   "report_date": "2026-05-01T17:14:54+00:00",
+   "title": "overlayfs: verity validation broken since <a commit>",
+   "truth": [
+    "f77f281b61183a5c0b87e6a4d101c70bd32c1c79"
+   ],
+   "truth_subject": "fsverity: use a hashtable to find the fsverity_info",
+   "truth_date": "2026-02-04T11:31:54-08:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "0c8c88b8eb82a2a41b"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-EDB34A",
+   "kind": "report",
+   "path": "fs/notify",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "fsnotify",
+    "mailing_list": "lkml",
+    "reference_commits": 12,
+    "dir_share": {
+     "fs": 0.92,
+     "fs/notify": 0.83,
+     "fs/notify/inotify": 0.17,
+     "mm": 0.08
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/CANGjgd=RwMy=29OYG14b6kkoF1uBHz67jTGge5Nubb-XemMvBg@mail.gmail.com/",
+   "report_subject": "[REGRESSION] fsnotify: concurrent inotify watch add/remove slows after <a commit>",
+   "report": "Hi Jan, Amir, and Christian,\n\nI found a repeatable slowdown in a concurrent inotify workload. An exact\nbare-metal comparison points to:\n\n  <a commit>\n\nThis is a focused synthetic microbenchmark, not an application benchmark. It\nuses tmpfs, 96 separate inotify instances, and 96 files with different inodes.\nEight threads, each pinned to a different P-core, concurrently add one watch\nfor each instance/inode pair and then remove it.\n\nThe matched control uses the same instances and pathnames, but all pathnames\nare hard links to one inode. A keeper watch keeps that inode's connector alive\nduring timing. The control therefore measures watch add/remove without\nconnector creation and destruction.\n\nI used a fresh boot for each point:\n\n  <a commit> parent A -> <a commit> child -> <a commit> parent B\n\nEach point had 2 warm-up rounds and 25 measured rounds. The kernels used the\nsame normalized config, compiler, Kbuild metadata, module-signing key,\npreemption mode, and equal-length release strings.\n\nThe machine was an Intel Core i7-12700KF system with 32 GiB RAM. The workers\nused CPUs 0,2,4,6,8,10,12,14. The CPU governor and EPP were set to performance,\nTurbo was disabled, and the runtime setting was preempt=none.\n\nThe primary medians were (lower is better):\n\n  metric                         parent A      child   parent B\n  P8 distinct, aggregate worker ns/watch\n                                  4182.614   4920.865   4274.895\n  P8 distinct/shared ratio       0.248777   0.292725   0.240657\n\nP8 means eight workers. The first metric sums the time spent by all workers\nadding and removing watches, then divides by 96; it is not wall-clock time.\nThe ratio compares each distinct-inode round with its matched shared-inode\ncontrol round.\n\nRelative to parent A and parent B, the child was slower by 17.65% and 15.11%\nfor the distinct-inode metric, and by 17.67% and 21.64% for the ratio. Parent\ndrift was 2.18% and 3.32%, respectively. All correctness and affinity checks\npassed. Updating an existing watch mask and pathname lookup both changed by\nless than 0.3%; the shared-inode control was slightly faster in the child.\n\nA second parent-child-parent sequence checked worker-count scaling. At P6,\nthe distinct-inode metric increased by 9.03% and 9.56%, and the ratio by\n10.75% and 10.85%. At P8, the distinct-inode increases were 19.58% and\n19.11%, and the ratio increases were 17.62% and 16.80%. Exact P1 and P4 tests\nstayed below the pre-registered 5% threshold. A 16-worker SMT run changed in\nthe same direction, but missed the variability gate and is not part of the\nmain result.\n\nI also tested two diagnostic variants at the child commit in this order:\n\n  full -> lock-only -> full -> nolist -> full\n\nFull is the unmodified child. The reductions below are averages relative to\nthe full builds immediately before and after each probe:\n\n  build       list updates   list_lock   P8 distinct reduction   ratio reduction\n  full        kept           kept        baseline                baseline\n  lock-only   removed        kept        14.27%                  12.70%\n  nolist      removed        removed     21.43%                  20.46%\n\nThe lock-only result shows a cost from the list updates or the extra time they\nhold the lock. Removing the lock recovered about 7 percentage points more.\nThis suggests that lock acquisition and handoff also contribute. These builds\nare diagnostic probes, not proposed fixes.\n\nBefore sending this report, I checked v7.1.4, v7.2-rc4, Linus' master at\n<a commit>, next-20260717, and the linux-fs fsnotify, for_next, and for_linus\nbranches. Connector creation and detach still use the list_lock and\nlist_add()/list_del() operations introduced by 94bd. I found no equivalent fix\nor matching report in the official linux-fsdevel and regressions archives\nthrough July 20. The exact timing claim above remains limited to the direct\nparent/child comparison.\n\nAs a topology check, I traced eight unmodified Ubuntu inotifywait processes,\neach watching a different subtree of a Linux 7.1.3 source tree on one ext4\nfilesystem. They created 4,177 directory watches. For each process, the counts\nof fsnotify_add_mark_locked(), inode-connector allocations, and\nfsnotify_detach_connector_from_object() matched its watch count. Watch-add\nevents from all eight processes appeared in the same 1 ms interval. I started\nthem together on purpose, so this trace shows that normal software can create\nthe tested topology; it does not measure application performance or how often\nthis concurrency occurs in normal use.\n\nI understand that <a commit> uses this list to avoid scanning all inodes during unmount. I am\ntherefore not asking to revert 94bd.\n\nIs the extra watch add/remove cost an expected trade-off? If not, would it be\nuseful to develop an optimization that preserves the connector list and the\ncurrent unmount behavior?\n\nEvidence bundle:\n\n  https://github.com/lcf0399/linux-regression-evidence/tree/<a commit>/fsnotify-concurrent-inotify-watch-setup\n\nStandalone reproducer:\n\n  https://github.com/lcf0399/linux-regression-evidence/tree/<a commit>/fsnotify-concurrent-inotify-watch-setup/reproducer\n\nThanks,\nChengfeng",
+   "report_date": "2026-07-20T16:00:32+00:00",
+   "title": "[REGRESSION] fsnotify: concurrent inotify watch add/remove slows after <a commit>",
+   "truth": [
+    "94bd01253c3d5b1cd8955bdadeed24af02088094"
+   ],
+   "truth_subject": "fsnotify: Track inode connectors for a superblock",
+   "truth_date": "2026-01-23T13:26:20+01:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-0949D0",
+   "kind": "report",
+   "path": "drivers/gpu/drm",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "dri-devel",
+    "reference_commits": 11903,
+    "dir_share": {
+     "drivers": 0.99,
+     "drivers/gpu": 0.94,
+     "drivers/gpu/drm": 0.91,
+     "drivers/gpu/drm/amd": 0.36,
+     "drivers/gpu/drm/xe": 0.17,
+     "drivers/gpu/drm/amd/amdgpu": 0.17
+    }
+   },
+   "report_url": "https://lore.kernel.org/dri-devel/0102019fba65882f-45046e0b-9860-445f-a179-c6a1d2acfd1c-000000@eu-west-1.amazonses.com/",
+   "report_subject": "[REGRESSION] 7.1: apple-gmux backlight dead on MacBookPro13,3 - PCI bridge left with VGA enable set and VGA 16-bit decode cleared, aliasing legacy VGA I/O over the gmux ports",
+   "report": "# [REGRESSION] 7.1: apple-gmux backlight dead on MacBookPro13,3 - PCI\nbridge left with VGA enable set and VGA 16-bit decode cleared, aliasing\nlegacy VGA I/O over the gmux ports\n\n## Summary\n\nSince Linux 7.1 the backlight on a MacBookPro13,3 (15\" 2016, Touch Bar)\ncannot be controlled at all. `apple_gmux` still probes successfully during\nboot, but a few hundred milliseconds later the VGA arbiter reprograms\n`PCI_BRIDGE_CONTROL` of the root port `00:01.0` into a state where the\nbridge decodes legacy VGA I/O with only 10 address bits. `0x3c0-0x3df` then\naliases onto `0x7c0-0x7df`, which is exactly where the gmux \"indexed\"\nprotocol registers live, so the bridge claims those cycles and forwards\nthem to the dGPU. Every gmux read returns `0xff` and every gmux write is\nswallowed.\n\n- Last known good: 6.16.10 (Arch `linux` 6.16.10.arch1-1)\n- Also good: 6.12.51 (Arch `linux-lts` 6.12.51-1)\n- Bad: 7.1.5 (Arch `linux` 7.1.5.arch1-2)\n\n## Hardware\n\n```\nDMI: Apple Inc. MacBookPro13,3/Mac-<a commit>, BIOS 529.120.1.0.0\n03/14/2024\n\n00:01.0 PCI bridge [0604]: Intel 6th-10th Gen Core Processor PCIe\nController (x16) [8086:1901] (rev 07)\n00:02.0 VGA compatible controller [0300]: Intel Skylake-H GT2 [HD Graphics\n530] [8086:191b] (rev 06)   -> i915\n01:00.0 VGA compatible controller [0300]: AMD Baffin [Radeon Pro 455]\n[1002:67ef] (rev c7)             -> amdgpu\n\ngmux: PNP HID APP000B, \"Found gmux version 4.0.29 [indexed]\"\n```\n\n## Symptom\n\n```\n$ cat /sys/class/backlight/gmux_backlight/actual_brightness\n16777215\n```\n\n16777215 is `0x00ffffff`, which is `GMUX_BRIGHTNESS_MASK` applied to an\nall-ones I/O read. Writes to `brightness` have no effect. `brightnessctl`,\nthe Touch Bar brightness keys and the desktop brightness slider all fail,\nbecause all three go through this single backlight device.\n\n## Root cause\n\n`PCI_BRIDGE_CONTROL` (offset 0x3e) of `00:01.0`, read after boot has\nsettled:\n\n```\n6.12.51-lts   : 0x0012   bit1 SERR, bit4 VGA_16BIT set, bit3 VGA enable\nclear   -> works\n6.16.10-arch1 : (not read at register level, but backlight works)\n7.1.5-arch1-2 : 0x000a   bit1 SERR, bit3 VGA enable set, bit4 VGA_16BIT\nclear   -> broken\n```\n\nWith `PCI_BRIDGE_CTL_VGA` set and `PCI_BRIDGE_CTL_VGA_16BIT` clear, the\nbridge ignores address bits [15:10] for legacy VGA I/O, so the ranges alias:\n\n```\n0x3b0-0x3bb  ->  0x7b0-0x7bb\n0x3c0-0x3df  ->  0x7c0-0x7df\n```\n\napple-gmux uses the following ports on this machine (PNP resource\n`0x700-0x7fe`):\n\n```\nGMUX_PORT_READ         0x7d0\nGMUX_PORT_WRITE        0x7d4\nindex magic sequence   0x7cc / 0x7cd / 0x7ce\n```\n\nAll of them fall inside the aliased window, so the bridge steals them.\n\n## Direct verification via /dev/port on 7.1.5\n\nBefore:\n\n```\ninb(0x7cc) = ff   inb(0x7cd) = ff   inb(0x7ce) = ff\ninb(0x7d0) = ff   inb(0x7d4) = ff\n```\n\nSet only the 16-bit decode bit, nothing else:\n\n```\n# setpci -s 00:01.0 BRIDGE_CONTROL=0010:0010\n```\n\nAfter (gmux_is_indexed() magic sequence, write 0xaa/0x55/0x00 then read\nback):\n\n```\noutb(0x7cc, 0xaa); outb(0x7cd, 0x55); outb(0x7ce, 0x00)\ninb(0x7cc) = aa   inb(0x7cd) = 55        -> gmux responds\n```\n\nThen:\n\n```\n# modprobe -r apple_gmux && modprobe apple_gmux\napple_gmux: Found gmux version 4.0.29 [indexed]\n\n# cat /sys/class/backlight/gmux_backlight/actual_brightness\n118\n```\n\n118 is the value the panel had actually been stuck at the whole time, which\nconfirms that no write had ever reached the hardware. Writing 100 / 400 /\n700 / 1023 afterwards changes the panel brightness, visually confirmed.\n\n## Boot timeline\n\n7.1.5-arch1-2 (broken):\n\n```\n[  7.947] pci 0000:00:02.0: vgaarb: setting as boot VGA device\n[  7.947] pci 0000:00:02.0: vgaarb: VGA device added:\ndecodes=io+mem,owns=io+mem,locks=none\n[  7.947] pci 0000:01:00.0: vgaarb: setting as boot VGA device (overriding\nprevious)\n[  7.948] pci 0000:01:00.0: vgaarb: VGA device added:\ndecodes=io+mem,owns=none,locks=none\n[  8.005] amdgpu 0000:01:00.0: vgaarb: deactivate vga console\n[  9.494] apple_gmux: Found gmux version 4.0.29 [indexed]          <--\nprobe still OK\n[ 10.059] i915 0000:00:02.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=io:owns=io+mem\n[ 11.150] i915 0000:00:02.0: vgaarb: VGA decodes changed:\nolddecodes=io,decodes=none:owns=io+mem\n[ 11.150] amdgpu 0000:01:00.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=none:owns=none\n```\n\n6.16.10-arch1-1 (good):\n\n```\n[  6.785] pci 0000:00:02.0: vgaarb: VGA device added:\ndecodes=io+mem,owns=io+mem,locks=none\n[  6.785] pci 0000:01:00.0: vgaarb: setting as boot VGA device (overriding\nprevious)\n[  6.785] pci 0000:01:00.0: vgaarb: VGA device added:\ndecodes=io+mem,owns=none,locks=none\n[  6.839] amdgpu 0000:01:00.0: vgaarb: deactivate vga console\n[  8.339] apple_gmux: Found gmux version 4.0.29 [indexed]\n[  8.348] i915 0000:00:02.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=none:owns=io+mem\n[  8.349] amdgpu 0000:01:00.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=none:owns=none\n```\n\n6.12.51-lts (good):\n\n```\n[  8.480] apple_gmux: Found gmux version 4.0.29 [indexed]\n[  8.487] i915 0000:00:02.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=none:owns=io+mem\n[  8.489] amdgpu 0000:01:00.0: vgaarb: VGA decodes changed:\nolddecodes=io+mem,decodes=none:owns=none\n```\n\nThe relevant difference: on 6.12 and 6.16 the i915 legacy decode goes\n`io+mem -> none` in a single step. On 7.1.5 it goes `io+mem -> io` and\nthen, about 1.1 seconds later, `io -> none`. The final arbiter state is\n`decodes=none` for both devices on all three kernels, yet only on 7.1.5\ndoes the bridge end up with `PCI_BRIDGE_CTL_VGA` set and\n`PCI_BRIDGE_CTL_VGA_16BIT` cleared. The intermediate `decodes=io` state\nappears to leave the bridge in the 10-bit aliasing configuration and the\nsubsequent transition to `none` does not undo it.\n\n`drivers/platform/x86/apple-gmux.c` only received cosmetic changes during\nthe 7.1 cycle, so this looks like a PCI / vgaarb side change rather than a\ndriver bug.\n\n## Workaround\n\n```\n# setpci -s 00:01.0 BRIDGE_CONTROL=0010:0010\n# modprobe -r apple_gmux && modprobe apple_gmux\n```\n\nSetting the 16-bit decode bit is enough. This machine is KMS only and\n`amdgpu: vgaarb: deactivate vga console` has already happened, so nothing\ndepends on 10-bit legacy VGA I/O aliasing here.\n\n## Notes\n\n- The breakage happens after `apple_gmux` has already probed, so the driver\nreports no error. The failure is silent.\n- A machine with a discrete GPU behind `00:01.0` and gmux at `0x700-0x7fe`\nis the affected shape. MacBookPro13,1 and 13,2 have no dGPU and no bridge\nin the path, so they are presumably unaffected.",
+   "report_date": "2026-07-31T22:57:24+00:00",
+   "title": "[REGRESSION] 7.1: apple-gmux backlight dead on MacBookPro13,3 - PCI bridge left with VGA enable set and VGA 16-bit decode cleared, aliasing legacy VGA I/O over the gmux ports",
+   "truth": [
+    "cc6ed470caa201b25e9e7e1ca21144e17914644c"
+   ],
+   "truth_subject": "drm/i915/vga: Avoid VGA arbiter during intel_vga_disable() for iGPUs",
+   "truth_date": "2026-01-23T05:20:27+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-BDB757",
+   "kind": "report",
+   "path": "arch",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linuxppc-dev",
+    "reference_commits": 661,
+    "dir_share": {
+     "arch": 0.68,
+     "arch/powerpc": 0.67,
+     "drivers": 0.28,
+     "arch/powerpc/platforms": 0.18,
+     "arch/powerpc/include": 0.15,
+     "arch/powerpc/include/asm": 0.13
+    }
+   },
+   "report_url": "https://lore.kernel.org/linuxppc-dev/ms06y93w.ritesh.list@gmail.com/",
+   "report_subject": "Re: amdgpu driver fails to initialize on ppc64le in 7.0-rc1 and newer",
+   "report": "Dan Hor\u00e1k <dan@danny.cz> writes:\n\nHi Dan,\n\nThanks for sharing the kernel log. Is it also possible to kindly share\nyour full kernel config with which you saw this issue.\n\nI think Gaurav, is still looking into reported issue. However I was\ninterested in this kernel log output..\n\nb\u0159e 05 08:35:34 talos.danny.cz kernel: radix-mmu: Mapped 0x00002007fad00000-0x00002007fcd00000 with 64.0 KiB pages\n\nThis shows that the system is using 64K pagesize. So I was interested in\nknowing the kernel configs you have enabled. Donet has recently posted\n64K pagesize support with amdgpu [1][2] on Power. However, I think, we\ncan still use it w/o Donet's changes if we have CONFIG_HSA_AMD_SVM\ndisabled.\n\nSo, can you kindly share the kernel configs and the AMD GPU HW details\nattached to your Power9 baremetal system, if it's possible?\n\n[1]: https://lore.kernel.org/amd-gfx/cover.1768223974.git.donettom@linux.ibm.com/#t     #merged\n[2]: https://lore.kernel.org/amd-gfx/cover.1771656655.git.donettom@linux.ibm.com/       #in-review\n\n-ritesh",
+   "report_date": "2026-03-17T11:43:31+00:00",
+   "title": "Re: amdgpu driver fails to initialize on ppc64le in 7.0-rc1 and newer",
+   "truth": [
+    "1471c517cf7dae1a6342fb821d8ed501af956dd0"
+   ],
+   "truth_subject": "powerpc/iommu: bypass DMA APIs for coherent allocations for pre-mapped memory",
+   "truth_date": "2026-01-07T09:33:55+05:30",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-479768",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "netdev",
+    "reference_commits": 11182,
+    "dir_share": {
+     "drivers": 0.6,
+     "drivers/net": 0.58,
+     "net": 0.31,
+     "drivers/net/ethernet": 0.28,
+     "drivers/net/wireless": 0.17,
+     "tools": 0.09
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/20260521135310.GC977@cmadams.net/",
+   "report_subject": "Problem with IPv6 privacy addresses in 7.0",
+   "report": "My normal use of my desktop system (Fedora 43) is to suspend at night\nand wake in the morning, and then immediately SSH to my remote server,\nwhere I stay logged in.  I use NetworkManager and have ipv6.ip6-privacy\nset to prefer-temp-addr, and SSH configured to use SSH keepalives.\n\nWhen I upgraded to kernel 7.0, I started having an issue with this - my\nSSH session gets dropped, usually several times, in the first hour or\nso, then I usually don't have any problem the rest of the day.  If I run\nan IPv4 session at the same time, that seems to be fine, so I don't\nthink it's a network issue (I know that dual-stack doesn't always take\nthe same path).\n\nWhat seems to be happening is that privacy addresses are removed while\nthe SSH session is still using them, before the timeout even.  I wrote a\nscript to watch public v6 addresses being added and removed, and this is\nwhat I've seen so far today (the number at the end is the valid_lft\nseconds), with the public prefix masked:\n\n2026-05-21 07:39:17 removed xx::f4f/128 4673\n2026-05-21 07:39:20 added xx::f4f/128 5400\n2026-05-21 07:41:20 removed xx:3e8c:f8ff:fe60:1d5a/64 4922\n2026-05-21 07:41:20 removed xx:7cb1:c518:1be0:d81d/64 4922\n2026-05-21 07:41:23 added xx:3e8c:f8ff:fe60:1d5a/64 5398\n2026-05-21 07:41:23 added xx:596a:f6f5:67b2:1d8f/64 5398\n2026-05-21 08:14:43 added xx:fac3:61f6:ad18:d712/64 4987\n2026-05-21 08:14:43 removed xx:596a:f6f5:67b2:1d8f/64 4991\n2026-05-21 08:30:26 added xx:84b4:244e:bb14:94fd/64 5398\n2026-05-21 08:30:26 removed xx:fac3:61f6:ad18:d712/64 5120\n\nI woke the system at 07:39:08 and SSHed at 07:39:39, which used the d81d\nsource address.  That dropped in 2 minutes and I reconnected, which used\nthe 1d8f address.  That dropped at 08:14:43, I didn't notice right away,\nI reconnected at 08:31:28 which used the 94fd address.\n\n-- \nChris Adams <linux@cmadams.net>",
+   "report_date": "2026-05-21T13:53:10+00:00",
+   "title": "Problem with IPv6 privacy addresses in 7.0",
+   "truth": [
+    "cb3de96eea66f5e4a580086c6a1be46e765f97f4"
+   ],
+   "truth_subject": "ipv6: preserve insertion order for same-scope addresses",
+   "truth_date": "2026-01-06T16:41:35-08:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "b8a6f2340999",
+    "072aa0f5c3d8"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-E2B00E",
+   "kind": "report",
+   "path": "arch/riscv",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-riscv",
+    "reference_commits": 826,
+    "dir_share": {
+     "arch": 0.82,
+     "arch/riscv": 0.82,
+     "arch/riscv/include": 0.26,
+     "arch/riscv/include/asm": 0.24,
+     "arch/riscv/kernel": 0.22,
+     "arch/riscv/boot": 0.19
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-riscv/CAJD_bPKbZaEHmKzVcLPGJuR3Y3MO1AJDA0TmLZrLkCJ0PzCM1A@mail.gmail.com/",
+   "report_subject": "[REGRESSION] Cannot boot 6.19-rc1 on riscv64 with BPF enabled.",
+   "report": "When booting riscv64 systems with BPF enabled using 6.19-rc1 the\nsystem produces the following panic. I tried on several boards and\nthey resulted in the same error.\n\n[ 5.380583] Insufficient stack space to handle exception!\n[ 5.385986] Task stack: [0xffffffc600020000..0xffffffc600024000]\n[ 5.392339] Overflow stack: [0xffffffd7fef7a070..0xffffffd7fef7b070]\n[ 5.398693] CPU: 2 UID: 0 PID: 1 Comm: systemd Tainted: G W\n6.19.0-rc1-00001-g74d9cab5b6c1 #15 NONE\n[ 5.409302] Tainted: [W]=WARN\n[ 5.412271] Hardware name: starfive StarFive VisionFive 2\nv1.3B/StarFive VisionFive 2 v1.3B, BIOS 2024.10-rc3 10/01/2024\n[ 5.423134] epc : copy_from_kernel_nofault_allowed+0xa/0x28\n[ 5.428718] ra : copy_from_kernel_nofault+0x28/0x198\n[ 5.433774] epc : <a commit> ra : <a commit> sp : <a commit>\n[ 5.440997] gp : <a commit> tp : 0000000000000000 t0 : <a commit>\n[ 5.448219] t1 : <a commit> t2 : 0000000000000000 s0 : <a commit>\n[ 5.455442] s1 : <a commit> a0 : <a commit> a1 : 0000000000000008\n[ 5.462664] a2 : 0000000000000008 a3 : <a commit> a4 : 0000000000000000\n[ 5.469885] a5 : 0000000000000000 a6 : 0000000000000021 a7 : 0000000000000003\n[ 5.477106] s2 : <a commit> s3 : 0000000000000008 s4 : 0000000000000000\n[ 5.484327] s5 : <a commit> s6 : 0000000000000000 s7 : 0000000000038000\n[ 5.491549] s8 : 0000000000008002 s9 : 0000000000380000 s10: <a commit>\n[ 5.498771] s11: <a commit> t3 : <a commit> t4 : <a commit>\n[ 5.505993] t5 : <a commit> t6 : <a commit>\n[ 5.511304] status: 0000000200000120 badaddr: <a commit> cause:\n<a commit>\n[ 5.519221] Kernel panic - not syncing: Kernel stack overflow\n[ 5.524967] CPU: 2 UID: 0 PID: 1 Comm: systemd Tainted: G W\n6.19.0-rc1-00001-g74d9cab5b6c1 #15 NONE\n[ 5.535574] Tainted: [W]=WARN\n[ 5.538544] Hardware name: starfive StarFive VisionFive 2\nv1.3B/StarFive VisionFive 2 v1.3B, BIOS 2024.10-rc3 10/01/2024\n[ 5.549408] Call Trace:\n[ 5.551859] [<<a commit>>] dump_backtrace+0x28/0x38\n[ 5.557262] [<<a commit>>] show_stack+0x3a/0x50\n[ 5.562317] [<<a commit>>] dump_stack_lvl+0x5a/0x80\n[ 5.567720] [<<a commit>>] dump_stack+0x18/0x20\n[ 5.572776] [<<a commit>>] vpanic+0xf2/0x2d0\n[ 5.577570] [<<a commit>>] panic+0x3e/0x48\n[ 5.582191] [<<a commit>>] handle_bad_stack+0x98/0xc0\n[ 5.587765] [<<a commit>>] copy_from_kernel_nofault+0x28/0x198\n[ 5.594122] SMP: stopping secondary CPUs\n[ 5.598070] ---[ end Kernel panic - not syncing: Kernel stack overflow ]---\n\nA bisect identified <a commit> as the problematic commit:\nBPF_TRAMP_F_SKIP_FRAME\n\nThis commit reverts cleanly and when building 6.19-rc1 without it I am\nable to boot successfully.\n\nA copy of the trace, bisect log, and config used to reproduce the\nproblem are at:\nhttps://gist.github.com/jmontleon/<a commit>\n\nThank you,\nJason Montleon\n\n_______________________________________________\nlinux-riscv mailing list\nlinux-riscv@lists.infradead.org\nhttp://lists.infradead.org/mailman/listinfo/linux-riscv",
+   "report_date": "2025-12-19T14:36:17+00:00",
+   "title": "[REGRESSION] Cannot boot 6.19-rc1 on riscv64 with BPF enabled.",
+   "truth": [
+    "47c9214dcbea9043ac20441a285c7bb5486b8b2d"
+   ],
+   "truth_subject": "bpf: fix the usage of BPF_TRAMP_F_SKIP_FRAME",
+   "truth_date": "2025-11-24T09:47:03-08:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "22cc16c04b7893"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-F77F88",
+   "kind": "report",
+   "path": "drivers/staging",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-staging",
+    "reference_commits": 1003,
+    "dir_share": {
+     "drivers/staging": 1.0,
+     "drivers": 1.0,
+     "drivers/staging/rtl8723bs": 0.6,
+     "drivers/staging/rtl8723bs/core": 0.33,
+     "drivers/staging/rtl8723bs/include": 0.21,
+     "drivers/staging/rtl8723bs/hal": 0.2
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-staging/CAFERDQ0FpdVvA5VJxOyRAE_pgxnPVmFx1tkZio5R272j6Bs4tg@mail.gmail.com/",
+   "report_subject": "[REGRESSION] bcm2835-audio fails to register on vchiq-bus in monolithic kernels since 6.19 (VCHIQ destaging?)",
+   "report": "Hi,\n\nAfter moving from 6.18.52 to 6.19 (still present in 7.2.6), the bcm2835\nHeadphones sound card no longer appears on my Raspberry Pi 3 Model B Rev 1.2\n(arm64). 6.18.52 works with the exact same userspace.\n\ndmesg shows:\n\n  Driver 'bcm2835-audio' was unable to register with bus_type 'vchiq-bus'\n  because the bus was not initialized.\n\nand /proc/asound/cards reports \"--- no soundcards ---\".\n\nMy kernel is monolithic (no module support), with:\n\n  CONFIG_BCM2835_VCHIQ=y\n  CONFIG_SND_BCM2835=y\n  CONFIG_BCM2835_VCHIQ_MMAL is not set\n  CONFIG_VCHIQ_CDEV is not set\n\nAnalysis: both drivers are built in and use module_init(), i.e. the same\ninitcall level (6), so they run in link order.\nvchiq_driver_init() registers vchiq_bus_type, and bcm2835_alsa_driver_init()\nregisters a driver on that bus, so VCHIQ must run first. In 6.18 it does, but\nin 6.19 the order is reversed.\nSystem.map (same initcall level, lower address runs first):\n\n  6.18: vchiq_driver_init            <a commit>\n        bcm2835_alsa_driver_init     <a commit>\n\n  6.19: bcm2835_alsa_driver_init     <a commit>\n        vchiq_driver_init            <a commit>\n\nIn 6.18 both drivers lived under drivers/staging/vc04_services/. In 6.19 the\nVCHIQ interface lives in drivers/platform/raspberrypi/, while bcm2835-audio\nstayed in drivers/staging/. drivers/Makefile links staging/ before platform/\n(line 154/155 in v6.19), which matches the flipped order.\n\nAfter boot the bus does exist (/sys/bus/vchiq-bus is present); it is only\nregistered after the audio driver has already failed. Without module support\nthere is no way to retry.\n\nMy suspect is this commit:\n\n  <a commit>\n\nI could not bisect to a single commit, but what I know for sure is: v6.18.52\nworks, v6.19 and v7.2.6 fail, and the initcall ordering above explains the\nfailure.\n\nPossible fixes I can think of, none tested yet: register the bus earlier (e.g.\npostcore_initcall or subsys_initcall for the bus registration in the VCHIQ\ninterface), or defer the bcm2835-audio registration to a later initcall level.\n\nI'm happy to test patches and I can do it on 1B rev 2, 1B+, 2B, 3B and 4B if\nnecessary.\n\nThanks!\nMartin",
+   "report_date": "2026-09-21T10:07:56+00:00",
+   "title": "[REGRESSION] bcm2835-audio fails to register on vchiq-bus in monolithic kernels since 6.19 (VCHIQ destaging?)",
+   "truth": [
+    "aa125180c673881f88b528600b57865dc158b3a7"
+   ],
+   "truth_subject": "platform/raspberrypi: Destage VCHIQ interface",
+   "truth_date": "2025-11-09T11:24:20+09:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "109d5fda6c07",
+    "109d5fda6c07"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-FBDCD3",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "netdev",
+    "reference_commits": 11859,
+    "dir_share": {
+     "drivers": 0.58,
+     "drivers/net": 0.55,
+     "net": 0.34,
+     "drivers/net/ethernet": 0.26,
+     "drivers/net/wireless": 0.16,
+     "tools": 0.09
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/036a0c95-f5d4-46ab-88e7-1eab567d7a84@uclouvain.be/",
+   "report_subject": "[Regression] Broken MPLS routes with multiple nexthops",
+   "report": "Hello all,\n\nAccording to my experiments, it seems that ECMP with MPLS (i.e. an MPLS \nroute with multiple\nnexthops) is broken on the master branch of the kernel.\n\nIndeed, whenever adding an MPLS route with multiple nexthops, ip route \nshow the route as\na dead route/link down, even if nexthops are reachable.\n\nExample to reproduce the error (tested with virtme-ng and the master \nbranch of the kernel):\n```\nmodprobe mpls_iptunnel mpls_router\nsysctl net.mpls.platform_labels=100000\nip link set dummy0 up\nip addr add fc00:1::1/112 dev dummy0\nip addr add fc00:2::1/112 dev dummy0\nip -M route add 16000 \\\n \u00a0 \u00a0 nexthop via inet6 fc00:1::2 as 16001 \\\n \u00a0 \u00a0 nexthop via inet6 fc00:2::2 as 16002\n\n# Check the route\nip -M route\n# Output:\n#\u00a0 \u00a0 \u00a016000 dead linkdown\n#\n# Route is not present, even if accepted\n```\n\n From a git blame, it seems that <a commit>\nbroke the core logic for building nexthops.\n\nThis commit modified function `mpls_nx_build_multi` by setting \n`rt->rt_nhn` to 0 at the\nstart of the function. However, the loop `change_nexthops` just below \ndepends on\n`rt->rt_nhn` to know the actual number of nexthops that it should build. \nAs `rt->rt_nhn`\nis set to 0 just before, **no nexthop is ever built**, leading to a dead \nroute. Even if we\nremove this modification, this commit incorrectly increments \n`rt->rt_nhn` at the end of\nthe loop (`rt->rt_nhn++`),\u00a0 such that the loop always end with an error \nas it tries to\nconstructs more nexthops that actually provided.\n\nCommenting these two lines fix the issue, and allows to create once \nagain MPLS routes\nwith multiple nexthops:\n\n```\nmodprobe mpls_iptunnel mpls_router\nsysctl net.mpls.platform_labels=100000\nip link set dummy0 up\nip addr add fc00:1::1/112 dev dummy0\nip addr add fc00:2::1/112 dev dummy0\nip -M route add 16000 \\\n \u00a0 \u00a0 nexthop via inet6 fc00:1::2 as 16001 \\\n \u00a0 \u00a0 nexthop via inet6 fc00:2::2 as 16002\n\n# Check the route\nip -M route\n# Output:\n#\u00a0 \u00a0 \u00a016000\n#\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 nexthop as to 16001 via inet6 fc00:1::2 dev dummy0\n#\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 nexthop as to 16002 via inet6 fc00:2::2 dev dummy0\n#\n# Route is accepted and present !\n```\n\nOverall, I think it would be interesting to discuss what this patch was \ntrying to achieve,\nand how we can conciliate both use-cases.\n\nBest regards and looking forward to hearing from you,\nDoeraene Anthony",
+   "report_date": "2026-06-25T15:07:41+00:00",
+   "title": "[Regression] Broken MPLS routes with multiple nexthops",
+   "truth": [
+    "f0914b8436c589b7ab32c614d8d7868eb4ebd5bf"
+   ],
+   "truth_subject": "mpls: Hold dev refcnt for mpls_nh.",
+   "truth_date": "2025-11-03T17:40:44-08:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "3671f0419d90",
+    "3671f0419d90"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-25EA72",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "netdev",
+    "reference_commits": 11135,
+    "dir_share": {
+     "drivers": 0.65,
+     "drivers/net": 0.62,
+     "drivers/net/ethernet": 0.29,
+     "net": 0.28,
+     "drivers/net/wireless": 0.21,
+     "tools": 0.08
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/87y0ota32b.fsf@alyssa.is/",
+   "report_subject": "[REGRESSION][BISECTED] virtio_net CSUM broken with Cloud Hypervisor",
+   "report": "Since <a commit>,\nnetworking in Cloud Hypervisor is no longer working for me.\n\nI've narrowed down the problem to here:\n\nIt looks like this was added because virtio_net_handle_csum_offload()\nlooks at the flags from the hdr it's given, rather than having it passed\nseparately, but it appears something later on relies on the previous\nvalue of hdr->hdr.flags.\n\nFrom my tracing, hdr->hdr.flags is set to either 0 or\nVIRTIO_NET_HDR_F_NEEDS_CSUM before this assignment, and flags is always\n0, so in some cases VIRTIO_NET_HDR_F_NEEDS_CSUM now ends up being unset.\n\nIf I change it to save the previous value of hdr->hdr.flags, and restore\nit again here, everything works again.\n\nDisabling offload_csum in Cloud Hypervisor is a usable workaround,\nbecause then hdr->hdr.flags is always 0 to begin with anyway.",
+   "report_date": "2025-10-29T20:03:08+00:00",
+   "title": "[REGRESSION][BISECTED] virtio_net CSUM broken with Cloud Hypervisor",
+   "truth": [
+    "56a06bd40fab64448aa6b84aa06b3dc470c1254a"
+   ],
+   "truth_subject": "virtio_net: enable gso over UDP tunnel support.",
+   "truth_date": "2025-07-08T18:05:59+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-4B0F45",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "netdev",
+    "reference_commits": 11111,
+    "dir_share": {
+     "drivers": 0.63,
+     "drivers/net": 0.6,
+     "net": 0.28,
+     "drivers/net/ethernet": 0.28,
+     "drivers/net/wireless": 0.19,
+     "tools": 0.1
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/CAEg67GmFS0Q4oSZkz8zWdOzckSth9_vBPiOy6a7-d697C2w2Xg@mail.gmail.com/",
+   "report_subject": "CL37 autonegotiation not working on amd-xgbe",
+   "report": "Hi,\n\nA recent change [1] stopped CL37 autonegotiation from working on\namd-xgbe hardware.\n\nThe driver thinks autonegotiation is succeeding, but no data is able\nto transfer across the link. Here's an mdio/phy debug log showing the\nlink coming up successfully in the broken state:\n\namd-xgbe 0000:07:00.2 control-sfp: phy powered off\namd-xgbe 0000:07:00.2 control-sfp: CL73 AN disabled\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN disabled\namd-xgbe 0000:07:00.2 control-sfp: starting PHY\namd-xgbe 0000:07:00.2 control-sfp: 10GbE SFI mode set\namd-xgbe 0000:07:00.2 control-sfp: 1GbE X mode set\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN (BaseX) initialized\namd-xgbe 0000:07:00.2 control-sfp: AN PHY configuration\namd-xgbe 0000:07:00.2 control-sfp: CL73 AN disabled\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN disabled\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN (BaseX) initialized\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN enabled/restarted\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN Complete\namd-xgbe 0000:07:00.2 control-sfp: Auto negotiation successful\namd-xgbe 0000:07:00.2 control-sfp: CL37 AN result: Complete\namd-xgbe 0000:07:00.2 control-sfp: Link is Up - 1Gbps/Full - flow control off\n\nI've tried SFP modules and switches from multiple vendors, and no\ncombination of hardware successfully autonegotiates after the change.\n\nUnfortunately there appears to be no public documentation available\nfor amd-xgbe, so it's basically impossible for me to debug any\nfurther. I've included a patch which \"fixes\" the issue, but given the\nlack of documentation I have no idea what it really does.\n\nIf there's any more information I can provide to help diagnose the\nissue, please let me know.\n\nPatrick\n\n[1] https://patch.msgid.link/20250630192636.3838291-1-Raju.Rangoju@amd.com\n\n-- >8 --\n\nFrom: Patrick Oppenlander <patrick.oppenlander@gmail.com>\nDate: Thu, 23 Apr 2026 09:37:51 +1000\nSubject: [PATCH] amd-xgbe: fix CL37 autonegotiation\n\nBroken after <a commit>.\n\nI can't find any documentation for this hardware, so this change really\njust reverts the part of the commit which made autonegotation stop\nworking.\n---\n drivers/net/ethernet/amd/xgbe/xgbe-mdio.c | 4 ----\n 1 file changed, 4 deletions(-)\n\ndiff --git a/drivers/net/ethernet/amd/xgbe/xgbe-mdio.c\nb/drivers/net/ethernet/amd/xgbe/xgbe-mdio.c\nindex <a commit>..<a commit> 100644\n--- a/drivers/net/ethernet/amd/xgbe/xgbe-mdio.c\n+++ b/drivers/net/ethernet/amd/xgbe/xgbe-mdio.c\n@@ -377,10 +377,6 @@ static void xgbe_an37_set(struct xgbe_prv_data\n*pdata, bool enable,\n         reg |= MDIO_VEND2_CTRL1_AN_RESTART;\n\n     XMDIO_WRITE(pdata, MDIO_MMD_VEND2, MDIO_CTRL1, reg);\n-\n-    reg = XMDIO_READ(pdata, MDIO_MMD_VEND2, MDIO_PCS_DIG_CTRL);\n-    reg |= XGBE_VEND2_MAC_AUTO_SW;\n-    XMDIO_WRITE(pdata, MDIO_MMD_VEND2, MDIO_PCS_DIG_CTRL, reg);\n }\n\n static void xgbe_an37_restart(struct xgbe_prv_data *pdata)\n-- \n2.53.0",
+   "report_date": "2026-04-23T00:18:49+00:00",
+   "title": "CL37 autonegotiation not working on amd-xgbe",
+   "truth": [
+    "42fd432fe6d320323215ebdf4de4d0d7e56e6792"
+   ],
+   "truth_subject": "amd-xgbe: align CL37 AN sequence as per databook",
+   "truth_date": "2025-07-01T17:37:41-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "4bf22afe53a1",
+    "4bf22afe53a1"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-1B5799",
+   "kind": "report",
+   "path": "drivers/usb",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "usb",
+    "mailing_list": "lkml",
+    "reference_commits": 801,
+    "dir_share": {
+     "drivers/usb": 1.0,
+     "drivers": 1.0,
+     "drivers/usb/typec": 0.19,
+     "drivers/usb/gadget": 0.16,
+     "drivers/usb/host": 0.15,
+     "drivers/usb/serial": 0.12
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/CAGQo=TJXef-QzbkFEpTcJ138j0k6WYnV4=tNY8Q7s3U7DUOY%2BQ@mail.gmail.com/",
+   "report_subject": "Re: [REGRESSION][BISECTED] usb: hub: total system freeze after running adb",
+   "report": "Hi,\n\nI'm hitting what appears to be the same regression, on the same xHCI\nhardware as the original report. I spent months chasing this as a\nhardware problem (RAM, PSU, BIOS) before the adb correlation\neventually led me to this thread. Earlier today I applied the\nworkaround discussed here (disabling USB runtime PM), and so far it\nis holding up. Sharing my data in case it helps revive the\ninvestigation -- until the workaround, this reproduced reliably for\nme, up to several freezes per evening.\n\nHardware:\n- AMD Ryzen 7 7700 (Raphael, display on iGPU), ASUS TUF GAMING B650-E\n  WIFI, BIOS 3881 (AGESA 1.3.0.1b)\n- The affected controller from the original report is present:\n  0b:00.0 USB controller [1022:15b8] (AMD Raphael USB 2.0 xHCI)\n\nKernels (Linux Mint 22.3 / Ubuntu HWE builds):\n- Freezes observed on 6.17.0-14/-19-generic and 6.14.0-37-generic\n  (based on 6.14.11 + stable backports, built 2025-11-20).\n- First freeze on 2026-03-10, shortly after kernel package updates;\n  16 freezes total through 2026-08-03.\n\nCorrelation with adb:\n- The last 4 freezes occurred 5, 12, 35 and 81 minutes after the adb\n  server was started (using the once-per-boot \"adb uses wireless\n  extensions\" kernel warning as the start marker in the journal).\n- Earlier freezes also occurred with an Android phone plugged in while\n  the adb server was NOT running -- including one freeze 2 seconds\n  after unplugging the phone. Consistent with hub runtime\n  suspend/resume transitions being the trigger rather than adb itself.\n\nFreeze signature:\n- Journal stops mid-second, no oops/panic, no MCE/WHEA, efi-pstore\n  empty. nmi_watchdog=1 and hardlockup_panic=1 never fire.\n- Notably: the chipset watchdog (sp5100_tco + systemd\n  RuntimeWatchdogSec=30) DOES fire and resets the machine ~30 s after\n  the hang, so the platform stays alive -- it is the kernel/CPUs that\n  stop responding.\n\nRuled out on this machine:\n- RAM: freezes identically with DDR5 at EXPO 6000, EXPO 5600 and\n  JEDEC stock 4800.\n- Pure load: 60 minutes of stress-ng (16 CPU workers + 16 GB VM\n  workers, no adb running) survives without issues.\n- Firmware: BIOS update 3223 -> 3881 (AGESA 1.3.0.1b) made no\n  difference.\n\nSide observation: in freezing sessions, Bluetooth (MT7922 on the same\nbus as most devices) repeatedly logs \"hci0: ACL packet for unknown\nconnection handle\" before the freeze.\n\nWorkaround status:\n- Running with runtime PM disabled for all USB devices\n  (power/control=on via udev rule) since 2026-08-03. Reporting while\n  it's fresh: the adb server has since been running continuously,\n  already well past my longest previously observed time-to-freeze\n  (81 min), and so far so good.",
+   "report_date": "2026-08-03T13:54:58+00:00",
+   "title": "Re: [REGRESSION][BISECTED] usb: hub: total system freeze after running adb",
+   "truth": [
+    "8f5b7e2bec1c36578fdaa74a6951833541103e27"
+   ],
+   "truth_subject": "usb: hub: fix detection of high tier USB3 devices behind suspended hubs",
+   "truth_date": "2025-06-19T12:36:06+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-DEFE06",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-usb",
+    "reference_commits": 1172,
+    "dir_share": {
+     "drivers": 0.98,
+     "drivers/usb": 0.77,
+     "drivers/usb/typec": 0.15,
+     "drivers/usb/gadget": 0.13,
+     "drivers/usb/host": 0.13,
+     "drivers/thunderbolt": 0.1
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-usb/3353bdf3-4f33-44b1-809b-b0378bee5816@gmail.com/",
+   "report_subject": "[REGRESSION] usb controller fails to initialize on intel s1200btl",
+   "report": "Hello,\n\nAfter <a commit>, all usb ports on the rear panel stop working. The kernel logs show: \"probe with driver ehci-pci failed with error -110\". Specifying \"intel_idle.max_cstate=0\" can work around this issue.\n\nPlease let me know if you need any additional info or trying patches.\n\nThanks",
+   "report_date": "2026-07-30T13:25:33+00:00",
+   "title": "[REGRESSION] usb controller fails to initialize on intel s1200btl",
+   "truth": [
+    "c0f691388992c708436ab5f6e810865be6ddf5c6"
+   ],
+   "truth_subject": "intel_idle: Use subsys_initcall_sync() for initialization",
+   "truth_date": "2025-06-06T17:49:39+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "9eadbed788df",
+    "9eadbed788df"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-304214",
+   "kind": "report",
+   "path": "net/unix",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "af_unix",
+    "mailing_list": "lkml",
+    "reference_commits": 40,
+    "dir_share": {
+     "net/unix": 1.0,
+     "net": 1.0,
+     "tools": 0.05,
+     "net/core": 0.05,
+     "arch/sparc": 0.03,
+     "arch/alpha": 0.03
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/58be003a-c956-494b-be04-09a5d2c411b9@heusel.eu/",
+   "report_subject": "Re: [REGRESSION] af_unix: Introduce SO_PASSRIGHTS - break OpenGL",
+   "report": "On 25/06/10 09:22PM, Jacek \u0141uczak wrote:\n\nHey,\n\nI'm also suffering from an issue that I have bisected to the same commit,\nalthough in a totally different environment and with other reproduction\nsteps: For me the Xorg server crashes as soon as I re-plug my laptops\npower chord and afterwards I can only switch to a TTY to debug. No\nerrors are logged in the dmesg.\n\nThis is the relevant excerpt from the Xorg log (full one is attached):\n\n[    36.544] (EE) modeset(0): Failed to set CTM property: -13\n[    36.544] (EE) modeset(0): Failed to set CTM property: -13\n[    36.544] (II) modeset(0): EDID vendor \"LEN\", prod id 16553\n[    36.544] (II) modeset(0): Printing DDC gathered Modelines:\n[    36.544] (II) modeset(0): Modeline \"1920x1080\"x0.0  138.78  1920 1968 2000 2080  1080 1090 1096 1112 -hsync -vsync (66.7 kHz eP)\n[    36.547] (EE) modeset(0): Failed to set CTM property: -13\n[    36.547] (EE) modeset(0): Failed to set CTM property: -13\n[    36.547] (II) modeset(0): EDID vendor \"LEN\", prod id 16553\n[    36.547] (II) modeset(0): Printing DDC gathered Modelines:\n[    36.547] (II) modeset(0): Modeline \"1920x1080\"x0.0  138.78  1920 1968 2000 2080  1080 1090 1096 1112 -hsync -vsync (66.7 kHz eP)\n[    36.897] (WW) modeset(0): Present-unflip: queue flip during flip on CRTC 0 failed: Permission denied\n[    37.196] (EE) modeset(0): Failed to set CTM property: -13\n[    37.196] (EE) modeset(0): failed to set mode: No such file or directory\n\nI can also confirm that reverting the patch on top of 6.16-rc1 fixes the\nissue for me (thanks for coming up with the revert to Naim from the\nCachyOS team!).\n\nMy xorg version is 21.1.16-1 on Arch Linux and I have attached the\nrevert, my xorg log from the crash and bisection log to this mail!\n\nI'll also CC a few of the netdev people that might have further insights\nfor this issue!\n\nCheers,\nChris\n\n---\n\n---\n\n# status: waiting for both good and bad commits\n# status: waiting for bad commit, 1 good commit known",
+   "report_date": "2025-06-11T11:46:01+00:00",
+   "title": "Re: [REGRESSION] af_unix: Introduce SO_PASSRIGHTS - break OpenGL",
+   "truth": [
+    "3f84d577b79d2fce8221244f2509734940609ca6"
+   ],
+   "truth_subject": "af_unix: Inherit sk_flags at connect().",
+   "truth_date": "2025-05-23T10:24:18+01:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "43fb2b30eea7cf"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-A13A1E",
+   "kind": "report",
+   "path": "arch",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-arm-kernel",
+    "reference_commits": 7399,
+    "dir_share": {
+     "arch": 0.73,
+     "arch/arm64": 0.6,
+     "arch/arm64/boot": 0.43,
+     "arch/arm64/boot/dts": 0.43,
+     "drivers": 0.25,
+     "arch/arm": 0.13
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-arm-kernel/23024521.EfDdHjke4D@steina-w/",
+   "report_subject": "i.MX8M Plus PCIe link regression",
+   "report": "Hi,\n\nthese days I noticed that there is a PCIe link regression on my i.MX8MP\nplatform (TQMa8MPxL) running next-20260227.\nI could bisect it back to <a commit>. I always get the following errors:\n\nimx6q-pcie 33800000.pcie: Link failed to come up. LTSSM: CFG_LINKWD_START\nimx6q-pcie 33800000.pcie: probe with driver imx6q-pcie failed with error -110\n\nConnected is a Gen1 PCIe -> Ethernet adapter. Interestingly a Gen2 device is\ndetected without issues.\n\nReverting <a commit> and\nGen 2 devices are detect. <a commit> is only\nrequired for conflict free revert.\n\nHere is a summary with outputs:\nGen 1 device\n\nGen 2 device\n\noutput of \"dmesg | grep imx6q-pcie\". Common part for all tests:\n\nnext-20260227\nGen 1\n\nGen 2\n\nnext-20260227 + reverts\nGen 1\n\nGen 2\n\nWhat can we do here? I'm wondering why Gen 2 trains correctly, while Gen 1\ndoesn't.\n\nBest regards,\nAlexander\n-- \nTQ-Systems GmbH | M\u00fchlstra\u00dfe 2, Gut Delling | 82229 Seefeld, Germany\nAmtsgericht M\u00fcnchen, HRB 105018\nGesch\u00e4ftsf\u00fchrer: Detlef Schneider, R\u00fcdiger Stahl, Stefan Schneider\nhttp://www.tq-group.com/",
+   "report_date": "2026-03-03T12:38:13+00:00",
+   "title": "i.MX8M Plus PCIe link regression",
+   "truth": [
+    "9c03e30e3ade32136fed5a4ab7872dcb205687d3"
+   ],
+   "truth_subject": "PCI: imx6: Skip link up workaround for newer platforms",
+   "truth_date": "2025-04-27T16:58:00+05:30",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-071C2E",
+   "kind": "report",
+   "path": "mm",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": "New",
+    "mailing_list": "linux-mm",
+    "reference_commits": 2548,
+    "dir_share": {
+     "mm": 0.75,
+     "tools": 0.13,
+     "tools/testing": 0.12,
+     "mm/damon": 0.1,
+     "tools/testing/selftests": 0.09,
+     "fs": 0.07
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-mm/20260206121151.dea3633d1f0ded7bbf49c22e@linux-foundation.org/",
+   "report_subject": "Re: [Bug 221055] New: Hibernate image write 10x slower since <a commit>",
+   "report": "On Fri, 06 Feb 2026 19:51:38 +0000 bugzilla-daemon@kernel.org wrote:\n\nDear Deity, I do wish kernel MM bugzilla would just go away.  Sigh.\n\nCanned response follows:\n\n(switched to email.  Please respond via emailed reply-to-all, not via the\nbugzilla web interface).\n\nThanks for all the work you put into this.",
+   "report_date": "2026-02-06T20:11:51+00:00",
+   "title": "Re: [Bug 221055] New: Hibernate image write 10x slower since <a commit>",
+   "truth": [
+    "0ff67f990bd45726e0d9e91111d998e7a3595b32"
+   ],
+   "truth_subject": "mm, swap: remove swap slot cache",
+   "truth_date": "2025-03-16T22:06:43-07:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "396f57b57200",
+    "396f57b57200",
+    "396f57b57200",
+    "396f57b57200",
+    "ca4ea6aabf5a",
+    "ca4ea6aabf5a",
+    "5d7dd75a417e",
+    "5d7dd75a417e",
+    "ecea106911c0",
+    "ecea106911c0",
+    "7fe9be5e6998",
+    "7fe9be5e6998",
+    "4e77765795fd",
+    "4e77765795fd",
+    "ed8379be2ed9",
+    "ed8379be2ed9",
+    "9680948daa3b",
+    "9680948daa3b",
+    "6641848bc94c",
+    "6641848bc94c",
+    "30eb9abab772",
+    "30eb9abab772",
+    "7a4b43aeda85",
+    "7a4b43aeda85",
+    "7f6ca93e39ee",
+    "7f6ca93e39ee",
+    "79bae7f1fcd8",
+    "79bae7f1fcd8",
+    "87f444fe0100",
+    "87f444fe0100",
+    "bcfd74d7529e",
+    "bcfd74d7529e",
+    "3d386e07971f",
+    "3d386e07971f",
+    "1a4cf03ef4ee",
+    "1a4cf03ef4ee",
+    "702dcc7f8090",
+    "702dcc7f8090",
+    "12cffa0add51",
+    "12cffa0add51",
+    "ea9cdc934f6b",
+    "ea9cdc934f6b"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-BAD796",
+   "kind": "report",
+   "path": "drivers/pci",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "PCI",
+    "mailing_list": "lkml",
+    "reference_commits": 591,
+    "dir_share": {
+     "drivers": 1.0,
+     "drivers/pci": 0.99,
+     "drivers/pci/controller": 0.6,
+     "drivers/pci/controller/dwc": 0.37,
+     "drivers/pci/endpoint": 0.09,
+     "drivers/pci/endpoint/functions": 0.06
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/GXe6anuewkS4bLNwca3cYOmUxN9csc0TxLYGSBc1qNRmfrmvFlcmD62wEM23TxfzfuXAv4P3yvUv7pyraleARrL1Na-aN8w-t9uc1Igu8DA=@httpd.dev/",
+   "report_subject": "[REGRESSION] PCI: Dynamic OF node creation hangs on invalid bridge configuration",
+   "report": "Hello,\n\nThis regression was introduced in v6.17-rc1 and remains in the dynamic\nPCI OF node code. Linux 6.18 fails very early during boot on my Dell XPS\n8940 when CONFIG_PCI_DYNAMIC_OF_NODES=y. The display goes black before\nany useful console or pstore output appears, and the machine remains\nhung.\n\nDisabling CONFIG_PCI_DYNAMIC_OF_NODES makes the same kernel boot normally.\nLinux v6.19-rc5 also boots because the RP1 driver stopped selecting that\noption, not because the dynamic PCI OF node code changed.\n\nHardware:\n\n  System: Dell XPS 8940, board 0K3CM7, BIOS 2.27.1 (2025-04-03)\n  CPU: Intel Core i7-11700 (Rocket Lake)\n  Triggering device: 0000:00:00.0, Intel 8086:4c43\n  Firmware boot: UEFI, ACPI-based x86_64\n\nTest results:\n\n  Linux 6.12.103: good\n  Linux v6.17-rc1: bad\n  Linux 6.18.44, CONFIG_PCI_DYNAMIC_OF_NODES=y: bad\n  Linux 6.18.44, CONFIG_PCI_DYNAMIC_OF_NODES=n: good\n  Linux 6.18.44, CONFIG_PCI_DYNAMIC_OF_NODES=y, skip invalid bridge: good\n  Linux v6.19-rc4: bad\n  Linux v6.19-rc5: good\n  Linux <a commit>: bad\n  Linux <a commit>: good\n\nThe first-parent boundary between the last two tests is:\n\n  <a commit>\n\nThat merge contains <a commit>, which\nremoves:\n\n  select PCI_DYNAMIC_OF_NODES\n\nfrom MISC_RP1. The generated configurations differed only by:\n\n  -CONFIG_PCI_DYNAMIC_OF_NODES=y\n  +# CONFIG_PCI_DYNAMIC_OF_NODES is not set\n\nCONFIG_MISC_RP1=m in both. The known-bad <a commit> and Linux 6.18.44\nboth boot after disabling PCI_DYNAMIC_OF_NODES (and MISC_RP1, whose Kconfig\nselect otherwise forces it on).\n\nThere is no RP1 device in this machine, and its driver does not probe.\nMISC_RP1 affects this x86 system only because its Kconfig select enables\nPCI_DYNAMIC_OF_NODES globally.\n\nI narrowed the hang to dynamic OF node creation for 0000:00:00.0\n(8086:4c43), the Intel Rocket Lake-S integrated memory controller. On\nthis machine it reports PCI class 0604 and header type 1, but it is bound\nto icl_uncore and is not a usable forwarding bridge:\n\n  Bus: primary=ff, secondary=ff, subordinate=ff\n  I/O and memory bridge windows: invalid/all ones\n  kernel: bridge configuration invalid ([bus ff-ff]), reconfiguring\n\nA minimal dynamic node for this device boots. Adding only\ndevice_type=\"pci\" makes it hang. Full PCI dynamic OF node generation also\nboots when only 0000:00:00.0 is skipped.\n\nI also tested a generic guard in of_pci_make_dev_node(). It reads\nPCI_PRIMARY_BUS and skips node creation if the primary bus does not match\npdev->bus->number, the secondary bus is not greater than the primary bus,\nor the secondary bus is greater than the subordinate bus. Linux 6.18.44\nboots with CONFIG_PCI_DYNAMIC_OF_NODES=y and logs:\n\n  pci 0000:00:00.0: skipping dynamic OF node for invalid bridge\n\nThe regression was introduced by <a commit> in v6.17-rc1. <a commit> made v6.19-rc5 boot by removing MISC_RP1's select of\nPCI_DYNAMIC_OF_NODES. That avoids the failing path in the tested\nconfiguration but does not change of_pci_make_dev_node().\n\nI do not have a log from the failed boots. No output appeared with\nearlyprintk=efi,keep, keep_bootcon, ignore_loglevel, loglevel=8,\ninitcall_debug, and EFI pstore enabled. Blacklisting both GPU drivers and\ndisabling the Intel IOMMU did not make the bad kernel boot.\n\nShould of_pci_make_dev_node() reject devices with invalid bridge bus\nconfiguration, or should 8086:4c43 use a device-specific quirk? I can\nprepare and test a patch for either approach. For Linux 6.18 stable,\nwould that fix be preferable to backporting <a commit> and its\ndependencies?\n\nThanks,\nAngel J",
+   "report_date": "2026-08-23T02:14:25+00:00",
+   "title": "[REGRESSION] PCI: Dynamic OF node creation hangs on invalid bridge configuration",
+   "truth": [
+    "1f340724419eda8ab07a20edcaf5ec8f70134231"
+   ],
+   "truth_subject": "PCI: of: Create device tree PCI host bridge node",
+   "truth_date": "2025-02-28T15:13:51-06:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "8805840aad73df"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-155296",
+   "kind": "report",
+   "path": "scripts",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "kbuild",
+    "mailing_list": "lkml",
+    "reference_commits": 121,
+    "dir_share": {
+     "scripts": 0.72,
+     "scripts/package": 0.2,
+     "arch": 0.08,
+     "usr": 0.07,
+     "usr/include": 0.07,
+     "lib": 0.04
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/20251009075149.1083040-1-safinaskar@gmail.com/",
+   "report_subject": "[REGRESSION][BISECTED] kbuild: CFLAGS=-w no longer works",
+   "report": "As well as I understand, if you want to disable warnings, you\nshould pass \"CFLAGS=-w\" to \"make\". Starting with <a commit>,\nthis no longer works.\n\nSteps to reproduce:\n\n$ cd linux\n$ git clean -f -q -d -x  # To clean everything not controlled by git\n$ echo 'CONFIG_64BIT=y' > /tmp/minimini\n$ make allnoconfig KCONFIG_ALLCONFIG=/tmp/minimini\n$ make -j32 CFLAGS=-w\n\nMy system info:\n\nd-user@comp:~$ gcc -v\nUsing built-in specs.\nCOLLECT_GCC=gcc\nCOLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/14/lto-wrapper\nOFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa\nOFFLOAD_TARGET_DEFAULT=1\nTarget: x86_64-linux-gnu\nConfigured with: ../src/configure -v --with-pkgversion='Debian 14.2.0-19' --with-bugurl=file:///usr/share/doc/gcc-14/README.Bugs --enable-languages=c,ada,c++,go,d,fortran,objc,obj-c++,m2,rust --prefix=/usr --with-gcc-major-version-only --program-suffix=-14 --program-prefix=x86_64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-vtable-verify --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --disable-werror --enable-cet --with-arch-32=i686 --with-abi=m64 --with-multilib-list=m32,m64,mx32 --enable-multilib --with-tune=generic --enable-offload-targets=nvptx-none=/build/reproducible-path/gcc-14-14.2.0/debian/tmp-nvptx/usr,amdgcn-amdhsa=/build/reproducible-path/gcc-14-14.2.0/debian/tmp-gcn/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=x86_64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=3\nThread model: posix\nSupported LTO compression algorithms: zlib zstd\ngcc version 14.2.0 (Debian 14.2.0-19) \nd-user@comp:~$ cat /etc/os-release \nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.1\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n\nCulpit commit (<a commit>) produces this output:\n\nd-user@comp:/rbt$ cd linux\nd-user@comp:/rbt/linux$ git clean -f -q -d -x\nd-user@comp:/rbt/linux$ echo 'CONFIG_64BIT=y' > /tmp/minimini\nd-user@comp:/rbt/linux$ make allnoconfig KCONFIG_ALLCONFIG=/tmp/minimini\n  HOSTCC  scripts/basic/fixdep\n  HOSTCC  scripts/kconfig/conf.o\n  HOSTCC  scripts/kconfig/confdata.o\n  HOSTCC  scripts/kconfig/expr.o\n  LEX     scripts/kconfig/lexer.lex.c\n  YACC    scripts/kconfig/parser.tab.[ch]\n  HOSTCC  scripts/kconfig/lexer.lex.o\n  HOSTCC  scripts/kconfig/menu.o\n  HOSTCC  scripts/kconfig/parser.tab.o\n  HOSTCC  scripts/kconfig/preprocess.o\n  HOSTCC  scripts/kconfig/symbol.o\n  HOSTCC  scripts/kconfig/util.o\n  HOSTLD  scripts/kconfig/conf\n#\n# configuration written to .config\n#\nd-user@comp:/rbt/linux$ make -j32 CFLAGS=-w\n  GEN     arch/x86/include/generated/asm/orc_hash.h\n  WRAP    arch/x86/include/generated/uapi/asm/bpf_perf_event.h\n  WRAP    arch/x86/include/generated/uapi/asm/errno.h\n  WRAP    arch/x86/include/generated/uapi/asm/fcntl.h\n  UPD     include/generated/uapi/linux/version.h\n  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_32.h\n  WRAP    arch/x86/include/generated/uapi/asm/ioctl.h\n  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_64.h\n  WRAP    arch/x86/include/generated/uapi/asm/ioctls.h\n  WRAP    arch/x86/include/generated/uapi/asm/ipcbuf.h\n  SYSHDR  arch/x86/include/generated/uapi/asm/unistd_x32.h\n  SYSTBL  arch/x86/include/generated/asm/syscalls_32.h\n  WRAP    arch/x86/include/generated/uapi/asm/param.h\n  SYSHDR  arch/x86/include/generated/asm/unistd_32_ia32.h\n  WRAP    arch/x86/include/generated/uapi/asm/poll.h\n  WRAP    arch/x86/include/generated/uapi/asm/resource.h\n  SYSHDR  arch/x86/include/generated/asm/unistd_64_x32.h\n  WRAP    arch/x86/include/generated/uapi/asm/socket.h\n  SYSTBL  arch/x86/include/generated/asm/syscalls_64.h\n  WRAP    arch/x86/include/generated/uapi/asm/sockios.h\n  WRAP    arch/x86/include/generated/uapi/asm/termbits.h\n  WRAP    arch/x86/include/generated/uapi/asm/termios.h\n  WRAP    arch/x86/include/generated/uapi/asm/types.h\n  HOSTCC  arch/x86/tools/relocs_32.o\n  HOSTCC  arch/x86/tools/relocs_64.o\n  HOSTCC  arch/x86/tools/relocs_common.o\n  UPD     include/generated/compile.h\n  WRAP    arch/x86/include/generated/asm/early_ioremap.h\n  WRAP    arch/x86/include/generated/asm/fprobe.h\n  HOSTCC  scripts/kallsyms\n  WRAP    arch/x86/include/generated/asm/mcs_spinlock.h\n  WRAP    arch/x86/include/generated/asm/mmzone.h\n  HOSTCC  scripts/sorttable\n  WRAP    arch/x86/include/generated/asm/irq_regs.h\n  WRAP    arch/x86/include/generated/asm/kmap_size.h\n  WRAP    arch/x86/include/generated/asm/local64.h\n  WRAP    arch/x86/include/generated/asm/mmiowb.h\n  WRAP    arch/x86/include/generated/asm/module.lds.h\n  UPD     include/config/kernel.release\n  WRAP    arch/x86/include/generated/asm/rwonce.h\n  DESCEND objtool\n  UPD     include/generated/utsrelease.h\n  INSTALL /rbt/linux/tools/objtool/libsubcmd/include/subcmd/exec-cmd.h\n  INSTALL /rbt/linux/tools/objtool/libsubcmd/include/subcmd/help.h\n  INSTALL /rbt/linux/tools/objtool/libsubcmd/include/subcmd/pager.h\n  INSTALL /rbt/linux/tools/objtool/libsubcmd/include/subcmd/parse-options.h\n  INSTALL /rbt/linux/tools/objtool/libsubcmd/include/subcmd/run-command.h\n  INSTALL libsubcmd_headers\n  HOSTLD  arch/x86/tools/relocs\n  CC      scripts/mod/empty.o\n  HOSTCC  scripts/mod/mk_elfconfig\n  CC      scripts/mod/devicetable-offsets.s\n  CC      /rbt/linux/tools/objtool/libsubcmd/exec-cmd.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/help.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/pager.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/parse-options.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/run-command.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/sigchain.o\n  CC      /rbt/linux/tools/objtool/libsubcmd/subcmd-config.o\nexec-cmd.c:2:10: fatal error: linux/compiler.h: No such file or directory\n    2 | #include <linux/compiler.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[5]: *** [/rbt/linux/tools/build/Makefile.build:86: /rbt/linux/tools/objtool/libsubcmd/exec-cmd.o] Error 1\nmake[5]: *** Waiting for unfinished jobs....\nparse-options.c:2:10: fatal error: linux/compiler.h: No such file or directory\n    2 | #include <linux/compiler.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[5]: *** [/rbt/linux/tools/build/Makefile.build:86: /rbt/linux/tools/objtool/libsubcmd/parse-options.o] Error 1\nIn file included from sigchain.c:3:\nsubcmd-util.h:8:10: fatal error: linux/compiler.h: No such file or directory\n    8 | #include <linux/compiler.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[5]: *** [/rbt/linux/tools/build/Makefile.build:86: /rbt/linux/tools/objtool/libsubcmd/sigchain.o] Error 1\n  MKELF   scripts/mod/elfconfig.h\nIn file included from help.c:12:\nsubcmd-util.h:8:10: fatal error: linux/compiler.h: No such file or directory\n    8 | #include <linux/compiler.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\n  HOSTCC  scripts/mod/modpost.o\nmake[5]: *** [/rbt/linux/tools/build/Makefile.build:85: /rbt/linux/tools/objtool/libsubcmd/help.o] Error 1\n  HOSTCC  scripts/mod/sumversion.o\nIn file included from run-command.c:11:\nsubcmd-util.h:8:10: fatal error: linux/compiler.h: No such file or directory\n    8 | #include <linux/compiler.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\n  HOSTCC  scripts/mod/symsearch.o\nmake[5]: *** [/rbt/linux/tools/build/Makefile.build:85: /rbt/linux/tools/objtool/libsubcmd/run-command.o] Error 1\n  UPD     scripts/mod/devicetable-offsets.h\n  HOSTCC  scripts/mod/file2alias.o\nmake[4]: *** [Makefile:78: /rbt/linux/tools/objtool/libsubcmd/libsubcmd-in.o] Error 2\nmake[3]: *** [Makefile:83: /rbt/linux/tools/objtool/libsubcmd/libsubcmd.a] Error 2\nmake[2]: *** [Makefile:73: objtool] Error 2\nmake[1]: *** [/rbt/linux/Makefile:1430: tools/objtool] Error 2\nmake[1]: *** Waiting for unfinished jobs....\n  HOSTLD  scripts/mod/modpost\n  CC      kernel/bounds.s\n  CHKSHA1 include/linux/atomic/atomic-arch-fallback.h\n  CHKSHA1 include/linux/atomic/atomic-instrumented.h\n  CHKSHA1 include/linux/atomic/atomic-long.h\n  UPD     include/generated/timeconst.h\n  UPD     include/generated/bounds.h\n  CC      arch/x86/kernel/asm-offsets.s\n  UPD     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\nmake: *** [Makefile:251: __sub-make] Error 2\n\n-- \nAskar Safin",
+   "report_date": "2025-10-09T07:51:49+00:00",
+   "title": "[REGRESSION][BISECTED] kbuild: CFLAGS=-w no longer works",
+   "truth": [
+    "d1d0963121769d8d16150b913fe886e48efefa51"
+   ],
+   "truth_subject": "tools: fix annoying \"mkdir -p ...\" logs when building tools in parallel",
+   "truth_date": "2025-02-15T22:36:10+09:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-4AAB02",
+   "kind": "report",
+   "path": "drivers/media",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-media",
+    "reference_commits": 1607,
+    "dir_share": {
+     "drivers": 1.0,
+     "drivers/media": 0.88,
+     "drivers/media/platform": 0.38,
+     "drivers/media/i2c": 0.27,
+     "drivers/media/platform/qcom": 0.14,
+     "drivers/media/usb": 0.08
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-media/uboug5ectzm4s32yfgopjbcxq2uhsoc4kluaby7a4b7nzfjave@boco7oocnftr/",
+   "report_subject": "Re: Bug#1121718: linux-image-6.17.8+deb14-amd64: Logitech C920 HD Pro Webcam shows flickering artifacts (sometimes)",
+   "report": "Control: forwarded -1 https://lore.kernel.org/linux-media/uboug5ectzm4s32yfgopjbcxq2uhsoc4kluaby7a4b7nzfjave@boco7oocnftr\n\nHello Mauro,\n\nOn Wed, Dec 17, 2025 at 02:05:41PM +0100, Ralf Jung wrote:\n\nthere is a Debian user (Ralf Jung, on Cc:) who experiences a regression\nwith his Logitech webcam. Sometimes when he participates in a video call\nthe image starts flickering when someone else enters the call. Ralf\ncaptured USB traffic and provided it to the bug report (link below). The\nproblem doesn't reproduce reliably, so it's not completely bisected\n(though Ralf might try over the christmas holidays).\n\nDoes this ring a bell? \n\nFor the full details see https://bugs.debian.org/1121718\n\nBest regards\nUwe",
+   "report_date": "2025-12-18T09:16:43+00:00",
+   "title": "Re: Bug#1121718: linux-image-6.17.8+deb14-amd64: Logitech C920 HD Pro Webcam shows flickering artifacts (sometimes)",
+   "truth": [
+    "52fbe173baa4df9d14bd733f42ee6b9ceab8299b"
+   ],
+   "truth_subject": "media: uvcvideo: Invert default value for nodrop module param",
+   "truth_date": "2024-12-19T14:44:43Z",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "17526c7e69d073"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-1C0C32",
+   "kind": "report",
+   "path": "drivers",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "net",
+    "mailing_list": "netdev",
+    "reference_commits": 2189,
+    "dir_share": {
+     "drivers": 0.79,
+     "drivers/net": 0.79,
+     "drivers/net/ethernet": 0.49,
+     "net": 0.23,
+     "drivers/net/phy": 0.13,
+     "net/core": 0.11
+    }
+   },
+   "report_url": "https://lore.kernel.org/netdev/025c0ebe-5537-4fa3-b05a-8b835e5ad317@app.fastmail.com/",
+   "report_subject": "[REGRESSION] net: pcs-lynx: 10G SFP no longer links up",
+   "report": "Hi Russell,\n\nOn Thu, Dec 5, 2024, at 8:42 PM, Russell King (Oracle) wrote:\n\nThe implementation of in-band capabilities has broken SFP+ (10GBase-R) mode on my LS1088 board.\nThe other ports in the system (QSGMII) work fine.\n\n$ dmesg | grep -E (eth8|dpmac2-sfp)\nsfp dpmac2-sfp: module FS               SFPP-AO02        rev B1   sn <a commit>-2    dc 200615\nfsl_dpaa2_eth dpni.1 eth8: autoneg setting not compatible with PCS\n$ sudo ip link set eth8 up\nfsl_dpaa2_eth dpni.1 eth8: configuring for inband/10gbase-r link mode \n< no link up occurs>\n\nReverting this exact commit resolves the issue, and the SFP comes up as normal:\n\nfsl_dpaa2_eth dpni.1 eth8: configuring for inband/10gbase-r link mode\nfsl_dpaa2_eth dpni.1 eth8: Link is Up - 10Gbps/Full - flow control off\n\nThe changes that were merged into net-next recently (\"net: phylink: fix PCS without autoneg\") did not resolve this problem.\n\nObviously, I don't think this particular patch is responsible (but it's what the bisect arrives at). Do you have any suggestions on where to insert some tracing/debug?\n\nTransceiver information:\n        Identifier                                : 0x03 (SFP)\n        Extended identifier                       : 0x04 (GBIC/SFP defined by 2-wire interface ID)\n        Connector                                 : 0x21 (Copper pigtail)\n        Transceiver codes                         : 0x00 0x00 0x00 0x00 0x00 0x08 0x00 0x00 0x00\n        Transceiver type                          : Active Cable\n        Encoding                                  : 0x00 (unspecified)\n        BR, Nominal                               : 10300MBd\n        Rate identifier                           : 0x00 (unspecified)\n        Length (SMF,km)                           : 0km\n        Length (SMF)                              : 0m\n        Length (50um)                             : 0m\n        Length (62.5um)                           : 0m\n        Length (Copper)                           : 3m\n        Length (OM3)                              : 0m\n        Active Cu cmplnce.                        : 0x0c (unknown) [SFF-8472 rev10.4 only]\n        Vendor name                               : FS\n        Vendor OUI                                : 00:17:6a\n        Vendor PN                                 : SFPP-AO02\n        Vendor rev                                : B1\n        Option values                             : 0x00 0x12\n        Option                                    : RX_LOS implemented\n        Option                                    : TX_DISABLE implemented\n        BR margin, max                            : 0%\n        BR margin, min                            : 0%\n        Vendor SN                                 : <a commit>-2\n        Date code                                 : 200615\n\nPassive cables are also affected:\n        Transceiver codes                         : 0x00 0x00 0x00 0x00 0x00 0x04 0x00 0x00 0x00\n        Transceiver type                          : Passive Cable\n\nBest Regards,\nMatt",
+   "report_date": "2025-04-18T03:02:19+00:00",
+   "title": "[REGRESSION] net: pcs-lynx: 10G SFP no longer links up",
+   "truth": [
+    "6561f0e547be221f411fda5eddfcc5bd8bb058a5"
+   ],
+   "truth_subject": "net: pcs: pcs-lynx: implement pcs_inband_caps() method",
+   "truth_date": "2024-12-07T17:49:43-08:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "a21202743f9c",
+    "a21202743f9c"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-97068F",
+   "kind": "report",
+   "path": "drivers/pci",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-pci",
+    "reference_commits": 424,
+    "dir_share": {
+     "drivers": 0.99,
+     "drivers/pci": 0.96,
+     "drivers/pci/controller": 0.67,
+     "drivers/pci/controller/dwc": 0.5,
+     "drivers/pci/hotplug": 0.42,
+     "drivers/pci/endpoint": 0.42
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-pci/20241227231520.GA3929732@bhelgaas/",
+   "report_subject": "[REGRESSION] Kernel version 6.13.rc4 not powering off laptop",
+   "report": "Subsequent bisection to <a commit> at\nhttps://bugzilla.kernel.org/show_bug.cgi?id=219629#c6\n\nEvert reproduced this failure on v6.13-rc4, which includes\n<a commit>.\n\nThanks very much for the report and the bisection, Evert!\n\nBjorn",
+   "report_date": "2024-12-27T23:15:20+00:00",
+   "title": "[REGRESSION] Kernel version 6.13.rc4 not powering off laptop",
+   "truth": [
+    "665745f274870c921020f610e2c99a3b1613519b"
+   ],
+   "truth_subject": "PCI/bwctrl: Re-add BW notification portdrv as PCIe BW controller",
+   "truth_date": "2024-11-16T10:09:04-06:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "15b8968dcb90f194d44501468b230e6e0d816d4a"
+   ],
+   "bisect_mentioned": true
+  },
+  {
+   "id": "BL-DAFD4C",
+   "kind": "report",
+   "path": "io_uring",
+   "scope_rule": {
+    "rule": "A",
+    "prefix": "io_uring/rsrc",
+    "mailing_list": "lkml",
+    "reference_commits": 19,
+    "dir_share": {
+     "io_uring": 1.0
+    }
+   },
+   "report_url": "https://lore.kernel.org/lkml/CANGjgdmt0FQ=offsdfn%2BwEaDxbOFoAa6bi92X_vEo4S6aCZ56A@mail.gmail.com/",
+   "report_subject": "[REGRESSION] io_uring/rsrc: MSG_RING SEND_FD fixed-file installation slowdown after <a commit>",
+   "report": "Hi Jens,\n\nI found a repeatable 11.621% slowdown in a narrow fixed-file\nregistration/update workload at:\n\n  <a commit>\n\nThe same direction remained with 64 to 4,096 target slots. This is a synthetic\nmicrobenchmark, not an application benchmark or a test of the normal\nread/write fast path.\n\nOriginal patch:\n\n  https://lore.kernel.org/io-uring/20241029152249.667290-7-axboe@kernel.dk/\n\nThe source ring has one 4 KiB memfd in fixed-file slot 0. Each round creates a\ntarget ring with an empty 4,096-slot fixed-file table. It then uses\nIORING_OP_MSG_RING with IORING_MSG_SEND_FD to fill all target slots in batches\nof 64. The timed region includes SQE preparation, io_uring_enter(), and\ncompletion processing. Full per-slot verification and teardown are outside\nthe timed region.\n\nI used a fresh boot for each point:\n\n  <a commit> parent A -> <a commit> child -> <a commit> parent B\n\nEach point had 3 warm-up rounds and 15 measured rounds. Every measured round\ncompleted 4,096 successful installs. The mean end-to-end cost was:\n\n  point       mean ns/install\n  parent A            102.476\n  child               114.441\n  parent B            102.576\n\nThe child was 11.621% slower than the midpoint of the two parent controls.\nDropping the first measured round from every point gave 11.649%, and the two\nparent controls drifted by only 0.097%. All 45 measured rows passed the CQE,\nslot-allocation, sentinel, affinity, and unexpected-result checks.\n\nI also repeated the exact-kernel sequence with 64, 256, 1,024, and 4,096\ntarget slots. The child was 11.853%, 8.717%, 8.399%, and 11.889% slower,\nrespectively. The smaller points were noisier, but all 180 rows passed the\nsemantic checks. The signal is therefore not confined to 4,096 slots.\n\nThe machine was an Intel Core i7-12700KF system with 32 GiB RAM. The process\nwas pinned to P-core CPU 2. The governor and EPP were set to performance,\nTurbo was disabled, and actual runtime preemption was full. The three kernels\nused the same normalized config, GCC 15.2.0 toolchain, Kbuild metadata,\nmodule-signing key, equal-length release strings, and workload binary.\n\nAn untimed trace also ran 128 successful installs on each kernel. Both points\nhad 128 calls to io_msg_ring(), io_msg_install_complete(), and\n__io_fixed_fd_install(). Calls to io_rsrc_node_alloc() nested under\n__io_fixed_fd_install() changed from 0 in the parent to 128 in the child. This\nconfirms that the workload reaches the new per-install resource-node path; it\ndoes not prove that this one function explains the full timing difference.\n\nThe later node-cache change, <a commit>, is already present in Linux 7.1.3. In a separate matched run,\nLinux 7.1.3 was still 15.602% slower than the Linux 6.12.95 control midpoint\nfor the same F0 workload, so the cache did not remove the release-to-release\nsignal in this test.\n\nI understand that <a commit> removes per-ring serialization and avoids\nresource reclamation stalls, so I am not suggesting a revert. Is this\nregistration-time cost an expected trade-off, or is the per-install\nresource-node setup worth optimizing further?\n\nEvidence bundle:\n\n  https://github.com/lcf0399/linux-regression-evidence/tree/<a commit>/io-uring-msg-ring-send-fd-install\n\nStandalone reproducer:\n\n  https://github.com/lcf0399/linux-regression-evidence/tree/<a commit>/io-uring-msg-ring-send-fd-install/reproducer\n\nThanks,\nChengfeng",
+   "report_date": "2026-08-07T16:16:10+00:00",
+   "title": "[REGRESSION] io_uring/rsrc: MSG_RING SEND_FD fixed-file installation slowdown after <a commit>",
+   "truth": [
+    "7029acd8a950393ee3a3d8e1a7ee1a9b77808a3b"
+   ],
+   "truth_subject": "io_uring/rsrc: get rid of per-ring io_rsrc_node list",
+   "truth_date": "2024-11-02T15:44:18-06:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-3E812B",
+   "kind": "report",
+   "path": "drivers/bluetooth",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-bluetooth",
+    "reference_commits": 251,
+    "dir_share": {
+     "drivers/bluetooth": 0.88,
+     "drivers": 0.88,
+     "net": 0.78,
+     "net/bluetooth": 0.76,
+     "drivers/firmware": 0.65,
+     "sound": 0.65
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-bluetooth/595efd8b-e0fe-4a87-90b1-4b579f3cc876@gmail.com/",
+   "report_subject": "Connection issue since <a commit>",
+   "report": "Since linux-next from Oct 4th my bt speaker fails to connect if I switch it on.\nIt just hangs trying. Manually connecting it via bluetoothctl works though.\nWith this patch reverted it auto-connects again.\nIf you need additional details, please let me know.",
+   "report_date": "2024-10-11T10:49:09+00:00",
+   "title": "Connection issue since <a commit>",
+   "truth": [
+    "610712298b11b2914be00b35abe9326b5dbb62c8"
+   ],
+   "truth_subject": "Bluetooth: btusb: Don't fail external suspend requests",
+   "truth_date": "2024-10-04T16:54:25-04:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "4084286151fc91cd093578"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-6CC84F",
+   "kind": "report",
+   "path": "fs",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-nfs",
+    "reference_commits": 369,
+    "dir_share": {
+     "fs": 0.91,
+     "fs/nfs": 0.68,
+     "fs/nfsd": 0.64,
+     "net": 0.53,
+     "net/sunrpc": 0.53,
+     "net/sunrpc/xprtrdma": 0.47
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-nfs/D4OUJRP8YWRM.ATQ7KASTYX5H@mbosch.me/",
+   "report_subject": "[REGRESSION] Build failure with CONFIG_NFS_LOCALIO=y on Linux 6.12-rc1",
+   "report": "Hi!\n\nI haven't found an existing report for this problem, but I observed\nthat Linux 6.12-rc1 fails to build like this on aarch64-linux with\nCONFIG_NFS_LOCALIO=y:\n\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: warning: -z relro ignored\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: Unexpected GOT/PLT entries detected!\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: Unexpected run-time procedure linkages detected!\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_iocb_alloc':\n    /build/source/build/../fs/nfs/localio.c:290:(.text+0x324): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC\n    /build/source/build/../fs/nfs/localio.c:290:(.text+0x324): dangerous relocation: unsupported relocation\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:290:(.text+0x330): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_pgio_release':\n    /build/source/build/../fs/nfs/localio.c:344:(.text+0x47c): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC\n    /build/source/build/../fs/nfs/localio.c:344:(.text+0x47c): dangerous relocation: unsupported relocation\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:344:(.text+0x488): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_fsync_work':\n    /build/source/build/../fs/nfs/localio.c:725:(.text+0x838): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC\n    /build/source/build/../fs/nfs/localio.c:725:(.text+0x838): dangerous relocation: unsupported relocation\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o:/build/source/build/../fs/nfs/localio.c:725: more undefined references to `nfs_to' follow\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_disable':\n    /build/source/build/../fs/nfs/localio.c:140:(.text+0xeb4): undefined reference to `nfs_uuid_invalidate_one_client'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_probe':\n    /build/source/build/../fs/nfs/localio.c:209:(.text+0xfac): undefined reference to `nfs_uuid_begin'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:212:(.text+0x1074): undefined reference to `nfs_uuid_end'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_open_fh':\n    /build/source/build/../fs/nfs/localio.c:233:(.text+0x12cc): undefined reference to `nfs_open_local_fh'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_doio':\n    /build/source/build/../fs/nfs/localio.c:600:(.text+0x13c8): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC\n    /build/source/build/../fs/nfs/localio.c:600:(.text+0x13c8): dangerous relocation: unsupported relocation\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:600:(.text+0x13d8): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:625:(.text+0x150c): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: in function `nfs_local_release_commit_data':\n    /build/source/build/../fs/nfs/localio.c:676:(.text+0x18dc): undefined reference to `nfs_to'\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: fs/nfs/localio.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `nfs_to' which may bind externally can not be used when making a shared object; recompile with -fPIC\n    /build/source/build/../fs/nfs/localio.c:676:(.text+0x18dc): dangerous relocation: unsupported relocation\n    /nix/store/f3k0rdhcd2cx57phx755c2xixgifw5m5-binutils-2.42/bin/ld: /build/source/build/../fs/nfs/localio.c:676:(.text+0x18ec): undefined reference to `nfs_to'\n    make[2]: *** [../scripts/Makefile.vmlinux:34: vmlinux] Error 1\n    make[1]: *** [/build/source/Makefile:1166: vmlinux] Error 2\n    make: *** [../Makefile:224: __sub-make] Error 2\n\nOn x86_64-linux the problem doesn't exist.\n\nFor the build are binutils 2.42 & GCC 13.3 used.\n\nThe workaround was to turn off CONFIG_NFS_LOCALIO.\n\nWith best regards\n\nMa27",
+   "report_date": "2024-10-06T16:00:05+00:00",
+   "title": "[REGRESSION] Build failure with CONFIG_NFS_LOCALIO=y on Linux 6.12-rc1",
+   "truth": [
+    "fa4983862e506d395acc1b8d14dbebf63acc2e82"
+   ],
+   "truth_subject": "nfsd: add LOCALIO support",
+   "truth_date": "2024-09-23T15:03:30-04:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "009b15b57485"
+   ],
+   "bisect_mentioned": false
+  },
+  {
+   "id": "BL-B471C3",
+   "kind": "report",
+   "path": "fs",
+   "scope_rule": {
+    "rule": "B",
+    "prefix": null,
+    "mailing_list": "linux-fsdevel",
+    "reference_commits": 2131,
+    "dir_share": {
+     "fs": 0.97,
+     "fs/bcachefs": 0.26,
+     "fs/btrfs": 0.23,
+     "fs/smb": 0.14,
+     "fs/xfs": 0.13,
+     "fs/smb/client": 0.12
+    }
+   },
+   "report_url": "https://lore.kernel.org/linux-fsdevel/ZxFEi1Tod43pD6JC@moon.secunet.de/",
+   "report_subject": "9pfs regression since 6.12-rc1",
+   "report": "Hi,\n\nStarting with Linux 6.12-rc1, and continuing in -rc3, the automatic VM tests \nof NixOS don't boot, hits a bug. I see a similar issue reported, however, \nthe fix mentioned there is not  enoguh in my case.\n\nhttps://lore.kernel.org/lkml/D4LNG4ZHZM5X.1STBTSTM9LN6E@mbosch.me/T/\nThis fix is in -rc3. When running 6.12-rc3, I see a list curruption.\n\nI bisected it back to\nHere are the logs using v6.12-rc3\n\n[   28.451336] list_del corruption. next->prev should be <a commit>, but was <a commit>. (next=<a commit>)\n[   28.454010] ------------[ cut here ]------------\n[   28.454184] kernel BUG at lib/list_debug.c:65!\n[   28.454971] Oops: invalid opcode: 0000 [#1] PREEMPT SMP NOPTI\n[   28.455339] CPU: 0 UID: 0 PID: 442 Comm: systemd-coredum Not tainted 6.12.0-rc3 #1-NixOS\n[   28.455610] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   28.456081] RIP: 0010:__list_del_entry_valid_or_report+0xcc/0xd0\n[   28.456326] Code: 89 fe 48 89 c2 48 c7 c7 f0 49 c1 aa e8 5d 90 ac ff 90 0f 0b 48 89 d1 48 c7 c7 40 4a c1 aa 48 89 f2 48 89 c6 e8 45 90 ac ff 90 <0f> 0b 66 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f\n[   28.456815] RSP: 0000:<a commit> EFLAGS: 00010246\n[   28.457012] RAX: <a commit> RBX: <a commit> RCX: 0000000000000000\n[   28.457200] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000\n[   28.457384] RBP: <a commit> R08: 0000000000000000 R09: 0000000000000000\n[   28.457569] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000001\n[   28.457752] R13: <a commit> R14: <a commit> R15: <a commit>\n[   28.457999] FS:  <a commit>(0000) GS:<a commit>(0000) knlGS:0000000000000000\n[   28.458223] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n[   28.458381] CR2: <a commit> CR3: <a commit> CR4: <a commit>\n[   28.458693] PKRU: 55555554\n[   28.458848] Call Trace:\n[   28.459079]  <TASK>\n[   28.459259]  ? die+0x36/0x90\n[   28.459407]  ? do_trap+0xed/0x110\n[   28.459511]  ? __list_del_entry_valid_or_report+0xcc/0xd0\n[   28.459658]  ? do_error_trap+0x6a/0xa0\n[   28.459769]  ? __list_del_entry_valid_or_report+0xcc/0xd0\n[   28.459915]  ? exc_invalid_op+0x51/0x80\n[   28.460048]  ? __list_del_entry_valid_or_report+0xcc/0xd0\n[   28.460193]  ? asm_exc_invalid_op+0x1a/0x20\n[   28.460329]  ? __list_del_entry_valid_or_report+0xcc/0xd0\n[   28.460491]  __rmqueue_pcplist+0xa5/0xd00\n[   28.460654]  get_page_from_freelist+0x2df/0x1910\n[   28.460808]  __alloc_pages_noprof+0x1a3/0x1130\n[   28.460940]  ? __alloc_pages_noprof+0x1a3/0x1130\n[   28.461107]  ? filemap_get_entry+0x10f/0x1a0\n[   28.461244]  alloc_pages_mpol_noprof+0x8f/0x1f0\n[   28.461377]  folio_alloc_mpol_noprof+0x14/0x40\n[   28.461503]  vma_alloc_folio_noprof+0x6b/0xd0\n[   28.461630]  do_wp_page+0x184/0xce0\n[   28.461749]  __handle_mm_fault+0xb1d/0xfd0\n[   28.461883]  handle_mm_fault+0x17f/0x2e0\n[   28.462017]  do_user_addr_fault+0x177/0x6b0\n[   28.462149]  exc_page_fault+0x71/0x160\n[   28.462267]  asm_exc_page_fault+0x26/0x30\n[   28.462442] RIP: 0033:0x7ff00c25e90c\n[   28.462817] Code: 1f 80 00 00 00 00 48 8b 32 8b 4a 08 4c 01 fe 48 83 f9 26 74 0a 48 83 f9 08 0f 85 5c 1e 00 00 48 8b 4a 10 48 83 c2 18 4c 01 f9 <48> 89 0e 48 39 da 72 d4 4d 8b 9a 08 02 00 00 4d 85 db 0f 84 84 0b\n[   28.463282] RSP: 002b:<a commit> EFLAGS: 00010206\n[   28.463426] RAX: <a commit> RBX: <a commit> RCX: <a commit>\n[   28.463603] RDX: <a commit> RSI: <a commit> RDI: <a commit>\n[   28.463779] RBP: <a commit> R08: <a commit> R09: <a commit>\n[   28.463956] R10: <a commit> R11: 0000000000000000 R12: <a commit>\n[   28.464155] R13: <a commit> R14: <a commit> R15: <a commit>\n[   28.464392]  </TASK>\n[   28.465174] Modules linked in: nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   28.467348] ---[ end trace 0000000000000000 ]---\n[   28.467598] RIP: 0010:__list_del_entry_valid_or_report+0xcc/0xd0\n[   28.467765] Code: 89 fe 48 89 c2 48 c7 c7 f0 49 c1 aa e8 5d 90 ac ff 90 0f 0b 48 89 d1 48 c7 c7 40 4a c1 aa 48 89 f2 48 89 c6 e8 45 90 ac ff 90 <0f> 0b 66 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f\n[   28.468210] RSP: 0000:<a commit> EFLAGS: 00010246\n[   28.468355] RAX: <a commit> RBX: <a commit> RCX: 0000000000000000\n[   28.468557] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000\n[   28.468730] RBP: <a commit> R08: 0000000000000000 R09: 0000000000000000\n[   28.468902] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000001\n[   28.469070] R13: <a commit> R14: <a commit> R15: <a commit>\n[   28.469259] FS:  <a commit>(0000) GS:<a commit>(0000) knlGS:0000000000000000\n[   28.469465] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n[   28.469640] CR2: <a commit> CR3: <a commit> CR4: <a commit>\n[   28.469817] PKRU: 55555554\n[   28.469984] note: systemd-coredum[442] exited with preempt_count 2\nmachine: Guest root shell did not produce any data yet...\nmachine:   To debug, enter the VM and run 'systemctl status backdoor.service'.\n[   28.775636] systemd[1]: Assertion '!q->items[k].idx || *(q->items[k].idx) == k' failed at src/basic/prioq.c:73, function swap(). Aborting.\n[   28.806829] systemd[1]: Caught <ABRT>, from our own process.\n[   28.873961] systemd-udevd[411]: Using default interface naming scheme 'v255'.\n[   29.096262] systemd-journald[383]: Received client request to flush runtime journal.\n[   30.517929] iwhg72zrr04ywa4c8schr72x3m8vs5s9-mount-pstore.sh[388]: Persistent Storage backend was not registered in time.\n[   30.820098] BUG: Bad page state in process udevadm  pfn:041e6\n[   30.820999] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x29a pfn:0x41e6\n[   30.821358] flags: 0xffffc000000000(node=0|zone=1|lastcpupid=0x1ffff)\n[   30.822021] raw: <a commit> <a commit> <a commit> 0000000000000000\n[   30.822231] raw: <a commit> 0000000000000000 <a commit> 0000000000000000\n[   30.822485] page dumped because: nonzero _refcount\n[   30.822686] Modules linked in: nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   30.824431] CPU: 0 UID: 0 PID: 386 Comm: udevadm Tainted: G      D            6.12.0-rc3 #1-NixOS\n[   30.824748] Tainted: [D]=DIE\n[   30.824846] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   30.825149] Call Trace:\n[   30.825271]  <TASK>\n[   30.825359]  dump_stack_lvl+0x64/0x90\n[   30.825498]  bad_page+0x70/0x110\n[   30.825649]  get_page_from_freelist+0x9bf/0x1910\n[   30.825804]  __alloc_pages_noprof+0x1a3/0x1130\n[   30.825935]  ? mntput_no_expire+0x4a/0x260\n[   30.826062]  ? path_get+0x15/0x40\n[   30.826165]  ? do_dentry_open+0x57/0x450\n[   30.826283]  ? mntput_no_expire+0x4a/0x260\n[   30.826412]  alloc_pages_mpol_noprof+0x8f/0x1f0\n[   30.826546]  folio_alloc_mpol_noprof+0x14/0x40\n[   30.826701]  vma_alloc_folio_noprof+0x6b/0xd0\n[   30.826840]  do_anonymous_page+0x2ce/0x810\n[   30.826963]  ? __pte_offset_map+0x1b/0x190\n[   30.827089]  __handle_mm_fault+0xb73/0xfd0\n[   30.827226]  handle_mm_fault+0x17f/0x2e0\n[   30.827345]  do_user_addr_fault+0x177/0x6b0\n[   30.827476]  exc_page_fault+0x71/0x160\n[   30.827595]  asm_exc_page_fault+0x26/0x30\n[   30.827742] RIP: 0033:0x7f94aeca7c42\n[   30.827873] Code: 8d 34 19 48 39 d5 48 89 75 60 0f 95 c2 48 29 d8 48 83 c1 10 0f b6 d2 48 83 c8 01 48 c1 e2 02 48 09 da 48 83 ca 01 48 89 51 f8 <48> 89 46 08 e9 3d ff ff ff 48 89 df e8 4d e8 ff ff 48 89 c1 48 85\n[   30.828306] RSP: 002b:<a commit> EFLAGS: 00010206\n[   30.828453] RAX: <a commit> RBX: 0000000000001010 RCX: <a commit>\n[   30.828628] RDX: 0000000000001011 RSI: <a commit> RDI: 0000000000000000\n[   30.828846] RBP: <a commit> R08: 0000000000000000 R09: 0000000000000001\n[   30.829021] R10: 0000000000000004 R11: 0000000000000000 R12: 0000000000001001\n[   30.829196] R13: 0000000000000000 R14: <a commit> R15: <a commit>\n[   30.829385]  </TASK>\n[   30.846642] systemd-journal[383]: segfault at 6f ip <a commit> sp <a commit> error 4 in libzstd.so.1.5.6[b2894,<a commit>+b9000] likely on CPU 0 (core 0, socket 0)\n[   30.847473] Code: 74 72 00 65 72 72 6d 73 67 69 64 78 00 61 6c 6c 5f 6d 61 73 6b 00 61 70 70 5f 6d 61 73 6b 00 6f 66 6c 5f 68 65 61 64 00 62 75 <66> 00 70 6f 70 5f 61 72 67 00 70 61 64 2e 70 61 72 74 2e 30 00 66\n[   30.915249] BUG: Bad page state in process systemd-coredum  pfn:03388\n[   30.915835] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x67 pfn:0x3388\n[   30.916068] flags: 0xffffc000000000(node=0|zone=1|lastcpupid=0x1ffff)\n[   30.916243] raw: <a commit> <a commit> <a commit> 0000000000000000\n[   30.916437] raw: 0000000000000067 0000000000000000 <a commit> 0000000000000000\n[   30.916699] page dumped because: nonzero _refcount\n[   30.916849] Modules linked in: nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   30.919573] CPU: 0 UID: 0 PID: 502 Comm: systemd-coredum Tainted: G    B D            6.12.0-rc3 #1-NixOS\n[   30.920124] Tainted: [B]=BAD_PAGE, [D]=DIE\n[   30.920363] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   30.921009] Call Trace:\n[   30.921193]  <TASK>\n[   30.921373]  dump_stack_lvl+0x64/0x90\n[   30.921644]  bad_page+0x70/0x110\n[   30.921884]  get_page_from_freelist+0x9bf/0x1910\n[   30.922252]  __alloc_pages_noprof+0x1a3/0x1130\n[   30.922532]  ? xas_load+0xd/0xe0\n[   30.922759]  ? filemap_get_entry+0x10f/0x1a0\n[   30.923103]  ? __lruvec_stat_mod_folio+0x83/0xd0\n[   30.923409]  alloc_pages_mpol_noprof+0x8f/0x1f0\n[   30.923712]  folio_alloc_mpol_noprof+0x14/0x40\n[   30.923989]  vma_alloc_folio_noprof+0x6b/0xd0\n[   30.924298]  do_fault+0x81/0x4d0\n[   30.924550]  __handle_mm_fault+0x7c1/0xfd0\n[   30.924849]  handle_mm_fault+0x17f/0x2e0\n[   30.925138]  do_user_addr_fault+0x177/0x6b0\n[   30.925421]  exc_page_fault+0x71/0x160\n[   30.925680]  asm_exc_page_fault+0x26/0x30\n[   30.925947] RIP: 0033:0x7f8a5282790c\n[   30.926236] Code: 1f 80 00 00 00 00 48 8b 32 8b 4a 08 4c 01 fe 48 83 f9 26 74 0a 48 83 f9 08 0f 85 5c 1e 00 00 48 8b 4a 10 48 83 c2 18 4c 01 f9 <48> 89 0e 48 39 da 72 d4 4d 8b 9a 08 02 00 00 4d 85 db 0f 84 84 0b\n[   30.926890] RSP: 002b:<a commit> EFLAGS: 00010202\n[   30.927042] RAX: <a commit> RBX: <a commit> RCX: <a commit>\n[   30.927254] RDX: <a commit> RSI: <a commit> RDI: <a commit>\n[   30.927444] RBP: <a commit> R08: <a commit> R09: <a commit>\n[   30.927628] R10: <a commit> R11: 0000000000000000 R12: <a commit>\n[   30.927812] R13: <a commit> R14: <a commit> R15: <a commit>\n[   30.928009]  </TASK>\n[   30.943217] BUG: Bad page state in process systemd-coredum  pfn:0420a\n[   30.943840] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x21 pfn:0x420a\n[   30.944072] flags: 0xffffc000000000(node=0|zone=1|lastcpupid=0x1ffff)\n[   30.944245] raw: <a commit> <a commit> <a commit> 0000000000000000\n[   30.944440] raw: 0000000000000021 0000000000000000 <a commit> 0000000000000000\n[   30.944723] page dumped because: nonzero _refcount\n[   30.944852] Modules linked in: nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   30.946462] CPU: 0 UID: 0 PID: 502 Comm: systemd-coredum Tainted: G    B D            6.12.0-rc3 #1-NixOS\n[   30.946744] Tainted: [B]=BAD_PAGE, [D]=DIE\n[   30.946871] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   30.947159] Call Trace:\n[   30.947251]  <TASK>\n[   30.947337]  dump_stack_lvl+0x64/0x90\n[   30.947468]  bad_page+0x70/0x110\n[   30.947582]  get_page_from_freelist+0x9bf/0x1910\n[   30.947738]  __alloc_pages_noprof+0x1a3/0x1130\n[   30.947907]  ? __alloc_pages_noprof+0x1a3/0x1130\n[   30.948045]  ? filemap_get_entry+0x10f/0x1a0\n[   30.948175]  ? __pte_offset_map+0x1b/0x190\n[   30.948300]  ? next_uptodate_folio+0x89/0x2a0\n[   30.948429]  alloc_pages_mpol_noprof+0x8f/0x1f0\n[   30.948566]  folio_alloc_mpol_noprof+0x14/0x40\n[   30.948692]  vma_alloc_folio_noprof+0x6b/0xd0\n[   30.948840]  do_wp_page+0x184/0xce0\n[   30.948965]  __handle_mm_fault+0xb1d/0xfd0\n[   30.949102]  handle_mm_fault+0x17f/0x2e0\n[   30.949223]  do_user_addr_fault+0x177/0x6b0\n[   30.949354]  exc_page_fault+0x71/0x160\n[   30.949474]  asm_exc_page_fault+0x26/0x30\n[   30.949598] RIP: 0033:0x7f8a5282790c\n[   30.949718] Code: 1f 80 00 00 00 00 48 8b 32 8b 4a 08 4c 01 fe 48 83 f9 26 74 0a 48 83 f9 08 0f 85 5c 1e 00 00 48 8b 4a 10 48 83 c2 18 4c 01 f9 <48> 89 0e 48 39 da 72 d4 4d 8b 9a 08 02 00 00 4d 85 db 0f 84 84 0b\n[   30.950883] RSP: 002b:<a commit> EFLAGS: 00010202\n[   30.951030] RAX: <a commit> RBX: <a commit> RCX: <a commit>\n[   30.951209] RDX: <a commit> RSI: <a commit> RDI: <a commit>\n[   30.951388] RBP: <a commit> R08: <a commit> R09: <a commit>\n[   30.951566] R10: <a commit> R11: 0000000000000000 R12: <a commit>\n[   30.951744] R13: <a commit> R14: <a commit> R15: <a commit>\n[   30.951955]  </TASK>\n[   31.029030] systemd-coredump[502]: Process 383 (systemd-journal) of user 0 terminated abnormally with signal 11/SEGV, processing...\n[   32.091594] (sd-parse-elf)[517]: segfault at <a commit> ip <a commit> sp <a commit> error 4 in libsystemd-shared-256.so[13c790,<a commit>+28c000] likely on CPU 0 (core 0, socket 0)\n[   32.092141] Code: c3 e8 3c 82 ff ff c7 00 0c 00 00 00 eb d0 4c 89 4c 24 18 44 89 44 24 14 89 54 24 10 48 89 74 24 08 e8 36 ff ff ff 4c 8b 4c 24 <18> 44 8b 44 24 14 8b 54 24 10 48 8b 74 24 08 e9 50 ff ff ff 48 89\n[   32.094844] coredump: 517((sd-parse-elf)): RLIMIT_CORE is set to 1, aborting core\n[   32.104636] systemd-coredump[502]: Process 383 (systemd-journal) of user 0 dumped core.\n[   32.106806] systemd-coredump[502]: Coredump diverted to /var/lib/systemd/coredump/core.systemd-journal.0.<a commit>.383.1729181777000000.zst\n[   32.383768] BUG: Bad page state in process cp  pfn:0420c\n[   32.384049] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x146 pfn:0x420c\n[   32.384373] flags: 0xffffc000000000(node=0|zone=1|lastcpupid=0x1ffff)\n[   32.384917] page_type: f0(buddy)\n[   32.385146] raw: <a commit> <a commit> <a commit> 0000000000000000\n[   32.385675] raw: 0000000000000146 0000000000000001 <a commit> 0000000000000000\n[   32.386105] page dumped because: nonzero mapcount\n[   32.386399] Modules linked in: nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   32.389366] CPU: 0 UID: 0 PID: 522 Comm: cp Tainted: G    B D            6.12.0-rc3 #1-NixOS\n[   32.389750] Tainted: [B]=BAD_PAGE, [D]=DIE\n[   32.389931] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   32.390370] Call Trace:\n[   32.390536]  <TASK>\n[   32.390669]  dump_stack_lvl+0x64/0x90\n[   32.390878]  bad_page+0x70/0x110\n[   32.391056]  free_unref_page+0x363/0x4f0\n[   32.391257]  p9_release_pages+0x41/0x90 [9pnet]\n[   32.391627]  p9_virtio_zc_request+0x3d4/0x720 [9pnet_virtio]\n[   32.391896]  ? p9pdu_finalize+0x32/0xa0 [9pnet]\n[   32.392153]  p9_client_zc_rpc.constprop.0+0x102/0x310 [9pnet]\n[   32.392447]  ? kmem_cache_free+0x36/0x370\n[   32.392703]  p9_client_read_once+0x1a6/0x310 [9pnet]\n[   32.392992]  p9_client_read+0x56/0x80 [9pnet]\n[   32.393238]  v9fs_issue_read+0x50/0xd0 [9p]\n[   32.393467]  netfs_read_to_pagecache+0x20c/0x480 [netfs]\n[   32.393832]  netfs_readahead+0x225/0x330 [netfs]\n[   32.394154]  read_pages+0x6a/0x250\n[   32.394345]  page_cache_ra_unbounded+0x188/0x200\n[   32.394600]  filemap_get_pages+0x13e/0x6d0\n[   32.394830]  filemap_read+0xef/0x370\n[   32.395056]  netfs_buffered_read_iter+0x7f/0xb0 [netfs]\n[   32.395402]  do_iter_readv_writev+0x1d8/0x240\n[   32.395660]  vfs_iter_read+0xed/0x150\n[   32.395853]  backing_file_read_iter+0x16c/0x1c0\n[   32.396074]  ovl_read_iter+0xca/0xf0 [overlay]\n[   32.396367]  ? __pfx_ovl_file_accessed+0x10/0x10 [overlay]\n[   32.396637]  vfs_read+0x29f/0x380\n[   32.396764]  ksys_read+0x6f/0xf0\n[   32.396879]  do_syscall_64+0xb7/0x210\n[   32.397002]  entry_SYSCALL_64_after_hwframe+0x77/0x7f\n[   32.397161] RIP: 0033:0x7efd30243721\n[   32.397285] Code: f7 d8 64 89 02 b8 ff ff ff ff eb bb e8 08 ba 01 00 0f 1f 84 00 00 00 00 00 f3 0f 1e fa 80 3d 45 f9 0e 00 00 74 23 31 c0 0f 05 <48> 3d 00 f0 ff ff 77 77 31 d2 31 c9 31 f6 31 ff 45 31 c0 45 31 db\n[   32.397784] RSP: 002b:<a commit> EFLAGS: 00000246 ORIG_RAX: 0000000000000000\n[   32.398012] RAX: ffffffffffffffda RBX: 0000000000040000 RCX: <a commit>\n[   32.398204] RDX: 0000000000040000 RSI: <a commit> RDI: 0000000000000003\n[   32.398389] RBP: 0000000006442202 R08: 0000000000000000 R09: 0000000000000000\n[   32.398579] R10: 0000000000000000 R11: 0000000000000246 R12: ffffffffffffffff\n[   32.398801] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000\n[   32.398999]  </TASK>\n[   32.603411] traps: udevadm[386] general protection fault ip:<a commit> sp:<a commit> error:0\n[   33.680055] traps: cp[562] general protection fault ip:<a commit> sp:<a commit> error:0 in ld-linux-x86-64.so.2[4141,<a commit>+29000]\n[   34.458402] traps: (udev-worker)[548] general protection fault ip:<a commit> sp:<a commit> error:0 in libsystemd-shared-256.so[2c5a24,<a commit>+28c000]\n[   34.857113] BUG: Bad page state in process (udev-worker)  pfn:05ec8\n[   34.857841] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x7f8a5153f pfn:0x5ec8\n[   34.858082] flags: 0xffffc000000000(node=0|zone=1|lastcpupid=0x1ffff)\n[   34.858259] raw: <a commit> <a commit> <a commit> 0000000000000000\n[   34.858457] raw: <a commit> 0000000000000000 <a commit> 0000000000000000\n[   34.858721] page dumped because: nonzero _refcount\n[   34.858845] Modules linked in: ata_generic pata_acpi xt_pkttype xt_LOG nf_log_syslog xt_tcpudp nft_compat nf_tables libcrc32c sch_fq_codel fuse configfs efi_pstore loop tun tap macvlan bridge stp llc nfnetlink dmi_sysfs qemu_fw_cfg ip_tables x_tables autofs4 overlay 9p ext4 crc32c_generic crc16 mbcache jbd2 9pnet_virtio 9pnet hid_generic usbhid hid netfs sr_mod virtio_net cdrom atkbd virtio_blk net_failover libps2 failover vivaldi_fmap crc32c_intel ata_piix libata scsi_mod uhci_hcd ehci_hcd virtio_pci virtio_pci_legacy_dev i8042 virtio_pci_modern_dev scsi_common serio rtc_cmos dm_mod dax virtio_gpu virtio_dma_buf virtio_rng rng_core virtio_console virtio_balloon virtio virtio_ring\n[   34.860579] CPU: 0 UID: 0 PID: 576 Comm: (udev-worker) Tainted: G    B D            6.12.0-rc3 #1-NixOS\n[   34.860837] Tainted: [B]=BAD_PAGE, [D]=DIE\n[   34.860945] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014\n[   34.861214] Call Trace:\n[   34.861299]  <TASK>\n[   34.861382]  dump_stack_lvl+0x64/0x90\n[   34.861506]  bad_page+0x70/0x110\n[   34.861630]  get_page_from_freelist+0x9bf/0x1910\n[   34.861776]  ? __memcg_slab_post_alloc_hook+0x212/0x3b0\n[   34.861936]  __alloc_pages_noprof+0x1a3/0x1130\n[   34.862066]  ? bpf_prog_e8932b6bae2b9745_restrict_filesystems+0xb7/0x132\n[   34.862321]  ? mntput_no_expire+0x4a/0x260\n[   34.862447]  alloc_pages_mpol_noprof+0x8f/0x1f0\n[   34.862580]  folio_alloc_mpol_noprof+0x14/0x40\n[   34.862706]  vma_alloc_folio_noprof+0x6b/0xd0\n[   34.862869]  do_wp_page+0x184/0xce0\n[   34.862990]  __handle_mm_fault+0xb1d/0xfd0\n[   34.863124]  handle_mm_fault+0x17f/0x2e0\n[   34.863241]  do_user_addr_fault+0x177/0x6b0\n[   34.863371]  exc_page_fault+0x71/0x160\n[   34.863488]  asm_exc_page_fault+0x26/0x30\n[   34.863609] RIP: 0033:0x7f4ccc8a85fa\n[   34.863726] Code: 84 0a ff ff ff 48 8d 7d 10 48 8b 04 fa a8 0f 0f 85 ab 01 00 00 48 89 c6 83 e9 01 48 c1 ee 0c 48 33 30 48 89 34 fa 66 89 0c 6a <48> c7 40 08 00 00 00 00 48 83 c4 10 5b 5d 41 5c 31 d2 31 c9 31 f6\n[   34.864203] RSP: 002b:<a commit> EFLAGS: 00010202\n[   34.864347] RAX: <a commit> RBX: <a commit> RCX: 0000000000000001\n[   34.864522] RDX: <a commit> RSI: <a commit> RDI: 0000000000000018\n[   34.864695] RBP: 0000000000000008 R08: 0000000000000000 R09: <a commit>\n[   34.864869] R10: 0000000000000000 R11: 0000000000000000 R12: <a commit>\n[   34.865070] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000\n[   34.865264]  </TASK>\n[   35.198281] traps: (udev-worker)[575] general protection fault ip:<a commit> sp:<a commit> error:0 in libsystemd-shared-256.so[2c5a24,<a commit>+28c000]\n[   35.276005] traps: (udev-worker)[574] general protection fault ip:<a commit> sp:<a commit> error:0 in libsystemd-shared-256.so[2c5a24,<a commit>+28c000]\n[   36.337298] mousedev: PS/2 mouse device common for all mice\n[   36.536129] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input3\n[   36.545369] ACPI: button: Power Button [PWRF]\n[   36.832638] parport_pc 00:03: reported by Plug and Play ACPI\n[   36.845890] parport0: PC-style at 0x378, irq 7 [PCSPP(,...)]\n[   36.883278] Floppy drive(s): fd0 is 2.88M AMI BIOS\n[   36.900149] FDC 0 is a S82078B\n[   37.183825] piix4_smbus 0000:00:01.3: SMBus Host Controller at 0x700, revision 0\n[   37.190598] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD\n[   37.281672] input: QEMU Virtio Keyboard as /devices/pci0000:00/0000:00:0a.0/virtio7/input/input4\n[   37.418980] bochs-drm 0000:00:02.0: vgaarb: deactivate vga console\n[   37.432711] Console: switching to colour dummy device 80x25\n[   37.443402] [drm] Found bochs VGA, ID 0xb0c5.\n[   37.443655] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebd0000.\n[   37.457344] [drm] Found EDID data blob.\n[   37.479602] [drm] Initialized bochs-drm 1.0.0 for 0000:00:02.0 on minor 0\n[   37.551512] fbcon: bochs-drmdrmfb (fb0) is primary device\n[   37.585358] Console: switching to colour frame buffer device 160x50\n[   37.605472] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device\n[   37.937650] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input5\n[   37.955888] cryptd: max_cpu_qlen set to 1000\n[   38.152679] AES CTR mode by8 optimization enabled\n[   38.900417] ppdev: user-space parallel port driver\n[   39.881616] kvm_amd: Nested Virtualization enabled\n[   39.881967] kvm_amd: Nested Paging enabled\n[   39.882697] kvm_amd: Virtual GIF supported\n[   39.882869] kvm_amd: PMU virtualization is disabled\n\nThe QEMU command line:\n\nqemu-kvm -cpu max -name machine -m 1024 -smp 1 -device virtio-rng-pci -net \nnic,netdev=user.0,model=virtio -netdev user,id=user.0, -virtfs \nlocal,path=/nix/store,security_model=none,mount_tag=nix-store -virtfs \nlocal,path=/build/shared-xchg,security_model=none,mount_tag=shared\n -virtfs \n local,path=/build/vm-state-machine/xchg,security_model=none,mount_tag=xchg   \n -drive \n cache=writeback,file=/build/vm-state-machine/machine.qcow2,id=drive1,if=none,index=1,werror=report  \n -device virtio-blk-pci,bootindex=1,drive=drive1,serial=root -device \n virtio-net-pci,netdev=vlan1,mac=52:54:00:12:01:01 -netdev \n vde,id=vlan1,sock=/build/vde1.ctl -device virtio-keyboard -usb -device \n usb-tablet,bus=usb-bus.0 -kernel \n /nix/store/rv2vrmmg964wz19162sxxfwf3ika7y6b-nixos-system-machine-test/kernel \n -initrd \n /nix/store/vpp0qbjqpihfz7ikg1q63fmi4d28wrva-initrd-linux-6.12.0/initrd \n -append console=ttyS0 console=tty0 panic=1 boot.panic_on_fail \n clocksource=acpi_pm loglevel=7 net.ifnames=0 \n init=/nix/store/rv2vrmmg964wz19162sxxfwf3ika7y6b-nixos-system-machine-test/init \n regInfo=/nix/store/f5nyq4ykvynvzvwa7x9rcisfhabjs43s-closure-info/registration \n console=ttyS0  -qmp unix:/build/vm-state-machine/qmp,server=on,wait=off \n -monitor unix:/build/vm-state-machine/monitor -chardev \n socket,id=shell,path=/build/vm-state-machine/shell -device virtio-serial \n -device virtconsole,chardev=shell -device virtio-rng-pci -serial stdio \n -no-reboot -nographic\n\nNix command line to reproduce, with nixpkgs commit, \n<a commit>\n\n nix-build nixos/tests/kernel-generic.nix -A linux_testing\n\n regards,\n -antony",
+   "report_date": "2024-10-17T17:08:27+00:00",
+   "title": "9pfs regression since 6.12-rc1",
+   "truth": [
+    "ee4cdf7ba857a894ad1650d6ab77669cbbfa329e"
+   ],
+   "truth_subject": "netfs: Speed up buffered reading",
+   "truth_date": "2024-09-12T12:20:41+02:00",
+   "fix": null,
+   "fix_files": [],
+   "regzbot_fixes": [
+    "e65a0dc1cabe",
+    "e65a0dc1cabe"
+   ],
+   "bisect_mentioned": true
+  }
+ ]
+}

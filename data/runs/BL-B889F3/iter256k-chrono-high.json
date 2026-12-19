@@ -1,0 +1,31 @@
+{
+ "case": "BL-B889F3",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"On a USB-C-only RedmiBook Pro 15, bitland-mifs-wmi exposes platform profiles but performance/balanced-performance return -EOPNOTSUPP and low-power reads back as balanced; 7.0 worked because no platform_profile handler was bound.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C8696\",\n      \"quote\": \"+\\t/* Full-speed/performance mode requires DC power (not USB-C) */\\n+\\tif (!power_supply_is_system_supplied())\\n+\\t\\treturn -EOPNOTSUPP;\",\n      \"reason\": \"This commit first registers the bitland-mifs-wmi platform_profile handler, so ppd switches from intel_pstate-only to this driver. On the USB-C-only TM2017 the new DC-power/AC-type capability check rejects performance and balanced-performance with -EOPNOTSUPP. The same commit's new low-power mapping can be accepted by firmware but read back as balanced.\"\n    ,\n      \"confidence\": 0.95\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:13:39.314193+00:00",
+  "seconds": 97.7,
+  "prompt_tokens": 19418,
+  "completion_tokens": 8356,
+  "reasoning_tokens": 8112,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "e080b00bc785c092e4ad6cb4ddfb05f44b6a4803b86485e66112370897301388"
+ },
+ "shown": [
+  "C8696",
+  "C9630",
+  "C7469",
+  "C9726",
+  "C7942",
+  "C1490",
+  "C8611",
+  "C1653"
+ ],
+ "est_tokens": 17331,
+ "n_commits": 8
+}

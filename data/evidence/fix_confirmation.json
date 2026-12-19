@@ -1,0 +1,488 @@
+{
+ "RG-04CCB2": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "ed7fb901fce3"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-0ADEF9": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-0D1ED8": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-10FA15": {
+  "confirmed_by": "Fixes: tag in 3aa1dcaa4f6f",
+  "fix_commits": [
+   "3aa1dcaa4f6f"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-169F1C": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "6ff861229063",
+   "6ff861229063"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-186DB0": {
+  "confirmed_by": "Fixes: tag in 5f64ae1ef639",
+  "fix_commits": [
+   "5f64ae1ef639",
+   "5f64ae1ef639",
+   "876965de0a04"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-1AD2BC": {
+  "confirmed_by": "Fixes: tag in c8b6f36f7669",
+  "fix_commits": [
+   "c8b6f36f7669"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-20DD8F": {
+  "confirmed_by": "Fixes: tag in 78bf392ba77d",
+  "fix_commits": [
+   "78bf392ba77d",
+   "78bf392ba77d"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-23880E": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-24CDC7": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-2914AB": {
+  "confirmed_by": "Fixes: tag in 7f85d1170575",
+  "fix_commits": [
+   "7f85d1170575",
+   "7f85d1170575"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-29D8B6": {
+  "confirmed_by": "Fixes: tag in b85385729358",
+  "fix_commits": [
+   "b85385729358",
+   "b85385729358",
+   "b7c0f8436f07",
+   "b7c0f8436f07",
+   "b85385729358",
+   "b85385729358"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-2C4676": {
+  "confirmed_by": "Fixes: tag in 4fa0c91c2c4c",
+  "fix_commits": [
+   "4fa0c91c2c4c"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-2E199D": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-2F6CB9": {
+  "confirmed_by": "Fixes: tag in 55f854dd5bdd",
+  "fix_commits": [
+   "55f854dd5bdd",
+   "55f854dd5bdd"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-2FB318": {
+  "confirmed_by": "Fixes: tag in 1d6500523b8d",
+  "fix_commits": [
+   "1d6500523b8d",
+   "1d6500523b8d"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-3441BC": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-3AE03F": {
+  "confirmed_by": "Fixes: tag in e780259b54e6",
+  "fix_commits": [
+   "e780259b54e6"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-3FA8FC": {
+  "confirmed_by": "Fixes: tag in cc337324cc6b",
+  "fix_commits": [
+   "cc337324cc6b",
+   "fa1951b6a67f",
+   "cc337324cc6b"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-415C5D": {
+  "confirmed_by": "Fixes: tag in 52c9ee202edd",
+  "fix_commits": [
+   "c3bb3295637c",
+   "52c9ee202edd",
+   "615901b57b7e",
+   "615901b57b7e"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-44EFAB": {
+  "confirmed_by": "Fixes: tag in 0d3a67b1954a",
+  "fix_commits": [
+   "0d3a67b1954a",
+   "0d3a67b1954a"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-4C5F9E": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "3ac761b613c7"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-503F71": {
+  "confirmed_by": "Fixes: tag in ce92674d8d8b",
+  "fix_commits": [
+   "ce92674d8d8b",
+   "856c562c9496",
+   "ce92674d8d8b"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-534D8D": {
+  "confirmed_by": "Fixes: tag in 685dc94d51ca",
+  "fix_commits": [
+   "685dc94d51ca"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-576531": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-5D20AA": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-5DD0FD": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "f93d951ce0d0",
+   "f93d951ce0d0"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-6779B2": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-70DED4": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "fd83d81ddf05",
+   "fd83d81ddf05",
+   "159e956fd4f9",
+   "fd83d81ddf05",
+   "159e956fd4f9"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-713D72": {
+  "confirmed_by": "Fixes: tag in 7678e81498e2",
+  "fix_commits": [
+   "c9dc7d730319",
+   "c9dc7d730319",
+   "16929741a622",
+   "7678e81498e2",
+   "7678e81498e2"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-7BA039": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-7C519D": {
+  "confirmed_by": "Fixes: tag in 39d6e68f50f4",
+  "fix_commits": [
+   "39d6e68f50f4"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-7C8BE5": {
+  "confirmed_by": "Fixes: tag in 0fec4c24e197",
+  "fix_commits": [
+   "0fec4c24e197",
+   "0fec4c24e197"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-7EC69E": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-7F036E": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-842F67": {
+  "confirmed_by": "Fixes: tag in 07fe35b766a6",
+  "fix_commits": [
+   "07fe35b766a6"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-84F40A": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-85F1DA": {
+  "confirmed_by": "Fixes: tag in aa5fc4362fac",
+  "fix_commits": [
+   "aa5fc4362fac"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-886DBE": {
+  "confirmed_by": "Fixes: tag in a154f7b9f197",
+  "fix_commits": [
+   "a154f7b9f197"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-8D51BC": {
+  "confirmed_by": "Fixes: tag in df5e35f1663a",
+  "fix_commits": [
+   "df5e35f1663a",
+   "df5e35f1663a",
+   "fdd5964bd389"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-8F78B0": {
+  "confirmed_by": "revert in 3fabd8ec206b",
+  "fix_commits": [
+   "3fabd8ec206b",
+   "3fabd8ec206b"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-9033A3": {
+  "confirmed_by": "Fixes: tag in 3f2de814c059",
+  "fix_commits": [
+   "3f2de814c059"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-9298BC": {
+  "confirmed_by": "Fixes: tag in 8c292e89bd83",
+  "fix_commits": [
+   "8c292e89bd83"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-9CFEC1": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "0fb59eaca18f"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-9D30BF": {
+  "confirmed_by": "Fixes: tag in e32773a86100",
+  "fix_commits": [
+   "e32773a86100",
+   "e32773a86100"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-9E5C0C": {
+  "confirmed_by": "Fixes: tag in e8d97c270cb4",
+  "fix_commits": [
+   "e8d97c270cb4",
+   "e8d97c270cb4"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-A20A58": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-A39C14": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-A6E27E": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "79c168e2aa95"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-A7A1B7": {
+  "confirmed_by": "Fixes: tag in 7228acd58801",
+  "fix_commits": [
+   "7228acd58801",
+   "7228acd58801"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-B0498D": {
+  "confirmed_by": "Fixes: tag in dd3f17ef69ed",
+  "fix_commits": [
+   "dd3f17ef69ed",
+   "dd3f17ef69ed"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-B2B0C9": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "c60ae98c5aa6",
+   "c60ae98c5aa6"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-BBF266": {
+  "confirmed_by": "Fixes: tag in d1a1f361e083",
+  "fix_commits": [
+   "d1a1f361e083"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-BD8487": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-C4B652": {
+  "confirmed_by": "Fixes: tag in 63a7531ca31f",
+  "fix_commits": [
+   "63a7531ca31f",
+   "63a7531ca31f"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-CB50C2": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-D231CB": {
+  "confirmed_by": "Fixes: tag in 049172c89938",
+  "fix_commits": [
+   "049172c89938"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-D58CED": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-DA409B": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-DB1F74": {
+  "confirmed_by": "Fixes: tag in 431e735e9bb6",
+  "fix_commits": [
+   "431e735e9bb6"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-DE5412": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-DFC6AC": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-E0ECF7": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-E67CC1": {
+  "confirmed_by": "Fixes: tag in c4d3fc5844d6",
+  "fix_commits": [
+   "c4d3fc5844d6",
+   "c4d3fc5844d6"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-EC26BF": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-EE851C": {
+  "confirmed_by": null,
+  "fix_commits": [],
+  "fix_in_clone": false
+ },
+ "RG-F6A241": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "0680cbbf39ca",
+   "ff1ebd63920b",
+   "0680cbbf39ca"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-F9E4B8": {
+  "confirmed_by": null,
+  "fix_commits": [
+   "c171e679ee66"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-FD8249": {
+  "confirmed_by": "Fixes: tag in b71754065395",
+  "fix_commits": [
+   "b71754065395",
+   "b71754065395"
+  ],
+  "fix_in_clone": true
+ },
+ "RG-FDBBF9": {
+  "confirmed_by": "Fixes: tag in 06cfbf21b337",
+  "fix_commits": [
+   "06cfbf21b337",
+   "06cfbf21b337"
+  ],
+  "fix_in_clone": true
+ }
+}

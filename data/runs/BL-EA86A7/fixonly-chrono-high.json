@@ -1,0 +1,22 @@
+{
+ "case": "BL-EA86A7",
+ "arm": "fixonly",
+ "budget": 0,
+ "order": "chrono",
+ "content": "{\"sha\": \"unknown\", \"subject\": \"unknown\", \"abstain\": true}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T18:58:05.544761+00:00",
+  "seconds": 5.2,
+  "prompt_tokens": 788,
+  "completion_tokens": 225,
+  "reasoning_tokens": 204,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "38b00a1d1e4d61c911066291a159b25f27ccf76fe57df93061589ce92deb60ff"
+ },
+ "shown": [],
+ "est_tokens": 678,
+ "n_commits": 0
+}

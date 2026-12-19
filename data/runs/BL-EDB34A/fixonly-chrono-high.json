@@ -1,0 +1,22 @@
+{
+ "case": "BL-EDB34A",
+ "arm": "fixonly",
+ "budget": 0,
+ "order": "chrono",
+ "content": "{ \"sha\": \"\", \"subject\": \"\", \"abstain\": true }",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T19:05:14.976649+00:00",
+  "seconds": 3.7,
+  "prompt_tokens": 1416,
+  "completion_tokens": 85,
+  "reasoning_tokens": 67,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "5a81fdfcf09916e8bc1e0091bbc02db31cba05c5614e545be545c6aa67fc825b"
+ },
+ "shown": [],
+ "est_tokens": 1315,
+ "n_commits": 0
+}

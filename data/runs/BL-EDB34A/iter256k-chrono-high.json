@@ -1,0 +1,38 @@
+{
+ "case": "BL-EDB34A",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\"bug_summary\":\"Concurrent inotify watch add/remove on many distinct inodes of one superblock got ~15-18% slower because connector creation/detach now serializes on a per-superblock list_lock and shared connector list.\",\"abstain\":false,\"candidates\":[{\"id\":\"C1263\",\"quote\":\"+\\tspin_lock(&sbinfo->list_lock);\\n+\\tlist_add(&iconn->conns_list, &sbinfo->inode_conn_list);\\n+\\tspin_unlock(&sbinfo->list_lock);\\n...\\n+\\tspin_lock(&sbinfo->list_lock);\\n+\\tlist_del(&iconn->conns_list);\\n+\\tspin_unlock(&sbinfo->list_lock);\",\"reason\":\"This commit makes every inode-connector allocation and detach take the superblock's shared list_lock and update one global list. In the benchmark, eight threads create and destroy connectors for distinct inodes of the same tmpfs superblock, so they serialize on that lock and bounce its cache line; the shared-inode control keeps a keeper connector alive and avoids that work, matching the distinct-only slowdown and the lock-only/nolist diagnostic reductions. It is the commit introducing the list_lock and list_add()/list_del() operations the report identifies, and no other commit in the history touches this watch add/remove path.\",\"confidence\":0.92}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:12:45.264754+00:00",
+  "seconds": 25.1,
+  "prompt_tokens": 17517,
+  "completion_tokens": 1859,
+  "reasoning_tokens": 1547,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "8580dbb9eb6025ca80890402e8e1c181b573a46732c248a152449fbfc3338e86"
+ },
+ "shown": [
+  "C9388",
+  "C1147",
+  "C8892",
+  "C6989",
+  "C7242",
+  "C1263",
+  "C1560",
+  "C4162",
+  "C3106",
+  "C5677",
+  "C2042",
+  "C7104",
+  "C2856",
+  "C3065",
+  "C8968"
+ ],
+ "est_tokens": 15141,
+ "n_commits": 15
+}

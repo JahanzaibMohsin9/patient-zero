@@ -1,0 +1,43 @@
+{
+ "case": "BL-7677B2",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"Beacon hrtimer is armed with an absolute boottime-derived expiry while the timer itself runs on CLOCK_MONOTONIC, so after host suspend beacons are delayed by the accumulated suspend time.\",\n  \"abstain\": false,\n  \"candidates\": [\n    {\n      \"id\": \"C1208\",\n      \"quote\": \"- hrtimer_forward_now(&link_data->beacon_timer,\\n- \\t\\t\\t    ns_to_ktime(bcn_int * NSEC_PER_USEC));\\n+ hrtimer_set_expires(&link_data->beacon_timer,\\n+ \\t\\t\\t    mac80211_hwsim_tsf_to_boottime(data, tbtt));\",\n      \"reason\": \"This is the change that replaces the clock-agnostic relative re-arm with an absolute expiry derived from the TSF. Because the beacon timer was set up with CLOCK_MONOTONIC, after suspend the absolute boottime-based expiry lands one suspend-duration in the future, matching the reported beacon loss.\"\n    ,\n      \"confidence\": 0.95\n    },\n    {\n      \"id\": \"C2380\",\n      \"quote\": \"- \\treturn ktime_to_us(ktime_get_real());\\n+ \\treturn ktime_to_us(ktime_get_boottime());\",\n      \"reason\": \"This switches the simulated TSF base to boottime, which continues across suspend. That boottime-based TSF is what C1208 later converts into an absolute hrtimer expiry, creating the boottime-vs-monotonic mismatch after resume.\"\n    ,\n      \"confidence\": 0.7\n    }\n  ]\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:15:45.220672+00:00",
+  "seconds": 39.7,
+  "prompt_tokens": 44914,
+  "completion_tokens": 3569,
+  "reasoning_tokens": 3205,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "c24ecafc7e4983b499b086d644d64c13a4e80c91c7211aba22b7259548592925"
+ },
+ "shown": [
+  "C2380",
+  "C2531",
+  "C1208",
+  "C6470",
+  "C4281",
+  "C4864",
+  "C4786",
+  "C4820",
+  "C1317",
+  "C4967",
+  "C2219",
+  "C9153",
+  "C4050",
+  "C5254",
+  "C8914",
+  "C8988",
+  "C5240",
+  "C7320",
+  "C1696",
+  "C4424"
+ ],
+ "est_tokens": 39813,
+ "n_commits": 20
+}

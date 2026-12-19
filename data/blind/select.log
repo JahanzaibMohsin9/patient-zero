@@ -1,0 +1,38 @@
+37 cases; {'culprit committed after report': 16, 'report names the culprit': 86, 'first message is a patch': 163, 'cannot be scoped from the subject prefix or mailing list': 27, 'report not fetched': 1, 'culprit is a merge or empty': 1, 'security-related': 1, 'report too short': 5}
+BL-C0F770 B drivers linux-wireless | [REGRESSION] brcmfmac BCM43602: DMAR read faults and firmwar | wifi: brcmfmac: map msgbuf RX packet IDs bidirecti
+BL-7A378E A drivers/gpio gpio | [REGRESSION] gpio: shared-proxy: open-drain regulators on OD | arm64: enable HAVE_SHARED_GPIOS for all ARM64 plat
+BL-5A6150 A drivers/net/ethernet/realtek r8169 | [REGRESSION][BISECTED] r8169: TX stall with checksum offload | vlan: fix skb_under_panic and races when toggling 
+BL-EA86A7 B arch kvm | BUILD_BUG_ON failed for kvm_vmx struct size sanity check in  | KVM: Check for duplicate vcpu_id as early as possi
+BL-6B5A0D B drivers/gpu/drm amdgpu | [REGRESSION] amdgpu: "pixel format with alpha exposed but bl | drm/drm_blend: allow blend mode property without P
+BL-EC1F11 A fs/exfat exfat | [REGRESSION 7.2] exfat: stale dentry buffer of a deleted dir | exfat: add iomap buffered I/O support
+BL-7677B2 B drivers/net/wireless mac80211_hwsim | [REGRESSION] mac80211_hwsim: beacons stop after host suspend | wifi: mac80211_hwsim: register beacon timer by cal
+BL-CB0CC4 A net/vmw_vsock vsock/virtio | RE: [REGRESSION 6.12.90 -> 6.12.94] vsock/virtio: large AF_V | vsock/virtio: fix potential unbounded skb queue
+BL-FD4E68 B mm mm/memcg | [REGRESSION] mm/memcg: list_del corruption on memcg LRU on 7 | mm: vmscan: prepare for reparenting MGLRU folios
+BL-5FFA43 A drivers/thermal thermal | [REGRESSION] thermal: core: battery data corrupted after res | thermal: core: Suspend thermal zones later and res
+BL-B889F3 A drivers/platform/x86 platform/x86 | [REGRESSION] platform/x86: bitland-mifs-wmi: platform profil | platform/x86: bitland-mifs-wmi: Add new Bitland MI
+BL-ACE26D A kernel clocksource | [REGRESSION] clocksource: delayed watchdog can mark TSC unst | clocksource: Rewrite watchdog code completely
+BL-9DBF60 B drivers/net/wireless mac80211_hwsim | [REGRESSION] mac80211_hwsim: CCMP frames dropped on fast-xmi | wifi: mac80211: Fix AAD/Nonce computation for mana
+BL-CB9F7F B fs overlayfs | overlayfs: verity validation broken since <a commit> | fsverity: use a hashtable to find the fsverity_inf
+BL-EDB34A A fs/notify fsnotify | [REGRESSION] fsnotify: concurrent inotify watch add/remove s | fsnotify: Track inode connectors for a superblock
+BL-0949D0 B drivers/gpu/drm dri-devel | [REGRESSION] 7.1: apple-gmux backlight dead on MacBookPro13, | drm/i915/vga: Avoid VGA arbiter during intel_vga_d
+BL-BDB757 B arch linuxppc-dev | Re: amdgpu driver fails to initialize on ppc64le in 7.0-rc1  | powerpc/iommu: bypass DMA APIs for coherent alloca
+BL-479768 B drivers netdev | Problem with IPv6 privacy addresses in 7.0 | ipv6: preserve insertion order for same-scope addr
+BL-E2B00E B arch/riscv linux-riscv | [REGRESSION] Cannot boot 6.19-rc1 on riscv64 with BPF enable | bpf: fix the usage of BPF_TRAMP_F_SKIP_FRAME
+BL-F77F88 B drivers/staging linux-staging | [REGRESSION] bcm2835-audio fails to register on vchiq-bus in | platform/raspberrypi: Destage VCHIQ interface
+BL-FBDCD3 B drivers netdev | [Regression] Broken MPLS routes with multiple nexthops | mpls: Hold dev refcnt for mpls_nh.
+BL-25EA72 B drivers netdev | [REGRESSION][BISECTED] virtio_net CSUM broken with Cloud Hyp | virtio_net: enable gso over UDP tunnel support.
+BL-4B0F45 B drivers netdev | CL37 autonegotiation not working on amd-xgbe | amd-xgbe: align CL37 AN sequence as per databook
+BL-1B5799 A drivers/usb usb | Re: [REGRESSION][BISECTED] usb: hub: total system freeze aft | usb: hub: fix detection of high tier USB3 devices 
+BL-DEFE06 B drivers linux-usb | [REGRESSION] usb controller fails to initialize on intel s12 | intel_idle: Use subsys_initcall_sync() for initial
+BL-304214 A net/unix af_unix | Re: [REGRESSION] af_unix: Introduce SO_PASSRIGHTS - break Op | af_unix: Inherit sk_flags at connect().
+BL-A13A1E B arch linux-arm-kernel | i.MX8M Plus PCIe link regression | PCI: imx6: Skip link up workaround for newer platf
+BL-071C2E B mm New | Re: [Bug 221055] New: Hibernate image write 10x slower since | mm, swap: remove swap slot cache
+BL-BAD796 A drivers/pci PCI | [REGRESSION] PCI: Dynamic OF node creation hangs on invalid  | PCI: of: Create device tree PCI host bridge node
+BL-155296 A scripts kbuild | [REGRESSION][BISECTED] kbuild: CFLAGS=-w no longer works | tools: fix annoying "mkdir -p ..." logs when build
+BL-4AAB02 B drivers/media linux-media | Re: Bug#1121718: linux-image-6.17.8+deb14-amd64: Logitech C9 | media: uvcvideo: Invert default value for nodrop m
+BL-1C0C32 A drivers net | [REGRESSION] net: pcs-lynx: 10G SFP no longer links up | net: pcs: pcs-lynx: implement pcs_inband_caps() me
+BL-97068F B drivers/pci linux-pci | [REGRESSION] Kernel version 6.13.rc4 not powering off laptop | PCI/bwctrl: Re-add BW notification portdrv as PCIe
+BL-DAFD4C A io_uring io_uring/rsrc | [REGRESSION] io_uring/rsrc: MSG_RING SEND_FD fixed-file inst | io_uring/rsrc: get rid of per-ring io_rsrc_node li
+BL-3E812B B drivers/bluetooth linux-bluetooth | Connection issue since <a commit> | Bluetooth: btusb: Don't fail external suspend requ
+BL-6CC84F B fs linux-nfs | [REGRESSION] Build failure with CONFIG_NFS_LOCALIO=y on Linu | nfsd: add LOCALIO support
+BL-B471C3 B fs linux-fsdevel | 9pfs regression since 6.12-rc1 | netfs: Speed up buffered reading

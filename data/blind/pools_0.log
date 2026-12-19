@@ -1,0 +1,7 @@
+BL-C0F770 drivers 2583 of 90797 commits from 2026-10-13 | blobs fetched 12746 | culprit in pool True
+BL-7677B2 drivers/net/wireless 1822 of 5113 commits from 2026-03-23 | blobs fetched 2997 | culprit in pool True
+BL-9DBF60 drivers/net/wireless 1822 of 5113 commits from 2026-03-23 | blobs fetched 0 | culprit in pool False
+BL-E2B00E arch/riscv 879 of 879 commits from 2024-08-02 | blobs fetched 1480 | culprit in pool True
+BL-DEFE06 drivers 2132 of 76820 commits from 2026-07-17 | blobs fetched 2720 | culprit in pool False
+BL-4AAB02 drivers/media 1811 of 1811 commits from 2024-08-05 | blobs fetched 1820 | culprit in pool True
+BL-B471C3 fs 1413 of 1413 commits from 2024-08-01 | blobs fetched 154 | culprit in pool True

@@ -1,0 +1,33 @@
+{
+ "case": "BL-F77F88",
+ "arm": "iter",
+ "budget": 256000,
+ "order": "chrono",
+ "content": "{\"bug_summary\": \"bcm2835-audio registers with vchiq-bus before the bus is initialized in monolithic arm64 kernels, because the VCHIQ interface was moved from drivers/staging to drivers/platform, reversing link/initcall order.\", \"abstain\": false, \"candidates\": [{\"id\": \"C3330\", \"quote\": \"-obj-$(CONFIG_BCM2835_VCHIQ)\\t+= vchiq.o\\n-\\n-vchiq-objs := \\\\\", \"reason\": \"This is the commit that destages the VCHIQ interface driver to drivers/platform/raspberrypi, removing vchiq.o from the drivers/staging/vc04_services Makefile. Since drivers/Makefile links staging/ before platform/, bcm2835-audio (still built under staging) now has its module_init run before vchiq's module_init that registers vchiq_bus_type. In a monolithic kernel with no module retry, bcm2835-alsa_driver_init therefore fails with \\\"unable to register with bus_type 'vchiq-bus' because the bus was not initialized\\\", matching both the dmesg line and the reversed System.map order between 6.18 and 6.19.\", \"confidence\": 0.9}]}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T20:18:23.549084+00:00",
+  "seconds": 19.5,
+  "prompt_tokens": 43066,
+  "completion_tokens": 1601,
+  "reasoning_tokens": 1323,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "39df70cd0113c27250cc822820f8ac193fb426a89000b07293efb2b5dc807089"
+ },
+ "shown": [
+  "C1942",
+  "C8476",
+  "C2940",
+  "C3286",
+  "C2014",
+  "C8866",
+  "C3861",
+  "C6978",
+  "C3330",
+  "C4254"
+ ],
+ "est_tokens": 38634,
+ "n_commits": 10
+}

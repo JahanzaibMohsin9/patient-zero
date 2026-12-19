@@ -1,0 +1,41 @@
+{
+ "case": "BL-0949D0",
+ "arm": "bm25",
+ "budget": 64000,
+ "order": "chrono",
+ "content": "{\n  \"bug_summary\": \"On MacBookPro13,3 the VGA arbiter is reprogramming the 00:01.0 PCI bridge to PCI_BRIDGE_CTL_VGA=1 / PCI_BRIDGE_CTL_VGA_16BIT=0, so legacy VGA I/O (0x3c0-0x3df) aliases over the gmux ports at 0x7c0-0x7df and apple-gmux reads/ writes return 0xff.\",\n  \"abstain\": true,\n  \"candidates\": []\n}",
+ "meta": {
+  "model": "subq-savant-1.4",
+  "started": "2026-12-18T19:26:51.485265+00:00",
+  "seconds": 13.1,
+  "prompt_tokens": 77336,
+  "completion_tokens": 655,
+  "reasoning_tokens": 525,
+  "finish_reason": "stop",
+  "effort": "high",
+  "attempts": 1,
+  "request_sha256": "08f203da28ada0734c22517d93d97d6ad667e7343466b6ab1e419a9e81c94198"
+ },
+ "shown": [
+  "C7092",
+  "C3134",
+  "C2590",
+  "C2996",
+  "C4657",
+  "C9510",
+  "C7539",
+  "C5829",
+  "C5990",
+  "C9479",
+  "C6359",
+  "C2891",
+  "C9475",
+  "C2915",
+  "C4726",
+  "C8780",
+  "C8735",
+  "C7600"
+ ],
+ "est_tokens": 69331,
+ "n_commits": 18
+}

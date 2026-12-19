@@ -1,0 +1,1608 @@
+{
+ "RG-04CCB2": {
+  "arms": {
+   "bm25256k": {
+    "shown": 135,
+    "truncated": 11
+   },
+   "bm2564k": {
+    "shown": 24,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 58,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 378,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 378,
+  "pool_truncated": 14
+ },
+ "RG-0ADEF9": {
+  "arms": {
+   "bm25256k": {
+    "shown": 250,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 57,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 76,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 250,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 250,
+  "pool_truncated": 1
+ },
+ "RG-0D1ED8": {
+  "arms": {
+   "bm25256k": {
+    "shown": 201,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 50,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 64,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 398,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 398,
+  "pool_truncated": 1
+ },
+ "RG-10FA15": {
+  "arms": {
+   "bm25256k": {
+    "shown": 130,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 35,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 76,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 667,
+    "truncated": 9
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 667,
+  "pool_truncated": 9
+ },
+ "RG-169F1C": {
+  "arms": {
+   "bm25256k": {
+    "shown": 151,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 43,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 69,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 971,
+    "truncated": 15
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 971,
+  "pool_truncated": 15
+ },
+ "RG-186DB0": {
+  "arms": {
+   "bm25256k": {
+    "shown": 163,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 35,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 77,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 592,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 592,
+  "pool_truncated": 0
+ },
+ "RG-1AD2BC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 132,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 30,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 40,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 351,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 351,
+  "pool_truncated": 6
+ },
+ "RG-20DD8F": {
+  "arms": {
+   "bm25256k": {
+    "shown": 91,
+    "truncated": 8
+   },
+   "bm2564k": {
+    "shown": 16,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1168,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1168,
+  "pool_truncated": 14
+ },
+ "RG-23880E": {
+  "arms": {
+   "bm25256k": {
+    "shown": 209,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 50,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 84,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1163,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1163,
+  "pool_truncated": 2
+ },
+ "RG-24CDC7": {
+  "arms": {
+   "bm25256k": {
+    "shown": 122,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 35,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 40,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 1214,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1214,
+  "pool_truncated": 14
+ },
+ "RG-2914AB": {
+  "arms": {
+   "bm25256k": {
+    "shown": 237,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 61,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 70,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 373,
+    "truncated": 3
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 373,
+  "pool_truncated": 3
+ },
+ "RG-29D8B6": {
+  "arms": {
+   "bm25256k": {
+    "shown": 205,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 38,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 70,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 302,
+    "truncated": 3
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 302,
+  "pool_truncated": 3
+ },
+ "RG-2C4676": {
+  "arms": {
+   "bm25256k": {
+    "shown": 105,
+    "truncated": 10
+   },
+   "bm2564k": {
+    "shown": 22,
+    "truncated": 5
+   },
+   "recent64k": {
+    "shown": 67,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 539,
+    "truncated": 19
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 539,
+  "pool_truncated": 19
+ },
+ "RG-2E199D": {
+  "arms": {
+   "bm25256k": {
+    "shown": 235,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 38,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 68,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 235,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 235,
+  "pool_truncated": 2
+ },
+ "RG-2F6CB9": {
+  "arms": {
+   "bm25256k": {
+    "shown": 161,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 56,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 64,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 161,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 161,
+  "pool_truncated": 0
+ },
+ "RG-2FB318": {
+  "arms": {
+   "bm25256k": {
+    "shown": 69,
+    "truncated": 11
+   },
+   "bm2564k": {
+    "shown": 19,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 30,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 1058,
+    "truncated": 48
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1058,
+  "pool_truncated": 48
+ },
+ "RG-3441BC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 188,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 65,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 511,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 511,
+  "pool_truncated": 11
+ },
+ "RG-3AE03F": {
+  "arms": {
+   "bm25256k": {
+    "shown": 190,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 62,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 80,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 190,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 190,
+  "pool_truncated": 0
+ },
+ "RG-3FA8FC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 121,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 28,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 59,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 2119,
+    "truncated": 31
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 2119,
+  "pool_truncated": 31
+ },
+ "RG-415C5D": {
+  "arms": {
+   "bm25256k": {
+    "shown": 256,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 39,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 52,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 256,
+    "truncated": 3
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 256,
+  "pool_truncated": 3
+ },
+ "RG-44EFAB": {
+  "arms": {
+   "bm25256k": {
+    "shown": 151,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 51,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 70,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 151,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 151,
+  "pool_truncated": 2
+ },
+ "RG-4C5F9E": {
+  "arms": {
+   "bm25256k": {
+    "shown": 159,
+    "truncated": 7
+   },
+   "bm2564k": {
+    "shown": 40,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 92,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 421,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 421,
+  "pool_truncated": 11
+ },
+ "RG-503F71": {
+  "arms": {
+   "bm25256k": {
+    "shown": 213,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 38,
+    "truncated": 4
+   },
+   "recent64k": {
+    "shown": 53,
+    "truncated": 4
+   },
+   "whole": {
+    "shown": 213,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 213,
+  "pool_truncated": 6
+ },
+ "RG-534D8D": {
+  "arms": {
+   "bm25256k": {
+    "shown": 72,
+    "truncated": 8
+   },
+   "bm2564k": {
+    "shown": 18,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 40,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 992,
+    "truncated": 36
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 992,
+  "pool_truncated": 36
+ },
+ "RG-576531": {
+  "arms": {
+   "bm25256k": {
+    "shown": 151,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 33,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 36,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 762,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 762,
+  "pool_truncated": 2
+ },
+ "RG-5D20AA": {
+  "arms": {
+   "bm25256k": {
+    "shown": 206,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 34,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 84,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 206,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 206,
+  "pool_truncated": 2
+ },
+ "RG-5DD0FD": {
+  "arms": {
+   "bm25256k": {
+    "shown": 214,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 33,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 68,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 379,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 379,
+  "pool_truncated": 0
+ },
+ "RG-6779B2": {
+  "arms": {
+   "bm25256k": {
+    "shown": 130,
+    "truncated": 10
+   },
+   "bm2564k": {
+    "shown": 33,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 41,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 1199,
+    "truncated": 48
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1199,
+  "pool_truncated": 48
+ },
+ "RG-70DED4": {
+  "arms": {
+   "bm25256k": {
+    "shown": 151,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 46,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 69,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1229,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1229,
+  "pool_truncated": 14
+ },
+ "RG-713D72": {
+  "arms": {
+   "bm25256k": {
+    "shown": 164,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 25,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 75,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 371,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 371,
+  "pool_truncated": 1
+ },
+ "RG-7BA039": {
+  "arms": {
+   "bm25256k": {
+    "shown": 148,
+    "truncated": 7
+   },
+   "bm2564k": {
+    "shown": 36,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 86,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 384,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 384,
+  "pool_truncated": 11
+ },
+ "RG-7C519D": {
+  "arms": {
+   "bm25256k": {
+    "shown": 234,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 113,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 182,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 234,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 234,
+  "pool_truncated": 0
+ },
+ "RG-7C8BE5": {
+  "arms": {
+   "bm25256k": {
+    "shown": 131,
+    "truncated": 8
+   },
+   "bm2564k": {
+    "shown": 29,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 35,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 818,
+    "truncated": 8
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 818,
+  "pool_truncated": 8
+ },
+ "RG-7EC69E": {
+  "arms": {
+   "bm25256k": {
+    "shown": 167,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 44,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 65,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1322,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1322,
+  "pool_truncated": 14
+ },
+ "RG-7F036E": {
+  "arms": {
+   "bm25256k": {
+    "shown": 133,
+    "truncated": 10
+   },
+   "bm2564k": {
+    "shown": 42,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 35,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 1191,
+    "truncated": 48
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1191,
+  "pool_truncated": 48
+ },
+ "RG-842F67": {
+  "arms": {
+   "bm25256k": {
+    "shown": 96,
+    "truncated": 11
+   },
+   "bm2564k": {
+    "shown": 33,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 62,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 937,
+    "truncated": 18
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 937,
+  "pool_truncated": 18
+ },
+ "RG-84F40A": {
+  "arms": {
+   "bm25256k": {
+    "shown": 72,
+    "truncated": 12
+   },
+   "bm2564k": {
+    "shown": 27,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 21,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 835,
+    "truncated": 33
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 835,
+  "pool_truncated": 33
+ },
+ "RG-85F1DA": {
+  "arms": {
+   "bm25256k": {
+    "shown": 120,
+    "truncated": 4
+   },
+   "bm2564k": {
+    "shown": 34,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 65,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 1669,
+    "truncated": 29
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1669,
+  "pool_truncated": 29
+ },
+ "RG-886DBE": {
+  "arms": {
+   "bm25256k": {
+    "shown": 176,
+    "truncated": 8
+   },
+   "bm2564k": {
+    "shown": 51,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 68,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 466,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 466,
+  "pool_truncated": 11
+ },
+ "RG-8D51BC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 197,
+    "truncated": 2
+   },
+   "bm2564k": {
+    "shown": 39,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 88,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 447,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 447,
+  "pool_truncated": 2
+ },
+ "RG-8F78B0": {
+  "arms": {
+   "bm25256k": {
+    "shown": 135,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 35,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 66,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 963,
+    "truncated": 15
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 963,
+  "pool_truncated": 15
+ },
+ "RG-9033A3": {
+  "arms": {
+   "bm25256k": {
+    "shown": 203,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 35,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 203,
+    "truncated": 3
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 203,
+  "pool_truncated": 3
+ },
+ "RG-9298BC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 171,
+    "truncated": 9
+   },
+   "bm2564k": {
+    "shown": 31,
+    "truncated": 4
+   },
+   "recent64k": {
+    "shown": 57,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 846,
+    "truncated": 24
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 846,
+  "pool_truncated": 24
+ },
+ "RG-9CFEC1": {
+  "arms": {
+   "bm25256k": {
+    "shown": 175,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 52,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 56,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 637,
+    "truncated": 15
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 637,
+  "pool_truncated": 15
+ },
+ "RG-9D30BF": {
+  "arms": {
+   "bm25256k": {
+    "shown": 90,
+    "truncated": 8
+   },
+   "bm2564k": {
+    "shown": 15,
+    "truncated": 4
+   },
+   "recent64k": {
+    "shown": 67,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 2000,
+    "truncated": 43
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 2000,
+  "pool_truncated": 43
+ },
+ "RG-9E5C0C": {
+  "arms": {
+   "bm25256k": {
+    "shown": 59,
+    "truncated": 14
+   },
+   "bm2564k": {
+    "shown": 18,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 16,
+    "truncated": 6
+   },
+   "whole": {
+    "shown": 925,
+    "truncated": 50
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 925,
+  "pool_truncated": 50
+ },
+ "RG-A20A58": {
+  "arms": {
+   "bm25256k": {
+    "shown": 179,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 39,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 83,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 764,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 764,
+  "pool_truncated": 6
+ },
+ "RG-A39C14": {
+  "arms": {
+   "bm25256k": {
+    "shown": 113,
+    "truncated": 7
+   },
+   "bm2564k": {
+    "shown": 30,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 73,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1339,
+    "truncated": 14
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1339,
+  "pool_truncated": 14
+ },
+ "RG-A6E27E": {
+  "arms": {
+   "bm2564k": {
+    "shown": 56,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 90,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 455,
+    "truncated": 2
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 455,
+  "pool_truncated": 2
+ },
+ "RG-A7A1B7": {
+  "arms": {
+   "bm25256k": {
+    "shown": 168,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 36,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 98,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1452,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1452,
+  "pool_truncated": 1
+ },
+ "RG-B0498D": {
+  "arms": {
+   "bm25256k": {
+    "shown": 202,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 55,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 48,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 202,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 202,
+  "pool_truncated": 1
+ },
+ "RG-B2B0C9": {
+  "arms": {
+   "bm25256k": {
+    "shown": 159,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 25,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 159,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 159,
+  "pool_truncated": 6
+ },
+ "RG-BBF266": {
+  "arms": {
+   "bm25256k": {
+    "shown": 161,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 30,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 71,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 519,
+    "truncated": 7
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 519,
+  "pool_truncated": 7
+ },
+ "RG-BD8487": {
+  "arms": {
+   "bm25256k": {
+    "shown": 219,
+    "truncated": 0
+   },
+   "bm2564k": {
+    "shown": 83,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 122,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 219,
+    "truncated": 0
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 219,
+  "pool_truncated": 0
+ },
+ "RG-C4B652": {
+  "arms": {
+   "bm25256k": {
+    "shown": 246,
+    "truncated": 1
+   },
+   "bm2564k": {
+    "shown": 46,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 87,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 246,
+    "truncated": 1
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 246,
+  "pool_truncated": 1
+ },
+ "RG-CB50C2": {
+  "arms": {
+   "bm25256k": {
+    "shown": 119,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 36,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 59,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 1077,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1077,
+  "pool_truncated": 11
+ },
+ "RG-D231CB": {
+  "arms": {
+   "bm25256k": {
+    "shown": 96,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 25,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 44,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 993,
+    "truncated": 36
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 993,
+  "pool_truncated": 36
+ },
+ "RG-D58CED": {
+  "arms": {
+   "bm25256k": {
+    "shown": 91,
+    "truncated": 17
+   },
+   "bm2564k": {
+    "shown": 19,
+    "truncated": 5
+   },
+   "recent64k": {
+    "shown": 52,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 336,
+    "truncated": 19
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 336,
+  "pool_truncated": 19
+ },
+ "RG-DA409B": {
+  "arms": {
+   "bm25256k": {
+    "shown": 165,
+    "truncated": 9
+   },
+   "bm2564k": {
+    "shown": 49,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 57,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 262,
+    "truncated": 11
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 262,
+  "pool_truncated": 11
+ },
+ "RG-DB1F74": {
+  "arms": {
+   "bm25256k": {
+    "shown": 141,
+    "truncated": 4
+   },
+   "bm2564k": {
+    "shown": 18,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 179,
+    "truncated": 4
+   }
+  },
+  "culprit_truncated": true,
+  "pool": 179,
+  "pool_truncated": 4
+ },
+ "RG-DE5412": {
+  "arms": {
+   "bm25256k": {
+    "shown": 129,
+    "truncated": 12
+   },
+   "bm2564k": {
+    "shown": 30,
+    "truncated": 4
+   },
+   "recent64k": {
+    "shown": 43,
+    "truncated": 3
+   },
+   "whole": {
+    "shown": 1040,
+    "truncated": 33
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1040,
+  "pool_truncated": 33
+ },
+ "RG-DFC6AC": {
+  "arms": {
+   "bm25256k": {
+    "shown": 164,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 38,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 45,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 428,
+    "truncated": 3
+   }
+  },
+  "culprit_truncated": true,
+  "pool": 428,
+  "pool_truncated": 3
+ },
+ "RG-E0ECF7": {
+  "arms": {
+   "bm25256k": {
+    "shown": 192,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 27,
+    "truncated": 5
+   },
+   "recent64k": {
+    "shown": 96,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 268,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 268,
+  "pool_truncated": 6
+ },
+ "RG-E67CC1": {
+  "arms": {
+   "bm25256k": {
+    "shown": 133,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 31,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 50,
+    "truncated": 1
+   },
+   "whole": {
+    "shown": 835,
+    "truncated": 23
+   }
+  },
+  "culprit_truncated": true,
+  "pool": 835,
+  "pool_truncated": 23
+ },
+ "RG-EC26BF": {
+  "arms": {
+   "bm25256k": {
+    "shown": 156,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 24,
+    "truncated": 3
+   },
+   "recent64k": {
+    "shown": 64,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 491,
+    "truncated": 7
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 491,
+  "pool_truncated": 7
+ },
+ "RG-EE851C": {
+  "arms": {
+   "bm25256k": {
+    "shown": 100,
+    "truncated": 6
+   },
+   "bm2564k": {
+    "shown": 26,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 61,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 1589,
+    "truncated": 17
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 1589,
+  "pool_truncated": 17
+ },
+ "RG-F6A241": {
+  "arms": {
+   "bm25256k": {
+    "shown": 95,
+    "truncated": 3
+   },
+   "bm2564k": {
+    "shown": 21,
+    "truncated": 1
+   },
+   "recent64k": {
+    "shown": 57,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 2015,
+    "truncated": 29
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 2015,
+  "pool_truncated": 29
+ },
+ "RG-F9E4B8": {
+  "arms": {
+   "bm25256k": {
+    "shown": 192,
+    "truncated": 4
+   },
+   "bm2564k": {
+    "shown": 58,
+    "truncated": 0
+   },
+   "recent64k": {
+    "shown": 74,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 746,
+    "truncated": 6
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 746,
+  "pool_truncated": 6
+ },
+ "RG-FD8249": {
+  "arms": {
+   "bm25256k": {
+    "shown": 219,
+    "truncated": 5
+   },
+   "bm2564k": {
+    "shown": 47,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 62,
+    "truncated": 2
+   },
+   "whole": {
+    "shown": 558,
+    "truncated": 5
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 558,
+  "pool_truncated": 5
+ },
+ "RG-FDBBF9": {
+  "arms": {
+   "bm25256k": {
+    "shown": 216,
+    "truncated": 4
+   },
+   "bm2564k": {
+    "shown": 39,
+    "truncated": 2
+   },
+   "recent64k": {
+    "shown": 78,
+    "truncated": 0
+   },
+   "whole": {
+    "shown": 333,
+    "truncated": 4
+   }
+  },
+  "culprit_truncated": false,
+  "pool": 333,
+  "pool_truncated": 4
+ }
+}

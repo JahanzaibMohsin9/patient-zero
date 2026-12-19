@@ -1,0 +1,6 @@
+BL-5A6150 drivers/net/ethernet/realtek 129 of 129 commits from 2024-09-02 | blobs fetched 185 | culprit in pool False
+BL-FD4E68 mm 2475 of 4862 commits from 2025-11-20 | blobs fetched 4120 | culprit in pool True
+BL-EDB34A fs/notify 66 of 66 commits from 2024-08-12 | blobs fetched 91 | culprit in pool True
+BL-FBDCD3 drivers 2235 of 71403 commits from 2026-06-04 | blobs fetched 3834 | culprit in pool False
+BL-A13A1E arch 2115 of 15489 commits from 2025-11-19 | blobs fetched 1330 | culprit in pool False
+BL-97068F drivers/pci 231 of 231 commits from 2024-08-01 | blobs fetched 125 | culprit in pool True
